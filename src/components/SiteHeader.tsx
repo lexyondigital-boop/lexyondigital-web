@@ -46,7 +46,7 @@ export function SiteHeader() {
           <Link
             href="/tienda"
             aria-label="Carrito"
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-[var(--color-borde)] text-[var(--color-texto)] transition-colors hover:border-[var(--color-borde-alto)] sm:flex"
+            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-borde)] text-[var(--color-texto)] transition-colors hover:border-[var(--color-borde-alto)] sm:flex"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
