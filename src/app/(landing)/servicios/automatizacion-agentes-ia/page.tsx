@@ -5,7 +5,7 @@ import { BotonFijo } from "@/components/landing/BotonFijo";
 import { DemoChat } from "@/components/landing/DemoChat";
 import { Giros } from "@/components/landing/Giros";
 import { VideoLanding } from "@/components/landing/VideoLanding";
-import { AVISO_OFERTA } from "@/lib/landing-agentes-ia";
+import { AVISO_OFERTA, VIDEO_YOUTUBE } from "@/lib/landing-agentes-ia";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { PAQUETES, pesos, type Paquete } from "@/lib/planes";
 import { SERVICIOS } from "@/lib/servicios";
@@ -87,7 +87,7 @@ export default function LandingAgentesIA() {
     <div>
       
       <VideoLanding />
-      <p className="pie">Imagen y voz generadas con IA.</p>
+      {!VIDEO_YOUTUBE && <p className="pie">Imagen generada con IA.</p>}
     </div>
   </div>
 </section>

@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { TarjetaVideo } from "@/components/TarjetaVideo";
 import { SERVICIOS, type Servicio } from "@/lib/servicios";
 
 // A diferencia de los demás, este no tiene página de detalle propia (sin
 // beneficios/pasos/FAQ que mostrar ahí): es una tarjeta que manda directo al
 // sitio externo de nuestro aliado, en pestaña nueva.
 const URL_PPR = "https://elgueydeloseguross.com.mx/ppr";
+
+// Servicios cuya tarjeta es un video corto (archivos en public/videos).
+const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia" };
 
 const ICONOS: Record<string, React.ReactNode> = {
   "paginas-web-seo": (
@@ -64,7 +68,16 @@ export function ServiciosGrid() {
       </div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {SERVICIOS.map((s) => (
+        {SERVICIOS.map((s) => VIDEOS[s.slug] ? (
+          <TarjetaVideo
+            key={s.slug}
+            href={`/servicios/${s.slug}`}
+            nombre={s.nombre}
+            video={`/videos/${VIDEOS[s.slug]}.mp4`}
+            mudo={`/videos/${VIDEOS[s.slug]}-mudo.mp4`}
+            portada={`/videos/${VIDEOS[s.slug]}.jpg`}
+          />
+        ) : (
           <Link
             key={s.slug}
             href={`/servicios/${s.slug}`}

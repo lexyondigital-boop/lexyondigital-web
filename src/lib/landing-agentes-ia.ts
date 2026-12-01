@@ -1,7 +1,7 @@
 // Lo que cambia seguido en la landing del agente de IA.
 
-// ID del video de YouTube (lo que va después de watch?v=). Vacío = se usa el
-// video provisional de public/landing/agentes-ia.
+// ID del video de YouTube (lo que va después de watch?v=). Vacío = se
+// muestra solo la imagen, sin botón de reproducir.
 export const VIDEO_YOUTUBE: string = "";
 
 // Fecha límite de la configuración gratis, p. ej. "31 de diciembre de 2026".
