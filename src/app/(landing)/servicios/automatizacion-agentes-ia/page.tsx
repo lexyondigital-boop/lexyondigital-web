@@ -87,7 +87,7 @@ export default function LandingAgentesIA() {
     <div>
       
       <VideoLanding />
-      {!VIDEO_YOUTUBE && <p className="pie">Imagen generada con IA.</p>}
+      {!VIDEO_YOUTUBE && <p className="pie">Imagen y voz generadas con IA.</p>}
     </div>
   </div>
 </section>

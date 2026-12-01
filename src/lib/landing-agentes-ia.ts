@@ -1,8 +1,12 @@
 // Lo que cambia seguido en la landing del agente de IA.
 
 // ID del video de YouTube (lo que va después de watch?v=). Vacío = se
-// muestra solo la imagen, sin botón de reproducir.
+// usa VIDEO_PROPIO.
 export const VIDEO_YOUTUBE: string = "";
+
+// Video servido desde public/. Provisional (presentador generado con IA) hasta
+// tener el grabado en YouTube.
+export const VIDEO_PROPIO: string = "/videos/agentes-ia-landing.mp4";
 
 // Fecha límite de la configuración gratis, p. ej. "31 de diciembre de 2026".
 export const VIGENCIA_OFERTA: string = "";
