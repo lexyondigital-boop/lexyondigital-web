@@ -177,9 +177,12 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
     (async () => {
       const q = new URLSearchParams({ mes, ...(tipoId ? { tipo: tipoId } : {}) });
       const res = await fetch(`${URL_API_AGENDA}/dias?${q}`).catch(() => null);
-      const json = res?.ok ? await res.json().catch(() => ({})) : {};
+      const json = res ? await res.json().catch(() => ({})) : {};
       if (!vigente) return;
-      const lista: string[] = json.dias ?? [];
+      // Por ejemplo, Google Calendar no respondió: se explica en vez de un
+      // engañoso "no hay horarios".
+      if (res && !res.ok && json.error) setError(json.error);
+      const lista: string[] = res?.ok ? (json.dias ?? []) : [];
       const siguiente = meses[meses.indexOf(mes) + 1];
       if (res?.ok && lista.length === 0 && siguiente && !mesElegidoAMano.current) {
         setMes(siguiente);
@@ -198,8 +201,10 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
     (async () => {
       const q = new URLSearchParams({ fecha, ...(tipoId ? { tipo: tipoId } : {}) });
       const res = await fetch(`${URL_API_AGENDA}/horarios?${q}`).catch(() => null);
-      const json = res?.ok ? await res.json().catch(() => ({})) : {};
-      if (vigente) setHorarios({ clave: `${fecha}|${tipoId}`, lista: json.slots ?? [] });
+      const json = res ? await res.json().catch(() => ({})) : {};
+      if (!vigente) return;
+      if (res && !res.ok && json.error) setError(json.error);
+      setHorarios({ clave: `${fecha}|${tipoId}`, lista: res?.ok ? (json.slots ?? []) : [] });
     })();
     return () => {
       vigente = false;
@@ -311,7 +316,14 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
   return (
     <>
       <Pasos paso={paso} />
-      {error && <p className="mx-auto mb-5 max-w-xl rounded-lg bg-red-500/10 px-4 py-2 text-center text-sm text-red-500">{error}</p>}
+      {error && (
+        <p className="mx-auto mb-5 max-w-xl rounded-lg bg-red-500/10 px-4 py-2 text-center text-sm text-red-500">
+          {error}{" "}
+          <a href={ENLACE_WHATSAPP} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+            Escríbenos por WhatsApp
+          </a>
+        </p>
+      )}
       <div className={`grid gap-4 ${conColumnaTipos ? "lg:grid-cols-[280px_1fr_270px]" : "lg:grid-cols-[1fr_280px]"}`}>
         {conColumnaTipos && (
           <div className={`${tarjeta} p-5`}>
