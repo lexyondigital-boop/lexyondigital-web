@@ -147,6 +147,9 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
   const [tipoId, setTipoId] = useState(() => tipoPorNombre(info.tipos, tipoBuscado));
   const [mes, setMes] = useState(meses[0] ?? info.hoy.slice(0, 7));
   const [dias, setDias] = useState<{ clave: string; lista: string[] } | null>(null);
+  // Mientras la persona no cambie de mes ella misma, un mes sin lugar (por
+  // ejemplo el último día del mes, ya tarde) salta solo al siguiente.
+  const mesElegidoAMano = useRef(false);
   const [fecha, setFecha] = useState("");
   const [horarios, setHorarios] = useState<{ clave: string; lista: Horario[] } | null>(null);
   const [hora, setHora] = useState<Horario | null>(null);
@@ -175,12 +178,19 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
       const q = new URLSearchParams({ mes, ...(tipoId ? { tipo: tipoId } : {}) });
       const res = await fetch(`${URL_API_AGENDA}/dias?${q}`).catch(() => null);
       const json = res?.ok ? await res.json().catch(() => ({})) : {};
-      if (vigente) setDias({ clave: `${mes}|${tipoId}`, lista: json.dias ?? [] });
+      if (!vigente) return;
+      const lista: string[] = json.dias ?? [];
+      const siguiente = meses[meses.indexOf(mes) + 1];
+      if (res?.ok && lista.length === 0 && siguiente && !mesElegidoAMano.current) {
+        setMes(siguiente);
+        return;
+      }
+      setDias({ clave: `${mes}|${tipoId}`, lista });
     })();
     return () => {
       vigente = false;
     };
-  }, [mes, tipoId, necesitaTipo, recarga]);
+  }, [mes, meses, tipoId, necesitaTipo, recarga]);
 
   useEffect(() => {
     if (!fecha || (necesitaTipo && !tipoId)) return;
@@ -347,7 +357,10 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
 
         <div className={`${tarjeta} p-5 sm:p-6`}>
           <div className="mb-3 flex items-center justify-between">
-            <button type="button" aria-label="Mes anterior" disabled={indiceMes <= 0} onClick={() => setMes(meses[indiceMes - 1])} className="px-2 text-xl text-[var(--color-texto)] disabled:opacity-25">
+            <button type="button" aria-label="Mes anterior" disabled={indiceMes <= 0} onClick={() => {
+                mesElegidoAMano.current = true;
+                setMes(meses[indiceMes - 1]);
+              }} className="px-2 text-xl text-[var(--color-texto)] disabled:opacity-25">
               ‹
             </button>
             <b className="text-[var(--color-texto)]">{etiquetaFecha(`${mes}-01`, { month: "long", year: "numeric" })}</b>
@@ -355,7 +368,10 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
               type="button"
               aria-label="Mes siguiente"
               disabled={indiceMes >= meses.length - 1}
-              onClick={() => setMes(meses[indiceMes + 1])}
+              onClick={() => {
+                mesElegidoAMano.current = true;
+                setMes(meses[indiceMes + 1]);
+              }}
               className="px-2 text-xl text-[var(--color-texto)] disabled:opacity-25"
             >
               ›
