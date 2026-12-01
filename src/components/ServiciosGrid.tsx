@@ -8,7 +8,7 @@ import { SERVICIOS, type Servicio } from "@/lib/servicios";
 const URL_PPR = "https://elgueydeloseguross.com.mx/ppr";
 
 // Servicios cuya tarjeta es un video corto (archivos en public/videos).
-const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia" };
+const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia", "capacitacion-marketing-digital": "capacitacion" };
 
 const ICONOS: Record<string, React.ReactNode> = {
   "paginas-web-seo": (

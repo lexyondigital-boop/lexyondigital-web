@@ -31,7 +31,7 @@ export function TarjetaVideo({ href, nombre, video, mudo, portada }: { href: str
     <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] transition-colors hover:border-[var(--color-borde-alto)]">
       <div className="relative aspect-video bg-black">
         {conSonido ? (
-          <video key="sonido" src={video} poster={portada} controls autoPlay playsInline className="absolute inset-0 h-full w-full" />
+          <video key="sonido" src={video} poster={portada} controls autoPlay playsInline onPlay={(e) => document.querySelectorAll<HTMLVideoElement>("#servicios video").forEach((v) => v !== e.currentTarget && !v.muted && v.pause())} className="absolute inset-0 h-full w-full" />
         ) : (
           <>
             <video key="mudo" ref={ref} src={mudo} poster={portada} muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
