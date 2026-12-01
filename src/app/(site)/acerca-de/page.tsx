@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataPagina } from "@/lib/metadata-pagina";
-import { URL_WHATSAPP } from "@/lib/sitio";
 
 // Quiénes somos. Reemplaza el placeholder "Próximamente" que tenía esta
 // ruta -- se mantiene /acerca-de (ya enlazada en el header y conocida por
@@ -12,7 +11,9 @@ const ENLACE_PRUEBA = "/registro";
 // No hay todavía un link de agenda propio (tipo Calendly) para Gilberto
 // León: por ahora manda al WhatsApp de LexyonDigital con un mensaje
 // precargado, que es el mismo número que ya usa el resto del sitio.
-const ENLACE_AGENDA = `${URL_WHATSAPP}?text=${encodeURIComponent("Hola, quiero agendar una sesión con Gilberto León de LexyonDigital.")}`;
+// Agenda en línea de la web (/agenda): elige el tipo de sesión que coincida
+// con ?tipo= si existe en la plataforma.
+const ENLACE_AGENDA = "/agenda";
 
 const URL_PPR = "https://elgueydeloseguross.com.mx/ppr";
 
@@ -54,14 +55,14 @@ const QUE_HACEMOS: {
     texto:
       "Sesiones prácticas en línea, diseñadas para tu negocio y no como cursos genéricos. Te enseñamos a crear contenido para redes sociales, entender a tu cliente ideal, hacer campañas en Meta, Instagram y TikTok y convertir seguidores en clientes. Sales de cada taller con un plan que puedes aplicar desde el día siguiente.",
     etiqueta: "Sin costo por tiempo limitado",
-    boton: { texto: "Agenda tu taller gratis", href: ENLACE_AGENDA, externo: true },
+    boton: { texto: "Agenda tu taller gratis", href: `${ENLACE_AGENDA}?tipo=taller` },
   },
   {
     titulo: "Consultoría personalizada de negocio",
     texto:
       "Un especialista revisa tu negocio contigo en una sesión en línea para encontrar oportunidades de crecimiento: nuevos servicios, canales de venta, procesos que se pueden automatizar y áreas donde estás perdiendo tiempo o dinero. Después te acompañamos con asesoría para que las ideas se conviertan en resultados.",
     etiqueta: "Sin costo por tiempo limitado",
-    boton: { texto: "Agenda tu consultoría gratis", href: ENLACE_AGENDA, externo: true },
+    boton: { texto: "Agenda tu consultoría gratis", href: `${ENLACE_AGENDA}?tipo=consultoria` },
   },
   {
     titulo: "Soluciones digitales para tu negocio",
@@ -292,7 +293,7 @@ export default function AcercaDePage() {
             >
               Empieza tu prueba gratis
             </Link>
-            <BotonSecundario href={ENLACE_AGENDA} externo>
+            <BotonSecundario href={ENLACE_AGENDA}>
               Agenda una sesión gratis
             </BotonSecundario>
           </div>

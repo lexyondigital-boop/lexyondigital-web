@@ -18,6 +18,7 @@ const PAGINAS_FIJAS: { ruta: string; prioridad: number; frecuencia: MetadataRout
   { ruta: "/precios", prioridad: 0.9, frecuencia: "monthly" },
   { ruta: "/blog", prioridad: 0.7, frecuencia: "weekly" },
   { ruta: "/biblioteca", prioridad: 0.7, frecuencia: "weekly" },
+  { ruta: "/agenda", prioridad: 0.8, frecuencia: "weekly" },
   { ruta: "/contacto", prioridad: 0.6, frecuencia: "monthly" },
   { ruta: "/privacidad", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/terminos", prioridad: 0.2, frecuencia: "yearly" },
