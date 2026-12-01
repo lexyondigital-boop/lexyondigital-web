@@ -248,17 +248,17 @@ export const SERVICIOS: Servicio[] = [
     slug: "capacitacion-marketing-digital",
     nombre: "Capacitación en Marketing Digital",
     resumen:
-      "Aprende a correr tus propias campañas de Meta Ads sin depender de una agencia. Talleres prácticos —desde cero hasta optimización avanzada— con acompañamiento real y plantillas listas para usar.",
+      "Asesoría uno a uno por videollamada: revisamos tu estrategia digital, la diseñamos con las 4P y te enseñamos Meta Ads paso a paso. $299 por sesión o tres por $499, IVA incluido.",
     descripcion:
-      "Talleres prácticos de Facebook e Instagram Ads pensados para dueños de negocio y equipos de marketing que quieren dejar de depender de terceros.",
+      "Asesoría particular de marketing digital para profesionistas y negocios sin experiencia: diagnóstico de tu estrategia, las 4P y Meta Ads paso a paso, con tu propia cuenta.",
     color: "marca",
     palabraClave: "curso de Meta Ads",
-    tituloSeo: "Curso de Meta Ads: Facebook e Instagram Ads | LexyonDigital",
+    tituloSeo: "Asesoría de Meta Ads y marketing digital 1 a 1 | LexyonDigital",
     descripcionSeo:
-      "Capacitación práctica en Meta Ads: aprende a crear, segmentar, medir y optimizar tus campañas de Facebook e Instagram sin depender de una agencia.",
-    h1: "Curso de Meta Ads: aprende a anunciarte en Facebook e Instagram",
+      "Asesoría particular de marketing digital: diagnóstico, estrategia con las 4P y Meta Ads paso a paso. $299 por sesión o tres por $499.",
+    h1: "Publicas, ¿pero te escriben?",
     intro:
-      "Pagar una agencia sin entender qué hace con tu presupuesto sale caro. En nuestra capacitación de Meta Ads aprendes a crear y manejar tus propias campañas de Facebook e Instagram: desde configurar el Administrador de anuncios hasta leer los resultados y decidir dónde invertir el siguiente peso.",
+      "Asesoría uno a uno por videollamada: revisamos tu estrategia, la diseñamos con las 4P y te enseñamos Meta Ads paso a paso.",
     beneficios: [
       {
         titulo: "Práctico desde la primera sesión",
@@ -289,7 +289,7 @@ export const SERVICIOS: Servicio[] = [
     ],
     pasos: [
       { titulo: "Diagnóstico", texto: "Revisamos tu negocio, tu cuenta y tus objetivos para definir por dónde empezar." },
-      { titulo: "Talleres prácticos", texto: "Sesiones paso a paso en las que construyes tus campañas con nuestra guía." },
+      { titulo: "Sesiones prácticas", texto: "Sesiones paso a paso en las que construyes tus campañas con nuestra guía." },
       { titulo: "Acompañamiento", texto: "Resolvemos dudas mientras tus campañas corren y ajustamos con datos reales." },
     ],
     paraQuien: [
@@ -306,7 +306,7 @@ export const SERVICIOS: Servicio[] = [
       },
       {
         pregunta: "¿Necesito experiencia previa?",
-        respuesta: "No. Empezamos desde la configuración de la cuenta y avanzamos al ritmo del grupo.",
+        respuesta: "No. Empezamos desde la configuración de la cuenta y avanzamos a tu ritmo.",
       },
       {
         pregunta: "¿Cuánto debo invertir en anuncios?",
@@ -320,8 +320,8 @@ export const SERVICIOS: Servicio[] = [
     ],
     cta: {
       titulo: "Aprende a anunciarte con resultados",
-      texto: "Escríbenos y te decimos qué taller va mejor con tu negocio.",
-      boton: "Quiero información del curso",
+      texto: "Escríbenos y te decimos qué sesión va mejor con tu negocio.",
+      boton: "Quiero información",
       destino: "whatsapp",
       agenda: "Agenda una sesión",
       mensajeWhatsapp: "Hola, quiero información de la capacitación en Meta Ads.",

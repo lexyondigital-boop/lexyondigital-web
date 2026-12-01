@@ -5,9 +5,11 @@ import { SERVICIOS, type Servicio } from "@/lib/servicios";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { NOMBRE_SITIO, URL_SITIO, URL_WHATSAPP } from "@/lib/sitio";
 
-// El agente de IA tiene su propia landing en (landing)/servicios.
+// Servicios con página propia en (landing)/servicios.
+const CON_LANDING = ["automatizacion-agentes-ia", "capacitacion-marketing-digital"];
+
 export function generateStaticParams() {
-  return SERVICIOS.filter((s) => s.slug !== "automatizacion-agentes-ia").map((s) => ({ slug: s.slug }));
+  return SERVICIOS.filter((s) => !CON_LANDING.includes(s.slug)).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

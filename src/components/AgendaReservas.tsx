@@ -15,6 +15,7 @@ import {
   type InfoAgenda,
   type ResultadoReserva,
 } from "@/lib/agenda";
+import { evento } from "@/lib/medicion";
 import { URL_WHATSAPP } from "@/lib/sitio";
 
 // /agenda: tipo de sesión → día y hora → datos → listo. Todo lo decide la
@@ -109,7 +110,12 @@ function Campo({ campo, valor, error, onCambio }: { campo: CampoAgenda; valor: s
   );
 }
 
-export function AgendaReservas({ tipoBuscado }: { tipoBuscado?: string }) {
+// Dentro de una landing: `servicio` se antepone al motivo de la cita (la agenda
+// es la misma para todos los servicios) y `ancla` es el id al que se regresa la
+// vista en cada paso, en vez del inicio de la página.
+type PropsAgenda = { tipoBuscado?: string; servicio?: string; ancla?: string };
+
+export function AgendaReservas(props: PropsAgenda) {
   const [info, setInfo] = useState<InfoAgenda | null>(null);
   const [noDisponible, setNoDisponible] = useState(false);
 
@@ -134,10 +140,10 @@ export function AgendaReservas({ tipoBuscado }: { tipoBuscado?: string }) {
     );
   }
   if (!info) return <p className="py-20 text-center text-sm text-[var(--color-texto-mute)]">Cargando la agenda…</p>;
-  return <Reservar info={info} tipoBuscado={tipoBuscado} />;
+  return <Reservar info={info} {...props} />;
 }
 
-function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: string }) {
+function Reservar({ info, tipoBuscado, servicio, ancla }: PropsAgenda & { info: InfoAgenda }) {
   const meses = useMemo(() => mesesNavegables(info.hoy, info.diasMaximos), [info.hoy, info.diasMaximos]);
   const ap = info.apariencia;
   const tieneAviso = !!(ap.avisoPrivacidadUrl || ap.avisoPrivacidadTexto);
@@ -211,6 +217,11 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
     };
   }, [fecha, tipoId, necesitaTipo, recarga]);
 
+  function subir() {
+    if (ancla) document.getElementById(ancla)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   async function confirmar() {
     setEnviando(true);
     setError(null);
@@ -224,7 +235,7 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
         fecha,
         hora_inicio: hora?.hora_inicio,
         ...(tipoId ? { tipo_cita_id: tipoId } : {}),
-        datos,
+        datos: servicio ? { ...datos, motivo: [servicio, datos.motivo?.trim()].filter(Boolean).join(" ") } : datos,
         acepta_aviso: aceptaAviso,
         turnstile_token: captcha,
         sitio_web: trampa,
@@ -234,7 +245,8 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
     setEnviando(false);
     if (res?.ok) {
       setListo(json as ResultadoReserva);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      evento("cita_agendada", { pagina: window.location.pathname, ...(servicio ? { servicio } : {}) });
+      subir();
       return;
     }
     setErrores(json.errores ?? {});
@@ -269,6 +281,7 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
             <span className="block text-[var(--color-texto-mute)]">
               {etiquetaFecha(fecha, { weekday: "long", day: "numeric", month: "long" })} · {hora.hora_inicio} – {hora.hora_fin} (hora de {zona})
             </span>
+            {servicio && <span className="block text-[var(--color-texto-mute)]">{servicio}</span>}
           </div>
           <div className="mt-5 space-y-4">
             {info.campos.map((c) => (
@@ -469,6 +482,7 @@ function Reservar({ info, tipoBuscado }: { info: InfoAgenda; tipoBuscado?: strin
                   onClick={() => {
                     setError(null);
                     setEnDatos(true);
+                    if (ancla) subir();
                   }}
                   className={botonAccion}
                   style={estiloAccion}

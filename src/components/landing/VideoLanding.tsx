@@ -2,24 +2,23 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { VIDEO_PROPIO, VIDEO_YOUTUBE } from "@/lib/landing-agentes-ia";
 import { evento } from "@/lib/medicion";
 import { embedYoutube } from "@/lib/youtube";
 
 // El video (YouTube o propio) se carga hasta que la persona pulsa play. Sin
 // ninguno de los dos muestra solo la imagen.
-export function VideoLanding() {
+export function VideoLanding({ youtube, propio, tema }: { youtube: string; propio: string; tema: string }) {
   const [activo, setActivo] = useState(false);
   const imagen = <Image src="/landing/agentes-ia/escena.jpg" alt="Presentador de LexyonDigital en su escritorio" width={1600} height={900} sizes="(max-width: 860px) 100vw, 640px" preload />;
 
-  if (!VIDEO_YOUTUBE && !VIDEO_PROPIO) return <div className="video">{imagen}</div>;
+  if (!youtube && !propio) return <div className="video">{imagen}</div>;
   return (
     <div className="video">
       {!activo ? (
         <button
           className="play"
           type="button"
-          aria-label="Reproducir video: cómo trabaja el agente de IA"
+          aria-label={`Reproducir video: ${tema}`}
           onClick={() => {
             setActivo(true);
             evento("video_play", { pagina: window.location.pathname });
@@ -32,10 +31,10 @@ export function VideoLanding() {
             </svg>
           </span>
         </button>
-      ) : VIDEO_YOUTUBE ? (
-        <iframe src={`${embedYoutube(VIDEO_YOUTUBE)}&autoplay=1`} title="Video del agente de IA" allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
+      ) : youtube ? (
+        <iframe src={`${embedYoutube(youtube)}&autoplay=1`} title={`Video: ${tema}`} allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
       ) : (
-        <video src={VIDEO_PROPIO} controls autoPlay playsInline />
+        <video src={propio} controls autoPlay playsInline />
       )}
     </div>
   );
