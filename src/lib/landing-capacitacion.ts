@@ -3,8 +3,8 @@
 // ID del video de YouTube (lo que va después de watch?v=). Vacío = se usa VIDEO_PROPIO.
 export const VIDEO_YOUTUBE: string = "";
 
-// Provisional: es el video corto de la tarjeta (presentador generado con IA).
-export const VIDEO_PROPIO: string = "/videos/capacitacion.mp4";
+// Provisional (presentador generado con IA) hasta tener el grabado en YouTube.
+export const VIDEO_PROPIO: string = "/videos/capacitacion-landing.mp4";
 
 // Precios en pesos, IVA incluido.
 export const PRECIO_SESION = 299;
