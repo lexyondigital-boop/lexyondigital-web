@@ -19,7 +19,17 @@ export type Servicio = {
   pasos: { titulo: string; texto: string }[];
   paraQuien: string[];
   preguntas: { pregunta: string; respuesta: string }[];
-  cta: { titulo: string; texto: string; boton: string; destino: "registro" | "whatsapp"; mensajeWhatsapp?: string };
+  cta: {
+    titulo: string;
+    texto: string;
+    boton: string;
+    destino: "registro" | "whatsapp";
+    mensajeWhatsapp?: string;
+    // Botón secundario a la agenda en línea (/agenda). Solo en los servicios
+    // que atiende el profesional de esa agenda; legal y contable siguen por
+    // WhatsApp con sus especialistas.
+    agenda?: string;
+  };
   relacionados: string[]; // slugs
 };
 
@@ -125,6 +135,7 @@ export const SERVICIOS: Servicio[] = [
       texto: "Conecta tu WhatsApp y deja que el agente atienda a tus clientes mientras tú te enfocas en tu negocio.",
       boton: "Empezar prueba gratis",
       destino: "registro",
+      agenda: "Agenda una demo",
     },
     relacionados: ["paginas-web-seo", "capacitacion-marketing-digital"],
   },
@@ -228,6 +239,7 @@ export const SERVICIOS: Servicio[] = [
       texto: "Cuéntanos de tu negocio y te proponemos la página o landing que necesitas.",
       boton: "Quiero mi página web",
       destino: "whatsapp",
+      agenda: "Agenda una asesoría",
       mensajeWhatsapp: "Hola, quiero una página web o landing page con SEO para mi negocio.",
     },
     relacionados: ["capacitacion-marketing-digital", "automatizacion-agentes-ia"],
@@ -311,6 +323,7 @@ export const SERVICIOS: Servicio[] = [
       texto: "Escríbenos y te decimos qué taller va mejor con tu negocio.",
       boton: "Quiero información del curso",
       destino: "whatsapp",
+      agenda: "Agenda una sesión",
       mensajeWhatsapp: "Hola, quiero información de la capacitación en Meta Ads.",
     },
     relacionados: ["paginas-web-seo", "automatizacion-agentes-ia"],

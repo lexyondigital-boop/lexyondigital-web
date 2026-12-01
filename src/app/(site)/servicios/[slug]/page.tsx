@@ -77,6 +77,18 @@ function BotonCta({ s, className = "" }: { s: Servicio; className?: string }) {
   );
 }
 
+function BotonAgenda({ s, className = "" }: { s: Servicio; className?: string }) {
+  if (!s.cta.agenda) return null;
+  return (
+    <Link
+      href="/agenda"
+      className={`inline-block rounded-full border border-[var(--color-borde)] px-6 py-3 text-sm font-semibold text-[var(--color-texto)] hover:border-[var(--color-marca)] ${className}`}
+    >
+      {s.cta.agenda}
+    </Link>
+  );
+}
+
 const TITULO_SECCION = "text-2xl font-bold text-[var(--color-texto)] sm:text-3xl";
 const TARJETA = "rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-5";
 
@@ -111,6 +123,7 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
         <p className="mt-5 text-base leading-relaxed text-[var(--color-texto-mute)] sm:text-lg">{s.intro}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <BotonCta s={s} />
+          <BotonAgenda s={s} />
           {s.cta.destino === "registro" && (
             <Link
               href="/precios"
@@ -192,7 +205,10 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
       <section className="mt-16 rounded-3xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
         <h2 className="text-2xl font-bold text-[var(--color-texto)]">{s.cta.titulo}</h2>
         <p className="mx-auto mt-3 max-w-xl text-[var(--color-texto-mute)]">{s.cta.texto}</p>
-        <BotonCta s={s} className="mt-6" />
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <BotonCta s={s} />
+          <BotonAgenda s={s} />
+        </div>
       </section>
 
       {relacionados.length > 0 && (

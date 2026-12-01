@@ -215,7 +215,7 @@ export default function LandingAgentesIA() {
   <h2>Esta noche alguien te va a escribir. ¿Quién le contesta?</h2>
   <p className="lead">Conecta tu WhatsApp y deja que el agente atienda mientras trabajas o descansas.</p>
   <Link className="btn" data-ubicacion="cta_cierre" href="/registro">Empezar prueba gratis</Link>
-  <p className="nota">14 días gratis, sin tarjeta de crédito. ¿Dudas? <a className="t" data-ubicacion="whatsapp" href={URL_WHATSAPP} target="_blank" rel="noreferrer">Escríbenos por WhatsApp</a>.</p>
+  <p className="nota">14 días gratis, sin tarjeta de crédito. ¿Dudas? <a className="t" data-ubicacion="whatsapp" href={URL_WHATSAPP} target="_blank" rel="noreferrer">Escríbenos por WhatsApp</a> o <Link className="t" data-ubicacion="agenda" href="/agenda">agenda una demo</Link>.</p>
 </div></div></section>
       </main>
       <footer className="legal"><div className="w">

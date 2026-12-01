@@ -33,7 +33,12 @@ export default function ContactoPage() {
         negocios de todo México.
       </p>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Link href="/agenda" className={TARJETA}>
+          <p className="text-sm text-[var(--color-texto-mute)]">Agenda</p>
+          <p className="mt-1 font-semibold text-[var(--color-texto)]">Agenda una sesión</p>
+          <p className="mt-1 text-sm text-[var(--color-texto-mute)]">Elige día y hora en línea</p>
+        </Link>
         <a href={whatsapp} target="_blank" rel="noreferrer" className={TARJETA}>
           <p className="text-sm text-[var(--color-texto-mute)]">WhatsApp</p>
           <p className="mt-1 font-semibold text-[var(--color-texto)]">Escríbenos ahora</p>

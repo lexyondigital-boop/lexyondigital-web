@@ -15,7 +15,6 @@ const ENLACES = [
   { href: "/blog", label: "Blog" },
   { href: "/tienda", label: "Tienda" },
   { href: "/acerca-de", label: "Quiénes somos" },
-  { href: "/agenda", label: "Agenda" },
 ];
 
 export function SiteHeader() {
