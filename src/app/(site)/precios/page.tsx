@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BannerPrueba } from "@/components/BannerPrueba";
+import { AVISO_OFERTA } from "@/lib/landing-agentes-ia";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { URL_WHATSAPP } from "@/lib/sitio";
 import { COMPARATIVA, CONSUMO_USD, EXTRAS, PAQUETES, RECARGAS_USD, descuento, pesos } from "@/lib/planes";
@@ -161,12 +162,14 @@ export default function PreciosPage() {
                 Implementación (pago único): conexión con Meta, agente de IA, plantillas y flujos
               </span>
               <span className="shrink-0 text-right font-semibold tabular-nums text-[var(--color-texto)]">
-                {PAQUETES.map((p) => pesos(p.implementacion)).join(" · ")}
+                <s className="block font-normal text-[var(--color-texto-mute)]">{PAQUETES.map((p) => pesos(p.implementacion)).join(" · ")}</s>
+                Gratis al contratar
               </span>
             </li>
           </ul>
           <p className="mt-2 text-xs text-[var(--color-texto-mute)]">
-            La implementación es opcional y varía por plan (Esencial · Profesional · Empresarial). Puedes configurar
+            La implementación es opcional y su precio varía por plan (Esencial · Profesional · Empresarial). {AVISO_OFERTA}:
+            es gratis en los tres planes al contratar tu primer mes. También puedes configurar
             tu cuenta tú mismo con nuestras guías.
           </p>
         </div>

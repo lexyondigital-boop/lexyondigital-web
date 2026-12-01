@@ -33,7 +33,7 @@ export function MedicionGoogle() {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
       const ev = eventoDeEnlace(a.getAttribute("href") ?? "");
-      if (ev) evento(ev.nombre, { destino: ev.destino, pagina: window.location.pathname, texto: (a.textContent ?? "").trim().slice(0, 80) });
+      if (ev) evento(ev.nombre, { destino: ev.destino, pagina: window.location.pathname, texto: (a.textContent ?? "").trim().slice(0, 80), ...(a.dataset.ubicacion ? { ubicacion: a.dataset.ubicacion } : {}) });
     };
     document.addEventListener("click", alClic, { capture: true });
     return () => {
