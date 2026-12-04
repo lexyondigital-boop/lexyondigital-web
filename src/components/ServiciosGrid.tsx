@@ -53,8 +53,11 @@ const ICONOS: Record<string, React.ReactNode> = {
   ),
 };
 
+// --color-icono (solo en Tornasol Claro) pinta todos los íconos de un mismo
+// turquesa; en los demás temas no existe y cada ficha usa su color.
 function colorDe(color: Servicio["color"]) {
-  return color === "ia" ? "var(--color-ia)" : color === "datos" ? "var(--color-datos)" : "var(--color-marca)";
+  const propio = color === "ia" ? "var(--color-ia)" : color === "datos" ? "var(--color-datos)" : "var(--color-marca)";
+  return `var(--color-icono, ${propio})`;
 }
 
 export function ServiciosGrid() {
@@ -106,7 +109,7 @@ export function ServiciosGrid() {
         >
           <span
             className="flex h-12 w-12 items-center justify-center rounded-xl"
-            style={{ background: "color-mix(in srgb, var(--color-marca) 14%, transparent)", color: "var(--color-marca)" }}
+            style={{ background: "color-mix(in srgb, var(--color-icono, var(--color-marca)) 14%, transparent)", color: "var(--color-icono, var(--color-marca))" }}
           >
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
               <path

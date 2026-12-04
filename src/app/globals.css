@@ -28,6 +28,7 @@
   --color-marca-fg: #ffffff;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
+  --color-icono: #35d6c4;
   --color-accion: #35d6c4;
   --color-accion-fg: #1c1123;
   --color-en-vivo: #7ea616;
@@ -55,6 +56,7 @@
     --color-marca-fg: #000000;
     --color-ia: #ec4899;
     --color-datos: #f7845e;
+    --color-icono: initial;
     --color-accion: #ffffff;
     --color-accion-fg: #000000;
     --color-en-vivo: #c6ff3d;
@@ -79,6 +81,7 @@
   --color-marca-fg: #000000;
   --color-ia: #ec4899;
   --color-datos: #f7845e;
+  --color-icono: initial;
   --color-accion: #ffffff;
   --color-accion-fg: #000000;
   --color-en-vivo: #c6ff3d;
@@ -101,6 +104,7 @@
   --color-marca: #a855f7;
   --color-ia: #ec4899;
   --color-datos: #35d6c4;
+  --color-icono: initial;
   --color-accion: #c6ff3d;
   --color-accion-fg: #10130a;
   --color-en-vivo: #c6ff3d;
@@ -123,6 +127,7 @@
   --color-marca: #0b7a70;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
+  --color-icono: #35d6c4;
   --color-accion: #35d6c4;
   --color-accion-fg: #1c1123;
   --color-en-vivo: #7ea616;

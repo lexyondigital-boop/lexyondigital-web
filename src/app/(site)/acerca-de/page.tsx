@@ -253,7 +253,7 @@ export default function AcercaDePage() {
             <div key={v.titulo} className={TARJETA}>
               <span
                 className="flex h-11 w-11 items-center justify-center rounded-xl"
-                style={{ background: "color-mix(in srgb, var(--color-marca) 14%, transparent)", color: "var(--color-marca)" }}
+                style={{ background: "color-mix(in srgb, var(--color-icono, var(--color-marca)) 14%, transparent)", color: "var(--color-icono, var(--color-marca))" }}
               >
                 {ICONO_VALOR[v.titulo]}
               </span>
