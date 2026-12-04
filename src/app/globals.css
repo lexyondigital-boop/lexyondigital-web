@@ -3,11 +3,11 @@
 /* ============================================================
    LexyonDigital — tokens de marca (mismo sistema que app.lexyondigital.com.mx)
    Cada tema no es solo una paleta: el rol de cada acento puede
-   cambiar de tratamiento entre temas (ej. el lima es botón de
-   acción en Negro/Tornasol Oscuro, pero baja a solo punto de
-   estado "en vivo" en Tornasol Claro, donde la acción pasa a
-   violeta sólido). Por eso --color-accion y --color-accion-fg
-   se redefinen por tema en vez de mapear un swatch fijo.
+   cambiar de tratamiento entre temas: el botón de acción es
+   blanco con texto negro en Negro, y lima (verde eléctrico) con
+   texto oscuro en Tornasol Oscuro y en Tornasol Claro. Por eso
+   --color-accion y --color-accion-fg se redefinen por tema en
+   vez de mapear un swatch fijo.
    ============================================================ */
 
 :root {
@@ -24,8 +24,8 @@
   --color-marca: #a855f7;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
-  --color-accion: #7c22ce;
-  --color-accion-fg: #ffffff;
+  --color-accion: #c6ff3d;
+  --color-accion-fg: #10130a;
   --color-en-vivo: #7ea616;
   --color-aviso: #b3690a;
 
@@ -50,8 +50,8 @@
     --color-marca: #a855f7;
     --color-ia: #ec4899;
     --color-datos: #35d6c4;
-    --color-accion: #c6ff3d;
-    --color-accion-fg: #10130a;
+    --color-accion: #ffffff;
+    --color-accion-fg: #000000;
     --color-en-vivo: #c6ff3d;
     --color-aviso: #ffb020;
 
@@ -73,8 +73,8 @@
   --color-marca: #a855f7;
   --color-ia: #ec4899;
   --color-datos: #35d6c4;
-  --color-accion: #c6ff3d;
-  --color-accion-fg: #10130a;
+  --color-accion: #ffffff;
+  --color-accion-fg: #000000;
   --color-en-vivo: #c6ff3d;
   --color-aviso: #ffb020;
 
@@ -117,8 +117,8 @@
   --color-marca: #a855f7;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
-  --color-accion: #7c22ce;
-  --color-accion-fg: #ffffff;
+  --color-accion: #c6ff3d;
+  --color-accion-fg: #10130a;
   --color-en-vivo: #7ea616;
   --color-aviso: #b3690a;
 
