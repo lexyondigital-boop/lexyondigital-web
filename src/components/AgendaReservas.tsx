@@ -47,7 +47,7 @@ function Pasos({ paso }: { paso: Paso }) {
               className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold"
               style={
                 hecho
-                  ? { background: "var(--color-marca)", color: "#fff" }
+                  ? { background: "var(--color-marca)", color: "var(--color-marca-fg)" }
                   : actual
                     ? estiloAccion
                     : { background: "var(--color-bg-elevada)", color: "var(--color-texto-mute)" }
@@ -427,7 +427,7 @@ function Reservar({ info, tipoBuscado, servicio, ancla }: PropsAgenda & { info: 
                         setError(null);
                       }}
                       className={`rounded-lg py-2.5 text-sm font-semibold transition-colors ${
-                        elegido ? "bg-[var(--color-marca)] text-white" : libre ? "bg-[var(--color-marca)]/15 text-[var(--color-texto)] hover:bg-[var(--color-marca)]/30" : "cursor-default text-[var(--color-texto-mute)] opacity-40"
+                        elegido ? "bg-[var(--color-marca)] text-[var(--color-marca-fg)]" : libre ? "bg-[var(--color-marca)]/15 text-[var(--color-texto)] hover:bg-[var(--color-marca)]/30" : "cursor-default text-[var(--color-texto-mute)] opacity-40"
                       }`}
                     >
                       {Number(f.slice(8))}
@@ -460,7 +460,7 @@ function Reservar({ info, tipoBuscado, servicio, ancla }: PropsAgenda & { info: 
                       key={h.hora_inicio}
                       type="button"
                       onClick={() => setHora(h)}
-                      className={`rounded-lg py-2.5 text-sm font-medium ${hora?.hora_inicio === h.hora_inicio ? "bg-[var(--color-marca)] font-bold text-white" : "border border-[var(--color-borde)] text-[var(--color-texto)] hover:border-[var(--color-borde-alto)]"}`}
+                      className={`rounded-lg py-2.5 text-sm font-medium ${hora?.hora_inicio === h.hora_inicio ? "bg-[var(--color-marca)] font-bold text-[var(--color-marca-fg)]" : "border border-[var(--color-borde)] text-[var(--color-texto)] hover:border-[var(--color-borde-alto)]"}`}
                     >
                       {h.hora_inicio}
                     </button>

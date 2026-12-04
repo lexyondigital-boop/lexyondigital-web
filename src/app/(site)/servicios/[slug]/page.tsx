@@ -179,7 +179,7 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
         <ol className="mt-6 grid gap-4 sm:grid-cols-3">
           {s.pasos.map((p, n) => (
             <li key={p.titulo} className={TARJETA}>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-marca)] text-sm font-bold text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-marca)] text-sm font-bold text-[var(--color-marca-fg)]">
                 {n + 1}
               </span>
               <h3 className="mt-3 font-semibold text-[var(--color-texto)]">{p.titulo}</h3>

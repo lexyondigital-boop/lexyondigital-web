@@ -111,7 +111,7 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
       <div className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
         <span
           className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-xl"
-          style={{ background: "var(--color-marca)", color: "#fff" }}
+          style={{ background: "var(--color-marca)", color: "var(--color-marca-fg)" }}
         >
           ✓
         </span>

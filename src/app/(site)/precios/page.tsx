@@ -48,7 +48,7 @@ export default function PreciosPage() {
             className={`${TARJETA} relative flex flex-col p-6 ${p.destacado ? "border-2 border-[var(--color-marca)]" : ""}`}
           >
             {p.destacado && (
-              <span className="absolute -top-3 left-6 rounded-full bg-[var(--color-marca)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+              <span className="absolute -top-3 left-6 rounded-full bg-[var(--color-marca)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-marca-fg)]">
                 Más popular
               </span>
             )}
