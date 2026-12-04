@@ -35,6 +35,16 @@ export function SiteFooter() {
                 Quiénes somos
               </Link>
             </li>
+            <li>
+              <Link href="/abogados" className="hover:text-[var(--color-texto)]">
+                Directorio de abogados
+              </Link>
+            </li>
+            <li>
+              <Link href="/contadores" className="hover:text-[var(--color-texto)]">
+                Directorio de contadores
+              </Link>
+            </li>
             <li>info@lexyondigital.com.mx</li>
             <li>
               <a href={`tel:${TELEFONO_E164}`} className="hover:text-[var(--color-texto)]">
