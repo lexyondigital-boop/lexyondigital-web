@@ -5,9 +5,10 @@
    Cada tema no es solo una paleta: el rol de cada acento puede
    cambiar de tratamiento entre temas: el botón de acción es
    blanco con texto negro en Negro, lima con texto oscuro en
-   Tornasol Oscuro, y verde esmeralda con texto blanco en Tornasol
-   Claro (donde enlaces y menú activo también van en esmeralda,
-   vía --color-marca). Por eso
+   Tornasol Oscuro, y turquesa (#35d6c4, el mismo de --color-datos)
+   con texto ciruela en Tornasol Claro, donde enlaces y menú activo
+   van en el turquesa oscuro #0b7a70 (--color-marca) para leerse
+   sobre blanco. Por eso
    --color-accion y --color-accion-fg se redefinen por tema en
    vez de mapear un swatch fijo.
    ============================================================ */
@@ -23,11 +24,11 @@
   --color-texto: #1c1123;
   --color-texto-mute: #6b5b74;
 
-  --color-marca: #047857;
+  --color-marca: #0b7a70;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
-  --color-accion: #047857;
-  --color-accion-fg: #ffffff;
+  --color-accion: #35d6c4;
+  --color-accion-fg: #1c1123;
   --color-en-vivo: #7ea616;
   --color-aviso: #b3690a;
 
@@ -116,11 +117,11 @@
   --color-texto: #1c1123;
   --color-texto-mute: #6b5b74;
 
-  --color-marca: #047857;
+  --color-marca: #0b7a70;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
-  --color-accion: #047857;
-  --color-accion-fg: #ffffff;
+  --color-accion: #35d6c4;
+  --color-accion-fg: #1c1123;
   --color-en-vivo: #7ea616;
   --color-aviso: #b3690a;
 
