@@ -24,6 +24,9 @@ export type Servicio = {
     texto: string;
     boton: string;
     destino: "registro" | "whatsapp";
+    // Mensaje inicial de WhatsApp. Lleva la frase de la línea de negocio
+    // («LexyonDigital Legal», «LexyonDigital Contable» o «LexyonDigital»)
+    // para que el agente sepa de qué línea viene el cliente.
     mensajeWhatsapp?: string;
     // Botón secundario a la agenda en línea (/agenda). Solo en los servicios
     // que atiende el profesional de esa agenda; legal y contable siguen por
@@ -240,7 +243,7 @@ export const SERVICIOS: Servicio[] = [
       boton: "Quiero mi página web",
       destino: "whatsapp",
       agenda: "Agenda una asesoría",
-      mensajeWhatsapp: "Hola, quiero una página web o landing page con SEO para mi negocio.",
+      mensajeWhatsapp: "Hola LexyonDigital, quiero una página web o landing page con SEO para mi negocio.",
     },
     relacionados: ["capacitacion-marketing-digital", "automatizacion-agentes-ia"],
   },
@@ -324,7 +327,7 @@ export const SERVICIOS: Servicio[] = [
       boton: "Quiero información",
       destino: "whatsapp",
       agenda: "Agenda una sesión",
-      mensajeWhatsapp: "Hola, quiero información de la capacitación en Meta Ads.",
+      mensajeWhatsapp: "Hola LexyonDigital, quiero información de la capacitación en Meta Ads.",
     },
     relacionados: ["paginas-web-seo", "automatizacion-agentes-ia"],
   },
@@ -401,7 +404,7 @@ export const SERVICIOS: Servicio[] = [
       texto: "Cuéntanos qué necesitas y te enviamos una propuesta sin compromiso.",
       boton: "Hablar con un asesor legal",
       destino: "whatsapp",
-      mensajeWhatsapp: "Hola, necesito asesoría legal para mi negocio.",
+      mensajeWhatsapp: "Hola, me interesa LexyonDigital Legal: necesito asesoría legal para mi negocio.",
     },
     relacionados: ["contabilidad", "automatizacion-agentes-ia"],
   },
@@ -465,7 +468,7 @@ export const SERVICIOS: Servicio[] = [
       texto: "Escríbenos y revisamos tu situación fiscal.",
       boton: "Hablar con un contador",
       destino: "whatsapp",
-      mensajeWhatsapp: "Hola, necesito apoyo con la contabilidad de mi negocio.",
+      mensajeWhatsapp: "Hola, me interesa LexyonDigital Contable: necesito apoyo con la contabilidad de mi negocio.",
     },
     relacionados: ["asesoria-legal", "automatizacion-agentes-ia"],
   },
