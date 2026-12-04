@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BannerPrueba } from "@/components/BannerPrueba";
-import { AVISO_OFERTA } from "@/lib/landing-agentes-ia";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { URL_WHATSAPP } from "@/lib/sitio";
-import { COMPARATIVA, CONSUMO_USD, EXTRAS, PAQUETES, RECARGAS_USD, descuento, pesos } from "@/lib/planes";
+import { COMPARATIVA, CONSUMO_USD, DESCUENTO_ANUAL, DIAS_PRUEBA, EXTRAS, PAQUETES, RECARGAS_USD, pesos } from "@/lib/planes";
 import { ETIQUETA_CALIDAD, ETIQUETA_NIVEL, MODELOS_IA, formatoPrecioModelo } from "@/lib/modelos-ia";
 
 export const metadata: Metadata = metadataPagina({
   titulo: "Precios — LexyonDigital",
   descripcion:
-    "Planes Esencial, Profesional y Empresarial desde $499 + IVA al mes: agente de IA para WhatsApp, CRM, agenda de citas, campañas y reportes. Prueba gratis 14 días.",
+    "Planes Esencial, Profesional y Empresarial desde $289 al mes con IVA incluido: agente de IA para WhatsApp, CRM, agenda de citas, campañas y reportes. Prueba gratis 7 días.",
   ruta: "/precios",
 });
 
@@ -27,13 +26,13 @@ export default function PreciosPage() {
     <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
       <header className="mx-auto max-w-2xl text-center">
         <span className="mb-3 inline-block rounded-full border border-[var(--color-borde)] px-3 py-1 text-xs font-medium uppercase tracking-wide text-[var(--color-texto-mute)]">
-          Precios en pesos mexicanos + IVA
+          Precios en pesos mexicanos, IVA incluido
         </span>
         <h1 className="text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-4xl">
           Un agente de IA para tu WhatsApp desde el primer plan
         </h1>
         <p className="mt-4 text-[var(--color-texto-mute)]">
-          Precio por cuenta, no por usuario. Sin plazo forzoso. Prueba gratis de 14 días con todo lo del plan
+          Precio por cuenta, no por usuario. Sin plazo forzoso. Prueba gratis de {DIAS_PRUEBA} días con todo lo del plan
           Profesional, sin tarjeta de crédito.
         </p>
         <div className="mt-6">
@@ -54,20 +53,12 @@ export default function PreciosPage() {
             )}
             <h2 className="text-lg font-semibold text-[var(--color-texto)]">{p.nombre}</h2>
             <p className="mt-1 text-sm text-[var(--color-texto-mute)]">{p.para}</p>
-            <p className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-              <s className="text-[var(--color-texto-mute)]" aria-label={`Precio de lista ${pesos(p.listaMensual)}`}>
-                {pesos(p.listaMensual)}
-              </s>
-              <span className="rounded-full px-2 py-0.5 text-xs font-semibold" style={{ background: "var(--color-datos)", color: "#06302b" }}>
-                {descuento(p.mensual, p.listaMensual)}% de descuento
-              </span>
-            </p>
-            <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+            <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
               <span className="text-4xl font-bold tracking-tight text-[var(--color-texto)]">{pesos(p.mensual)}</span>
-              <span className="text-sm text-[var(--color-texto-mute)]">MXN al mes + IVA</span>
+              <span className="text-sm text-[var(--color-texto-mute)]">MXN al mes, IVA incluido</span>
             </p>
             <p className="mt-1 text-sm text-[var(--color-texto-mute)]">
-              Anual: <s>{pesos(p.listaAnual)}</s> {pesos(p.anual)} + IVA (2 meses gratis)
+              Anual: {pesos(p.anual)} ({DESCUENTO_ANUAL} % de descuento)
             </p>
             <ul className="mt-6 flex-1 space-y-2.5 text-sm text-[var(--color-texto)]">
               {p.resumen.map((r) => (
@@ -88,7 +79,7 @@ export default function PreciosPage() {
                   : { border: "1px solid var(--color-borde-alto)", color: "var(--color-texto)" }
               }
             >
-              Probar gratis 14 días
+              Probar gratis {DIAS_PRUEBA} días
             </Link>
           </article>
         ))}
@@ -149,7 +140,7 @@ export default function PreciosPage() {
           <h2 id="t-extras" className="text-2xl font-bold text-[var(--color-texto)]">
             Extras
           </h2>
-          <p className="mt-2 text-sm text-[var(--color-texto-mute)]">Se suman a cualquier plan. Precios en MXN + IVA.</p>
+          <p className="mt-2 text-sm text-[var(--color-texto-mute)]">Se suman a cualquier plan. Precios en MXN, IVA incluido.</p>
           <ul className={`${TARJETA} mt-4 divide-y divide-[var(--color-borde)] text-sm`}>
             {EXTRAS.map((e) => (
               <li key={e.concepto} className="flex justify-between gap-4 px-5 py-3">
@@ -157,20 +148,10 @@ export default function PreciosPage() {
                 <span className="shrink-0 font-semibold tabular-nums text-[var(--color-texto)]">{e.precio}</span>
               </li>
             ))}
-            <li className="flex justify-between gap-4 px-5 py-3">
-              <span className="text-[var(--color-texto)]">
-                Implementación (pago único): conexión con Meta, agente de IA, plantillas y flujos
-              </span>
-              <span className="shrink-0 text-right font-semibold tabular-nums text-[var(--color-texto)]">
-                <s className="block font-normal text-[var(--color-texto-mute)]">{PAQUETES.map((p) => pesos(p.implementacion)).join(" · ")}</s>
-                Gratis al contratar
-              </span>
-            </li>
           </ul>
           <p className="mt-2 text-xs text-[var(--color-texto-mute)]">
-            La implementación es opcional y su precio varía por plan (Esencial · Profesional · Empresarial). {AVISO_OFERTA}:
-            es gratis en los tres planes al contratar tu primer mes. También puedes configurar
-            tu cuenta tú mismo con nuestras guías.
+            Con los créditos de LexyonDigital el agente usa un modelo económico; el complemento Modelo avanzado activa
+            Qwen Plus (cada respuesta cuenta doble en tu bolsa). Con tu propia API puedes usar cualquier modelo.
           </p>
         </div>
 
@@ -277,8 +258,8 @@ export default function PreciosPage() {
           <div>
             <dt className="font-semibold text-[var(--color-texto)]">¿Los precios incluyen IVA?</dt>
             <dd className="mt-1 text-[var(--color-texto-mute)]">
-              No. Los planes y extras están en pesos mexicanos y el saldo prepago en dólares; a todo se le suma el
-              16% de IVA al cobrar. El precio tachado es el precio de lista de cada plan.
+              Sí. Los planes y extras están en pesos mexicanos con el 16 % de IVA ya incluido: lo que ves es lo que
+              pagas. El saldo prepago está en dólares y a la recarga se le suma el IVA.
             </dd>
           </div>
           <div>
@@ -318,7 +299,7 @@ export default function PreciosPage() {
             className="rounded-xl px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
             style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)" }}
           >
-            Probar gratis 14 días
+            Probar gratis {DIAS_PRUEBA} días
           </Link>
           <a
             href={URL_WHATSAPP}

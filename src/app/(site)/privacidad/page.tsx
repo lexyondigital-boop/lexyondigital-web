@@ -71,7 +71,7 @@ export default function PrivacidadPage() {
       </p>
       <h3>2.4 Si visitas este sitio o llenas el formulario de prueba gratuita</h3>
       <p>
-        Al registrarte para la prueba gratuita de 14 días en lexyondigital.com.mx, recabamos el nombre y giro
+        Al registrarte para la prueba gratuita de 7 días en lexyondigital.com.mx, recabamos el nombre y giro
         de tu negocio, tu nombre, teléfono y correo, y tu dirección IP (esta última únicamente con fines de
         seguridad para prevenir abuso del formulario; se elimina a las 24 horas).
       </p>

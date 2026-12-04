@@ -282,7 +282,7 @@ export default function AcercaDePage() {
         <div className="rounded-3xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center sm:p-12">
           <h2 className="text-2xl font-bold text-[var(--color-texto)] sm:text-3xl">Empieza hoy, sin costo.</h2>
           <p className="mx-auto mt-3 max-w-xl text-[var(--color-texto-mute)]">
-            Prueba nuestro agente de IA gratis durante 14 días, o agenda una sesión en línea con un especialista para
+            Prueba nuestro agente de IA gratis durante 7 días, o agenda una sesión en línea con un especialista para
             revisar tu negocio.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">

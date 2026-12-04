@@ -1,42 +1,36 @@
 // Paquetes de la plataforma tal como se publican en /precios y se citan en
 // /terminos. Los límites y módulos son los mismos que aplica la app
 // (tabla public.planes en lexyondigital-saas): si cambian allá, se cambian
-// aquí. Precios en MXN SIN IVA.
+// aquí. Precios en MXN con IVA incluido (Ley Federal de Protección al
+// Consumidor, art. 7 bis); anual = 12 meses con 5 % de descuento.
 
 export type Paquete = {
   clave: "esencial" | "profesional" | "empresarial";
   nombre: string;
   mensual: number;
   anual: number;
-  // Precio de lista: se muestra tachado. Calculado para que el precio real
-  // sea un 10%, 20% y 30% de descuento en Esencial, Profesional y
-  // Empresarial; anual = 10 meses de lista (mismos valores que la tabla
-  // planes de la app).
-  listaMensual: number;
-  listaAnual: number;
-  implementacion: number;
   para: string;
   destacado?: boolean;
   resumen: string[];
 };
 
+export const DIAS_PRUEBA = 7;
+export const DESCUENTO_ANUAL = 5;
+
 export const PAQUETES: Paquete[] = [
   {
     clave: "esencial",
     nombre: "Esencial",
-    mensual: 499,
-    anual: 4990,
-    listaMensual: 555,
-    listaAnual: 5550,
-    implementacion: 990,
+    mensual: 289,
+    anual: 3295,
     para: "Para el negocio que atiende y agenda por WhatsApp.",
     resumen: [
       "1 usuario y 1 número de WhatsApp",
-      "Agente de IA 24/7: 500 respuestas al mes",
+      "Agente de IA 24/7: 300 respuestas al mes",
       "Calendario con 1 profesional y Google Calendar",
       "Recordatorio automático de citas",
-      "10 automatizaciones activas",
-      "CRM con 500 contactos e importación CSV",
+      "5 automatizaciones activas",
+      "CRM con 300 contactos e importación CSV",
       "Dashboard general",
       "1 página web con IA",
     ],
@@ -44,16 +38,13 @@ export const PAQUETES: Paquete[] = [
   {
     clave: "profesional",
     nombre: "Profesional",
-    mensual: 799,
-    anual: 7990,
-    listaMensual: 999,
-    listaAnual: 9990,
-    implementacion: 1990,
+    mensual: 499,
+    anual: 5689,
     destacado: true,
     para: "Para el negocio con equipo de ventas y agenda compartida.",
     resumen: [
       "3 usuarios con permisos por agente",
-      "Agente de IA 24/7: 2,500 respuestas al mes",
+      "Agente de IA 24/7: 1,200 respuestas al mes",
       "Calendario con 3 profesionales",
       "CRM con 2,500 contactos y Google Sheets",
       "Pipeline de ventas con tareas",
@@ -65,15 +56,12 @@ export const PAQUETES: Paquete[] = [
   {
     clave: "empresarial",
     nombre: "Empresarial",
-    mensual: 1999,
-    anual: 19990,
-    listaMensual: 2856,
-    listaAnual: 28560,
-    implementacion: 3990,
+    mensual: 1399,
+    anual: 15949,
     para: "Para la empresa que automatiza, hace campañas y trabaja en campo.",
     resumen: [
       "10 usuarios y 2 números de WhatsApp",
-      "Agente de IA 24/7: 10,000 respuestas al mes",
+      "Agente de IA 24/7: 6,000 respuestas al mes",
       "Calendario con profesionales ilimitados",
       "CRM con 10,000 contactos",
       "50 automatizaciones activas y webhooks",
@@ -95,7 +83,7 @@ export const COMPARATIVA: Grupo[] = [
     titulo: "Capacidad",
     filas: [
       { concepto: "Usuarios", valores: ["1", "3", "10"] },
-      { concepto: "Contactos", valores: ["500", "2,500", "10,000"] },
+      { concepto: "Contactos", valores: ["300", "2,500", "10,000"] },
       { concepto: "Números de WhatsApp", valores: ["1", "1", "2"] },
     ],
   },
@@ -111,7 +99,9 @@ export const COMPARATIVA: Grupo[] = [
   {
     titulo: "Agente de inteligencia artificial",
     filas: [
-      { concepto: "Respuestas del agente al mes", valores: ["500", "2,500", "10,000"] },
+      { concepto: "Respuestas del agente al mes", valores: ["300", "1,200", "6,000"] },
+      { concepto: "Modelo de IA incluido", valores: ["Económico", "Económico", "Económico"] },
+      { concepto: "Modelo avanzado (Qwen Plus)", valores: ["Complemento", "Complemento", "Complemento"] },
       { concepto: "Base de conocimiento (PDF y sitio web)", valores: ["1 fuente", "5 fuentes", "Ilimitadas"] },
       { concepto: "Agenda, reagenda y cancela citas", valores: [true, true, true] },
     ],
@@ -146,7 +136,7 @@ export const COMPARATIVA: Grupo[] = [
   {
     titulo: "Marketing y automatización",
     filas: [
-      { concepto: "Automatizaciones activas", valores: ["10", "25", "50"] },
+      { concepto: "Automatizaciones activas", valores: ["5", "25", "50"] },
       { concepto: "Webhooks hacia otros sistemas", valores: [false, false, true] },
       { concepto: "Campañas por WhatsApp", valores: [false, true, true] },
       { concepto: "Campañas por correo", valores: [false, false, true] },
@@ -158,11 +148,14 @@ export const COMPARATIVA: Grupo[] = [
   },
 ];
 
+// Con IVA incluido. En el plan anual cada extra cuesta 12 meses con el mismo
+// 5 % de descuento.
 export const EXTRAS: { concepto: string; precio: string }[] = [
-  { concepto: "Usuario adicional", precio: "$129 al mes" },
-  { concepto: "1,000 contactos adicionales", precio: "$99 al mes" },
-  { concepto: "Número de WhatsApp adicional", precio: "$199 al mes" },
-  { concepto: "1,000 respuestas adicionales del agente de IA", precio: "$79 al mes" },
+  { concepto: "Usuario adicional", precio: "$149 al mes" },
+  { concepto: "1,000 contactos adicionales", precio: "$114 al mes" },
+  { concepto: "Número de WhatsApp adicional", precio: "$230 al mes" },
+  { concepto: "1,000 respuestas adicionales del agente de IA", precio: "$91 al mes" },
+  { concepto: "Modelo avanzado del agente (Qwen Plus): respuestas más completas", precio: "$100 al mes" },
 ];
 
 // Lo que tiene costo variable se paga con saldo prepago en dólares: el
@@ -182,10 +175,6 @@ export const CONSUMO_USD: { concepto: string; precio: string }[] = [
 
 // Montos de recarga que ofrece la app (Configuración → saldo), en USD.
 export const RECARGAS_USD = [10, 25, 50, 100];
-
-export function descuento(precio: number, lista: number) {
-  return Math.round((1 - precio / lista) * 100);
-}
 
 export function pesos(monto: number) {
   return `$${monto.toLocaleString("es-MX")}`;

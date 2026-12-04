@@ -143,7 +143,7 @@ export function Hero() {
 
         <div className="aparecer mt-9 flex flex-wrap justify-center gap-3 [animation-delay:1050ms]">
           <Link href="/registro" className="boton-brillo rounded-full px-6 py-3 text-sm font-semibold text-white">
-            Prueba gratis 14 días
+            Prueba gratis 7 días
           </Link>
           <a
             href="#servicios"

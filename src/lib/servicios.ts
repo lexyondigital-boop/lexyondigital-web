@@ -48,7 +48,7 @@ export const SERVICIOS: Servicio[] = [
     palabraClave: "agente de IA para WhatsApp",
     tituloSeo: "Agente de IA para WhatsApp que agenda citas | LexyonDigital",
     descripcionSeo:
-      "Agente de inteligencia artificial que responde tu WhatsApp 24/7, agenda citas en tu calendario y guarda cada cliente en un CRM. Prueba gratis 14 días.",
+      "Agente de inteligencia artificial que responde tu WhatsApp 24/7, agenda citas en tu calendario y guarda cada cliente en un CRM. Prueba gratis 7 días.",
     h1: "Agente de IA para WhatsApp que atiende y agenda por ti, 24/7",
     intro:
       "Cada mensaje que no contestas a tiempo es un cliente que se va con la competencia. Nuestro agente de inteligencia artificial responde tu WhatsApp al instante, a cualquier hora: resuelve dudas con la información de tu negocio, agenda, reagenda y cancela citas en tu calendario y guarda a cada persona en un CRM para que tu equipo dé seguimiento.",
@@ -130,11 +130,11 @@ export const SERVICIOS: Servicio[] = [
       {
         pregunta: "¿Cuánto cuesta?",
         respuesta:
-          "Hay tres paquetes mensuales según el número de usuarios, contactos y respuestas del agente. Puedes ver precios y lo que incluye cada uno en la página de precios, y probar la plataforma 14 días gratis.",
+          "Hay tres paquetes mensuales según el número de usuarios, contactos y respuestas del agente. Puedes ver precios y lo que incluye cada uno en la página de precios, y probar la plataforma 7 días gratis.",
       },
     ],
     cta: {
-      titulo: "Pruébalo 14 días gratis",
+      titulo: "Pruébalo 7 días gratis",
       texto: "Conecta tu WhatsApp y deja que el agente atienda a tus clientes mientras tú te enfocas en tu negocio.",
       boton: "Empezar prueba gratis",
       destino: "registro",

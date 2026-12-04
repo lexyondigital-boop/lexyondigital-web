@@ -31,7 +31,7 @@ export default function TerminosPage() {
 
       <h2>3. Registro y periodo de prueba</h2>
       <p>
-        Puedes registrarte para una prueba gratuita de 14 días sin necesidad de tarjeta de crédito, con las
+        Puedes registrarte para una prueba gratuita de 7 días sin necesidad de tarjeta de crédito, con las
         funciones y límites del plan Profesional. Al
         finalizar el periodo de prueba sin que se convierta en una suscripción de pago, el acceso a la cuenta
         se suspende. Eres responsable de la veracidad de la información que proporciones al registrarte y de
@@ -41,23 +41,20 @@ export default function TerminosPage() {
       <h2>4. Planes, precios y pagos</h2>
       <p>
         La plataforma se contrata en uno de los siguientes planes. Todos los precios están en pesos mexicanos
-        (MXN) y <strong>no incluyen el Impuesto al Valor Agregado (IVA)</strong>, que se agrega al momento del
-        cobro:
+        (MXN) e <strong>incluyen el Impuesto al Valor Agregado (IVA)</strong>; el plan anual equivale a doce
+        meses con un 5 % de descuento:
       </p>
       <ul>
         {PAQUETES.map((p) => (
           <li key={p.clave}>
-            <strong>{p.nombre}</strong>: {pesos(p.mensual)} MXN al mes + IVA, o {pesos(p.anual)} MXN al año + IVA
-            (precio de lista: {pesos(p.listaMensual)} MXN al mes y {pesos(p.listaAnual)} MXN al año).
+            <strong>{p.nombre}</strong>: {pesos(p.mensual)} MXN al mes, o {pesos(p.anual)} MXN al año, IVA incluido.
           </li>
         ))}
       </ul>
       <p>
-        Los precios anteriores son los que pagas; el precio de lista se muestra como referencia del
-        descuento vigente y podemos dejar de aplicar ese descuento a nuevas contrataciones con el aviso previsto
-        en esta sección. Los límites y funciones de cada plan (usuarios, contactos, números de WhatsApp, respuestas del agente
+        Los precios anteriores son los que pagas. Los límites y funciones de cada plan (usuarios, contactos, números de WhatsApp, respuestas del agente
         de inteligencia artificial, profesionales con agenda, automatizaciones, páginas web, reportes y
-        módulos incluidos), así como los precios de los extras, la implementación y las tarifas del saldo
+        módulos incluidos), así como los precios de los extras y complementos y las tarifas del saldo
         prepago, son los
         publicados en nuestra <a href="/precios">página de precios</a>, que forma parte de estos términos. Si
         contrataste condiciones especiales por escrito con LexyonDigital, prevalecen esas condiciones.

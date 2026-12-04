@@ -5,7 +5,7 @@ import { BotonFijo } from "@/components/landing/BotonFijo";
 import { DemoChat } from "@/components/landing/DemoChat";
 import { Giros } from "@/components/landing/Giros";
 import { VideoLanding } from "@/components/landing/VideoLanding";
-import { AVISO_OFERTA, VIDEO_PROPIO, VIDEO_YOUTUBE } from "@/lib/landing-agentes-ia";
+import { VIDEO_PROPIO, VIDEO_YOUTUBE } from "@/lib/landing-agentes-ia";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { PAQUETES, pesos, type Paquete } from "@/lib/planes";
 import { SERVICIOS } from "@/lib/servicios";
@@ -15,14 +15,14 @@ import { NOMBRE_SITIO, URL_SITIO, URL_WHATSAPP } from "@/lib/sitio";
 // Al ser un segmento fijo, gana sobre (site)/servicios/[slug].
 const RUTA = "/servicios/automatizacion-agentes-ia";
 const SERVICIO = SERVICIOS.find((s) => s.slug === "automatizacion-agentes-ia")!;
-const DESCRIPCION = "Agente de IA que responde tu WhatsApp 24/7, agenda citas y guarda cada cliente en un CRM. Para médicos, abogados y negocios. Prueba gratis 14 días.";
+const DESCRIPCION = "Agente de IA que responde tu WhatsApp 24/7, agenda citas y guarda cada cliente en un CRM. Para médicos, abogados y negocios. Prueba gratis 7 días.";
 
 export const metadata: Metadata = metadataPagina({ titulo: SERVICIO.tituloSeo, descripcion: DESCRIPCION, ruta: RUTA });
 
 const RESUMEN_PLAN: Record<Paquete["clave"], string[]> = {
-  esencial: ["1 usuario y 1 número de WhatsApp", "500 respuestas del agente al mes", "1 profesional en agenda", "500 contactos"],
-  profesional: ["3 usuarios con permisos", "2,500 respuestas del agente al mes", "3 profesionales en agenda", "2,500 contactos y campañas por WhatsApp"],
-  empresarial: ["10 usuarios y 2 números de WhatsApp", "10,000 respuestas del agente al mes", "Profesionales ilimitados", "10,000 contactos"],
+  esencial: ["1 usuario y 1 número de WhatsApp", "300 respuestas del agente al mes", "1 profesional en agenda", "300 contactos"],
+  profesional: ["3 usuarios con permisos", "1,200 respuestas del agente al mes", "3 profesionales en agenda", "2,500 contactos y campañas por WhatsApp"],
+  empresarial: ["10 usuarios y 2 números de WhatsApp", "6,000 respuestas del agente al mes", "Profesionales ilimitados", "10,000 contactos"],
 };
 
 const PREGUNTAS: [string, string][] = [
@@ -81,7 +81,7 @@ export default function LandingAgentesIA() {
       <h1>Que ningún cliente se quede sin respuesta en WhatsApp</h1>
       <p className="lead">Un agente de IA responde con la información de tu negocio y agenda, reagenda o cancela citas en tu calendario. De día y de noche.</p>
       <Link className="btn" data-ubicacion="cta_portada" href="/registro">Empezar prueba gratis</Link>
-      <p className="nota">14 días gratis, sin tarjeta de crédito.</p>
+      <p className="nota">7 días gratis, sin tarjeta de crédito.</p>
       <p className="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M8.3 12l2.6 2.6 4.8-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg><span>Somos Proveedor de Tecnología de Meta (Tech Provider)</span></p>
     </div>
     <div>
@@ -173,33 +173,33 @@ export default function LandingAgentesIA() {
   <h2>Todo esto recibes</h2>
   <div className="caja">
     <div className="g1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8" /><path d="M10.500 18.500h3" /></svg><h3>Sigue usando tu app de WhatsApp Business</h3><p>Con el mismo número, en tu celular. El agente atiende y tú escribes cuando quieras.</p></div>
-    <div className="g2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="2.800" y="13" width="4.200" height="6" rx="1.800" /><rect x="17" y="13" width="4.200" height="6" rx="1.800" /><path d="M19 19c0 1.800-2 2.700-5 2.700" /></svg><span className="lim">{AVISO_OFERTA}</span><h3>Te lo configuramos gratis al contratar tu primer mes</h3><p>Conexión con Meta, agente de IA, plantillas y flujos. Tiene un valor de {pesos(PAQUETES[0].implementacion)} a {pesos(PAQUETES[2].implementacion)} + IVA, según tu plan. En la prueba te asesoramos de forma personalizada, sin costo.</p></div>
+    <div className="g2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="2.800" y="13" width="4.200" height="6" rx="1.800" /><rect x="17" y="13" width="4.200" height="6" rx="1.800" /><path d="M19 19c0 1.800-2 2.700-5 2.700" /></svg><h3>Sin costo de implementación</h3><p>Te ayudamos con la conexión con Meta, el agente de IA, las plantillas y los flujos. En la prueba te asesoramos de forma personalizada, sin costo.</p></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4M8.500 14.700l2.300 2.300 4.200-4.300" /></svg><h3>Conexión con Google Calendar</h3><p>Las citas caen en el calendario que ya usas.</p></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8" /><path d="M12 7v6.500M9.200 11l2.800 2.800 2.800-2.800M9.500 17.500h5" /></svg><h3>App para Android, gratis</h3><p>Te enviamos el enlace para descargarla y atiendes desde el celular.</p></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="2.800" y="5" width="18.400" height="14" rx="3" /><path d="M2.800 9.800h18.400M6.500 15h4" /></svg><h3>Le pagas directo a Meta</h3><p>Los cargos de WhatsApp van con su tarifa oficial, sin recargos nuestros.</p></div>
-    <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.500" y="9" width="17" height="11.500" rx="2" /><path d="M3.500 13h17M12 9v11.500M12 9c-5 0-5.500-5.500-2.500-5.500C11.300 3.500 12 9 12 9zM12 9c5 0 5.500-5.500 2.500-5.500C12.700 3.500 12 9 12 9z" /></svg><h3>14 días con el plan Profesional</h3><p>La prueba incluye todo lo de ese plan, sin tarjeta.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.500" y="9" width="17" height="11.500" rx="2" /><path d="M3.500 13h17M12 9v11.500M12 9c-5 0-5.500-5.500-2.500-5.500C11.300 3.500 12 9 12 9zM12 9c5 0 5.500-5.500 2.500-5.500C12.700 3.500 12 9 12 9z" /></svg><h3>7 días con el plan Profesional</h3><p>La prueba incluye todo lo de ese plan, sin tarjeta.</p></div>
   </div>
   <Link className="btn" data-ubicacion="cta_recibes" href="/registro">Empezar prueba gratis</Link>
 </div></section>
 
 <section className="sec planes" id="planes"><div className="w">
   <h2>Elige tu plan. Pruébalo gratis primero.</h2>
-  <p className="lead oferta">Configuración gratis en los tres planes al contratar tu primer mes. <b>{AVISO_OFERTA}</b>.</p>
+  <p className="lead oferta">Precios con IVA incluido. Sin costo de implementación y sin plazo forzoso.</p>
   <div className="pl">
     {PAQUETES.map((p) => (
       <div key={p.clave} className={p.destacado ? "plan top1" : "plan"}>
         {p.destacado && <span className="pop">El más popular</span>}
         <h3>{p.nombre}</h3>
-        <div className="p">{pesos(p.mensual)} <small>MXN al mes + IVA</small></div>
+        <div className="p">{pesos(p.mensual)} <small>MXN al mes, IVA incluido</small></div>
         <ul>
           {RESUMEN_PLAN[p.clave].map((r) => <li key={r}>{r}</li>)}
-          <li className="gr">Configuración gratis <s>{pesos(p.implementacion)}</s></li>
+          <li className="gr">Sin costo de implementación</li>
         </ul>
         <Link className="btn" data-ubicacion={`cta_${p.clave}`} href={`/registro?plan=${p.clave}`}>Probar {p.nombre} gratis</Link>
       </div>
     ))}
   </div>
-  <p className="nota">14 días gratis, sin tarjeta de crédito. Los cargos de WhatsApp los pagas directo a Meta. Algunos modelos de IA gastan más de una respuesta. La configuración es gratis por tiempo limitado al contratar tu primer mes, en los tres planes; incluye conexión con Meta, agente de IA, plantillas y flujos.</p>
+  <p className="nota">7 días gratis, sin tarjeta de crédito. Los cargos de WhatsApp los pagas directo a Meta. Algunos modelos de IA gastan más de una respuesta. La configuración es gratis por tiempo limitado al contratar tu primer mes, en los tres planes; incluye conexión con Meta, agente de IA, plantillas y flujos.</p>
 </div></section>
 
 <section className="sec faq"><div className="w g">
@@ -215,7 +215,7 @@ export default function LandingAgentesIA() {
   <h2>Esta noche alguien te va a escribir. ¿Quién le contesta?</h2>
   <p className="lead">Conecta tu WhatsApp y deja que el agente atienda mientras trabajas o descansas.</p>
   <Link className="btn" data-ubicacion="cta_cierre" href="/registro">Empezar prueba gratis</Link>
-  <p className="nota">14 días gratis, sin tarjeta de crédito. ¿Dudas? <a className="t" data-ubicacion="whatsapp" href={URL_WHATSAPP} target="_blank" rel="noreferrer">Escríbenos por WhatsApp</a> o <Link className="t" data-ubicacion="agenda" href="/agenda">agenda una demo</Link>.</p>
+  <p className="nota">7 días gratis, sin tarjeta de crédito. ¿Dudas? <a className="t" data-ubicacion="whatsapp" href={URL_WHATSAPP} target="_blank" rel="noreferrer">Escríbenos por WhatsApp</a> o <Link className="t" data-ubicacion="agenda" href="/agenda">agenda una demo</Link>.</p>
 </div></div></section>
       </main>
       <footer className="legal"><div className="w">

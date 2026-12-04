@@ -5,8 +5,8 @@ import { PAQUETES } from "@/lib/planes";
 import { BannerPrueba } from "@/components/BannerPrueba";
 
 export const metadata: Metadata = metadataPagina({
-  titulo: "Prueba gratis 14 días — LexyonDigital",
-  descripcion: "Registra tu negocio y empieza a usar LexyonDigital gratis durante 14 días, sin tarjeta de crédito.",
+  titulo: "Prueba gratis 7 días — LexyonDigital",
+  descripcion: "Registra tu negocio y empieza a usar LexyonDigital gratis durante 7 días, sin tarjeta de crédito.",
   ruta: "/registro",
 });
 
