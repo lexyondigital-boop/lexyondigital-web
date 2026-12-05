@@ -138,7 +138,7 @@ function HeaderSubmarca({ submarca, ruta }: { submarca: Submarca; ruta: string }
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-borde)] bg-[var(--color-bg)]/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-4 max-[340px]:px-4 sm:gap-4 sm:px-8">
-        <Link href={c.inicio} onClick={() => setMenuAbierto(false)} aria-label={`LexyonDigital ${c.nombre}`}>
+        <Link href={c.inicio} onClick={() => setMenuAbierto(false)} aria-label={c.nombre}>
           <Logo submarca={c.nombre} />
         </Link>
 

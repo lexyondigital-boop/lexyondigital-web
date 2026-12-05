@@ -2,14 +2,14 @@ import type { Tema } from "@/context/ThemeContext";
 import { URL_WHATSAPP } from "@/lib/sitio";
 
 // Sub-marcas con su propio look dentro del sitio: tema fijo (sin selector),
-// logo "LexyonDigital Legal" / "LexyonDigital Contabilidad" y un menú solo
+// logo "LexyonLegal" / "LexyonContable" y un menú solo
 // con lo suyo. El pie de página sigue siendo el general por ahora.
 //   Legal:  /servicios/asesoria-legal y todo /abogados  -> tema Negro (naranja)
 //   Contable: /servicios/contabilidad y todo /contadores -> Blanco tornasol (turquesa)
 export type Submarca = "legal" | "contable";
 
 export type ConfigSubmarca = {
-  nombre: string; // lo que sigue a "LexyonDigital" en el logo
+  nombre: string; // nombre de la sub-marca, tal cual va en el logo
   tema: Tema;
   inicio: string;
   directorio: string;
@@ -19,7 +19,7 @@ export type ConfigSubmarca = {
 
 export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
   legal: {
-    nombre: "Legal",
+    nombre: "LexyonLegal",
     tema: "negro",
     inicio: "/servicios/asesoria-legal",
     directorio: "/abogados",
@@ -28,10 +28,12 @@ export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
       { href: "/abogados", label: "Buscar abogado" },
       { href: "/abogados/registro", label: "Soy abogado" },
     ],
+    // El mensaje conserva "LexyonDigital Legal": es la frase con la que el
+    // agente de WhatsApp reconoce la línea.
     whatsapp: `${URL_WHATSAPP}?text=${encodeURIComponent("Hola, me interesa LexyonDigital Legal.")}`,
   },
   contable: {
-    nombre: "Contabilidad",
+    nombre: "LexyonContable",
     tema: "tornasol-claro",
     inicio: "/servicios/contabilidad",
     directorio: "/contadores",

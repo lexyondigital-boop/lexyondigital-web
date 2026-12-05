@@ -26,7 +26,7 @@ export const CONFIG_DIRECTORIO: Record<
 > = {
   legal: {
     ruta: "/abogados",
-    marca: "LexyonDigital Legal",
+    marca: "LexyonLegal",
     plural: "abogados",
     singular: "abogado",
     tituloListado: "Directorio de abogados en México",
@@ -37,7 +37,7 @@ export const CONFIG_DIRECTORIO: Record<
   },
   contable: {
     ruta: "/contadores",
-    marca: "LexyonDigital Contable",
+    marca: "LexyonContable",
     plural: "contadores",
     singular: "contador",
     tituloListado: "Directorio de contadores en México",
