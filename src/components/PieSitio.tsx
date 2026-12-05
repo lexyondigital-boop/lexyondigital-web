@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { BotonPreferenciasCookies } from "@/components/MedicionGoogle";
-import { SUBMARCAS, submarcaDeRuta, type Submarca } from "@/lib/submarcas";
+import { SUBMARCAS, esGrupo, menuVisible, submarcaDeRuta, type Submarca } from "@/lib/submarcas";
 import { TELEFONO_E164, TELEFONO_VISIBLE } from "@/lib/sitio";
 
 const ENLACE = "hover:text-[var(--color-texto)]";
@@ -41,13 +41,21 @@ function PieSubmarca({ submarca }: { submarca: Submarca }) {
         <div>
           <h3 className="text-sm font-semibold text-[var(--color-texto)]">{c.nombre}</h3>
           <ul className="mt-3 space-y-2 text-sm text-[var(--color-texto-mute)]">
-            {c.menu.map((e) => (
-              <li key={e.href}>
-                <Link href={e.href} className={ENLACE}>
-                  {e.label}
-                </Link>
-              </li>
-            ))}
+            {menuVisible(c.menu)
+              .flatMap((item) => (esGrupo(item) ? item.hijos : [item]))
+              .map((e) => (
+                <li key={e.href}>
+                  {e.externo ? (
+                    <a href={e.href} target="_blank" rel="noopener noreferrer" className={ENLACE}>
+                      {e.label} ↗
+                    </a>
+                  ) : (
+                    <Link href={e.href} className={ENLACE}>
+                      {e.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
             <li>
               <a href="https://app.lexyondigital.com.mx" className={ENLACE}>
                 Ir a la plataforma

@@ -2,55 +2,105 @@ import type { Tema } from "@/context/ThemeContext";
 import { URL_WHATSAPP } from "@/lib/sitio";
 
 // Sub-marcas con su propio look dentro del sitio: tema fijo (sin selector),
-// logo "LexyonLegal" / "LexyonContable" y un menú solo
-// con lo suyo. El pie de página sigue siendo el general por ahora.
-//   Legal:  /servicios/asesoria-legal y todo /abogados  -> tema Negro (naranja)
-//   Contable: /servicios/contabilidad y todo /contadores -> Blanco tornasol (turquesa)
+// logo "LexyonLegal" / "LexyonContable", menú y pie de página propios.
+//   Legal:  todo /abogados (y /servicios/asesoria-legal)  -> tema Negro (naranja)
+//   Contable: todo /contadores (y /servicios/contabilidad) -> Blanco tornasol (turquesa)
 export type Submarca = "legal" | "contable";
+
+export type IconoMenu = "blog" | "libro" | "pergamino" | "edificio";
+
+export type EnlaceMenu = {
+  href: string;
+  label: string;
+  externo?: boolean; // se abre en pestaña nueva
+  icono?: IconoMenu;
+  oculto?: boolean; // listo pero sin mostrar todavía
+};
+
+export type ItemMenu = EnlaceMenu | { label: string; hijos: EnlaceMenu[] };
+
+export function esGrupo(item: ItemMenu): item is { label: string; hijos: EnlaceMenu[] } {
+  return "hijos" in item;
+}
+
+// Menú sin lo oculto (y sin grupos que se queden vacíos).
+export function menuVisible(menu: ItemMenu[]): ItemMenu[] {
+  return menu.flatMap((item): ItemMenu[] => {
+    if (!esGrupo(item)) return item.oculto ? [] : [item];
+    const hijos = item.hijos.filter((h) => !h.oculto);
+    return hijos.length ? [{ ...item, hijos }] : [];
+  });
+}
 
 export type ConfigSubmarca = {
   nombre: string; // nombre de la sub-marca, tal cual va en el logo
   tema: Tema;
   inicio: string;
   directorio: string;
-  menu: { href: string; label: string }[];
+  menu: ItemMenu[];
   whatsapp: string;
+  // "Próximamente" de los planes Despacho: avísame por WhatsApp.
+  whatsappPlanes: string;
   // Pie de página propio.
   descripcion: string;
   correo: string;
 };
 
+const SEMANARIO = "https://sjf.scjn.gob.mx/SJFHome/home";
+const DOF = "https://dof.gob.mx";
+const SAT = "https://www.sat.gob.mx";
+
+// Los mensajes de WhatsApp conservan "LexyonDigital Legal/Contable": es la
+// frase con la que el agente reconoce la línea.
+const wa = (texto: string) => `${URL_WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
 export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
   legal: {
     nombre: "LexyonLegal",
     tema: "negro",
-    inicio: "/servicios/asesoria-legal",
+    inicio: "/abogados",
     directorio: "/abogados",
     menu: [
-      { href: "/servicios/asesoria-legal", label: "Asesoría legal" },
       { href: "/abogados", label: "Buscar abogado" },
-      { href: "/abogados/registro", label: "Soy abogado" },
+      { href: "/abogados/registro", label: "¿Eres abogado?" },
+      {
+        label: "Centro jurídico",
+        hijos: [
+          { href: "/blog", label: "Blog", icono: "blog", oculto: true },
+          { href: SEMANARIO, label: "Semanario", icono: "libro", externo: true },
+          { href: DOF, label: "DOF", icono: "pergamino", externo: true },
+        ],
+      },
+      { href: "/abogados/precios", label: "Precios" },
     ],
-    // El mensaje conserva "LexyonDigital Legal": es la frase con la que el
-    // agente de WhatsApp reconoce la línea.
-    whatsapp: `${URL_WHATSAPP}?text=${encodeURIComponent("Hola, me interesa LexyonDigital Legal.")}`,
+    whatsapp: wa("Hola, me interesa LexyonDigital Legal."),
+    whatsappPlanes: wa("Hola, LexyonDigital Legal. Soy abogado y quiero que me avisen cuando estén los planes Despacho."),
     descripcion:
-      "Respaldo legal para emprendedores y pymes —registro de marca, contratos y aviso de privacidad— y un directorio de abogados con cédula revisada en todo México.",
+      "Directorio de abogados con cédula profesional revisada en todo México. Encuentra al abogado que necesitas por estado y especialidad y escríbele sin costo.",
     correo: "abogados@lexyondigital.com.mx",
   },
   contable: {
     nombre: "LexyonContable",
     tema: "tornasol-claro",
-    inicio: "/servicios/contabilidad",
+    inicio: "/contadores",
     directorio: "/contadores",
     menu: [
-      { href: "/servicios/contabilidad", label: "Contabilidad" },
       { href: "/contadores", label: "Buscar contador" },
-      { href: "/contadores/registro", label: "Soy contador" },
+      { href: "/contadores/registro", label: "¿Eres contador?" },
+      {
+        label: "Centro fiscal",
+        hijos: [
+          { href: "/blog", label: "Blog", icono: "blog", oculto: true },
+          { href: SAT, label: "SAT", icono: "edificio", externo: true },
+          { href: DOF, label: "DOF", icono: "pergamino", externo: true },
+        ],
+      },
+      { href: "/contadores/precios", label: "Precios" },
     ],
-    whatsapp: `${URL_WHATSAPP}?text=${encodeURIComponent("Hola, me interesa LexyonDigital Contable.")}`,
+    whatsapp: wa("Hola, me interesa LexyonDigital Contable."),
+    whatsappPlanes: wa("Hola, LexyonDigital Contable. Soy contador y quiero que me avisen cuando estén los planes Despacho."),
     descripcion:
-      "Contabilidad y cumplimiento fiscal para pymes y personas físicas —declaraciones, RESICO y facturación— y un directorio de contadores con cédula revisada en todo México.",
+      "Directorio de contadores con cédula profesional revisada en todo México. Encuentra al contador que necesitas por estado y especialidad y escríbele sin costo.",
     correo: "contadores@lexyondigital.com.mx",
   },
 };
@@ -70,8 +120,9 @@ export function submarcaDeRuta(ruta: string | null | undefined): Submarca | null
 }
 
 // Enlace activo del menú: el directorio queda activo también en los
-// perfiles (/abogados/ana-lopez-merida), no en el registro.
+// perfiles (/abogados/ana-lopez-merida), no en registro ni precios.
 export function enlaceActivo(ruta: string, href: string, config: ConfigSubmarca): boolean {
   if (ruta === href) return true;
-  return href === config.directorio && ruta.startsWith(`${href}/`) && ruta !== `${href}/registro`;
+  if (href !== config.directorio || !ruta.startsWith(`${href}/`)) return false;
+  return !["registro", "precios"].includes(ruta.slice(href.length + 1));
 }

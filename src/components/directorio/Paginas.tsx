@@ -109,8 +109,7 @@ export async function PaginaListado({ tipo, searchParams }: { tipo: TipoDirector
           { "@type": "ListItem", position: 2, name: c.tituloListado, item: `${URL_SITIO}${c.ruta}` },
         ],
       })}
-      <p className="text-sm font-semibold text-[var(--color-marca)]">{c.marca}</p>
-      <h1 className="mt-2 text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-5xl">{c.tituloListado}</h1>
+      <h1 className="text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-5xl">{c.tituloListado}</h1>
       <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--color-texto-mute)] sm:text-lg">{c.descripcion}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href={`${c.ruta}/registro`} className={BOTON_SECUNDARIO}>
@@ -186,8 +185,8 @@ export async function PaginaListado({ tipo, searchParams }: { tipo: TipoDirector
                 Ver todo México
               </Link>
             ) : (
-              <Link href={c.servicio} className={BOTON_SECUNDARIO}>
-                Conocer {c.marca}
+              <Link href={`${c.ruta}/precios`} className={BOTON_SECUNDARIO}>
+                Cómo funciona y precios
               </Link>
             )}
           </div>
@@ -356,8 +355,7 @@ export async function PaginaRegistro({ tipo }: { tipo: TipoDirectorio }) {
         </Link>{" "}
         › <span className="text-[var(--color-texto)]">Registro</span>
       </nav>
-      <p className="mt-6 text-sm font-semibold text-[var(--color-marca)]">{c.marca}</p>
-      <h1 className="mt-2 text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-5xl">
+      <h1 className="mt-6 text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-5xl">
         Aparece en el directorio de {c.plural}
       </h1>
       <p className="mt-4 text-base leading-relaxed text-[var(--color-texto-mute)] sm:text-lg">
@@ -381,6 +379,9 @@ export async function PaginaRegistro({ tipo }: { tipo: TipoDirectorio }) {
           además un asistente con IA que responde a tus clientes las 24 horas (Despacho IA, $899 al mes con IVA). Te avisamos cuando estén
           disponibles.
         </p>
+        <Link href={`${c.ruta}/precios`} className="mt-3 inline-block text-sm font-semibold text-[var(--color-marca)] hover:underline">
+          Ver precios y planes →
+        </Link>
       </div>
     </section>
   );

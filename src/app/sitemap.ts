@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     publicadas("talleres", "slug, updated_at"),
     perfilesPublicados(),
   ]);
-  // Directorio: el registro siempre; el listado solo cuando ya tiene perfiles
+  // Directorio: registro y precios siempre; el listado solo cuando ya tiene perfiles
   // (vacío lleva noindex).
   const directorio = (["legal", "contable"] as const).flatMap((tipo) => {
     const c = CONFIG_DIRECTORIO[tipo];
@@ -59,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
       ...(suyos.length ? [{ url: `${URL_SITIO}${c.ruta}`, changeFrequency: "weekly" as const, priority: 0.7 }] : []),
       { url: `${URL_SITIO}${c.ruta}/registro`, changeFrequency: "monthly" as const, priority: 0.5 },
+      { url: `${URL_SITIO}${c.ruta}/precios`, changeFrequency: "monthly" as const, priority: 0.5 },
       ...suyos.map((p) => ({ url: `${URL_SITIO}${c.ruta}/${p.slug}`, lastModified: p.publicado_en ?? undefined, changeFrequency: "monthly" as const, priority: 0.5 })),
     ];
   });

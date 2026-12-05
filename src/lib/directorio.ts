@@ -20,7 +20,6 @@ export const CONFIG_DIRECTORIO: Record<
     singular: string;
     tituloListado: string;
     descripcion: string;
-    servicio: string;
     lineaWhatsapp: string;
   }
 > = {
@@ -32,7 +31,6 @@ export const CONFIG_DIRECTORIO: Record<
     tituloListado: "Directorio de abogados en México",
     descripcion:
       "Encuentra abogados por estado y especialidad: civil, familiar, mercantil, laboral, penal, marcas y más. Perfiles con cédula profesional revisada.",
-    servicio: "/servicios/asesoria-legal",
     lineaWhatsapp: "LexyonDigital Legal",
   },
   contable: {
@@ -43,7 +41,6 @@ export const CONFIG_DIRECTORIO: Record<
     tituloListado: "Directorio de contadores en México",
     descripcion:
       "Encuentra contadores por estado y especialidad: declaraciones, RESICO, nómina, facturación y defensa ante el SAT. Perfiles con cédula profesional revisada.",
-    servicio: "/servicios/contabilidad",
     lineaWhatsapp: "LexyonDigital Contable",
   },
 };
