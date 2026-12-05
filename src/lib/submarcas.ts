@@ -36,7 +36,7 @@ export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
     whatsapp: `${URL_WHATSAPP}?text=${encodeURIComponent("Hola, me interesa LexyonDigital Legal.")}`,
     descripcion:
       "Respaldo legal para emprendedores y pymes —registro de marca, contratos y aviso de privacidad— y un directorio de abogados con cédula revisada en todo México.",
-    correo: "contacto@lexyondigital.com.mx",
+    correo: "abogados@lexyondigital.com.mx",
   },
   contable: {
     nombre: "LexyonContable",
@@ -51,7 +51,7 @@ export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
     whatsapp: `${URL_WHATSAPP}?text=${encodeURIComponent("Hola, me interesa LexyonDigital Contable.")}`,
     descripcion:
       "Contabilidad y cumplimiento fiscal para pymes y personas físicas —declaraciones, RESICO y facturación— y un directorio de contadores con cédula revisada en todo México.",
-    correo: "contacto@lexyondigital.com.mx",
+    correo: "contadores@lexyondigital.com.mx",
   },
 };
 
