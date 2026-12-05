@@ -2,11 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
-import { SUBMARCAS } from "@/lib/submarcas";
 
 // /abogados/precios y /contadores/precios: qué cuesta buscar (nada) y los
-// planes para el profesional. Los planes Despacho van como "Próximamente"
-// con aviso por WhatsApp hasta que estén listos en la plataforma.
+// planes para el profesional. Todos llevan al registro: el perfil es gratis
+// y los planes Despacho se contratan después desde Mi plan en la plataforma.
 
 const TARJETA = "rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6";
 const BOTON_ACCION = "inline-block rounded-full px-6 py-3 text-center text-sm font-semibold transition-opacity hover:opacity-90";
@@ -47,7 +46,7 @@ function preguntas(tipo: TipoDirectorio) {
     },
     {
       p: "¿Puedo cancelar?",
-      r: "El perfil en el directorio es gratis y no tiene plazo forzoso: puedes pedir que lo demos de baja cuando quieras. Los planes Despacho se podrán contratar mes a mes o por año.",
+      r: "El perfil en el directorio es gratis y no tiene plazo forzoso: puedes pedir que lo demos de baja cuando quieras. Los planes Despacho se contratan mes a mes o por año desde Mi plan, y los cancelas cuando quieras.",
     },
   ];
 }
@@ -63,23 +62,34 @@ export function metadataPrecios(tipo: TipoDirectorio): Metadata {
 
 export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
   const c = CONFIG_DIRECTORIO[tipo];
-  const s = SUBMARCAS[tipo];
   const faq = preguntas(tipo);
 
+  const legal = tipo === "legal";
   const planes = [
     {
       nombre: "Despacho",
       precio: "$449",
       anual: "$5,119 al año",
-      texto: "Para atender las solicitudes del directorio desde la plataforma.",
-      items: ["Todo lo del plan Directorio", "Las solicitudes entran a tu CRM", "WhatsApp conectado al CRM", "Agenda de citas"],
+      texto: "Para atender las solicitudes del directorio y llevar tu despacho en la plataforma.",
+      items: [
+        "Todo lo del plan Directorio",
+        legal ? "Expedientes, audiencias y términos con alertas" : "Clientes fiscales, declaraciones e igualas",
+        "Las solicitudes entran a tu CRM",
+        "WhatsApp conectado al CRM",
+        "Agenda de citas",
+      ],
     },
     {
       nombre: "Despacho IA",
       precio: "$899",
       anual: "$10,249 al año",
       texto: "Para que nadie se quede sin respuesta, aunque estés en audiencia o fuera de horario.",
-      items: ["Todo lo del plan Despacho", "Asistente con IA que responde a tus clientes las 24 horas"],
+      items: [
+        "Todo lo del plan Despacho",
+        "Asistente con IA que responde a tus clientes las 24 horas",
+        legal ? "Le dice a cada cliente cómo va su expediente y cuándo es su audiencia" : "Le dice a cada cliente cómo van sus declaraciones y su iguala",
+        legal ? "Recordatorios por WhatsApp de sus audiencias" : "Recordatorios por WhatsApp de declaraciones e iguala",
+      ],
     },
   ];
 
@@ -124,7 +134,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       </div>
 
       {/* Profesionales */}
-      <h2 className="mt-16 text-xl font-semibold text-[var(--color-texto)] sm:text-2xl">Si eres {c.singular}</h2>
+      {/* /registro → "Soy abogado / Soy contador" llega directo aquí. */}
+      <h2 id="profesionales" className="mt-16 scroll-mt-24 text-xl font-semibold text-[var(--color-texto)] sm:text-2xl">
+        Si eres {c.singular}
+      </h2>
       <p className="mt-2 text-sm text-[var(--color-texto-mute)]">Precios en pesos mexicanos, IVA incluido.</p>
       <div className="mt-5 grid gap-5 md:grid-cols-3">
         <div className={`${TARJETA} flex flex-col`} style={{ borderColor: "var(--color-marca)" }}>
@@ -153,12 +166,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
 
         {planes.map((pl) => (
           <div key={pl.nombre} className={`${TARJETA} flex flex-col`}>
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-lg font-semibold text-[var(--color-texto)]">{pl.nombre}</h3>
-              <span className="rounded-full border border-[var(--color-borde)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-marca)]">
-                Próximamente
-              </span>
-            </div>
+            <h3 className="text-lg font-semibold text-[var(--color-texto)]">{pl.nombre}</h3>
             <p className="mt-1 text-sm text-[var(--color-texto-mute)]">{pl.texto}</p>
             <p className="mt-5 text-4xl font-bold text-[var(--color-texto)]">
               {pl.precio}
@@ -167,9 +175,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
             <p className="mt-1 text-sm text-[var(--color-texto-mute)]">o {pl.anual}</p>
             <Lista items={pl.items} />
             <div className="mt-auto pt-6">
-              <a href={s.whatsappPlanes} target="_blank" rel="noopener noreferrer" className={`${BOTON_SECUNDARIO} w-full`}>
-                Avísame por WhatsApp
-              </a>
+              <Link href={`${c.ruta}/registro`} className={`${BOTON_SECUNDARIO} w-full`}>
+                Empezar gratis
+              </Link>
+              <p className="mt-2 text-center text-xs text-[var(--color-texto-mute)]">Te registras gratis y lo contratas desde Mi plan.</p>
             </div>
           </div>
         ))}
