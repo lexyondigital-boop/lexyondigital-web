@@ -24,6 +24,10 @@ const PAGINAS_FIJAS: { ruta: string; prioridad: number; frecuencia: MetadataRout
   { ruta: "/privacidad", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/abogados/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/abogados/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/contadores/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/contadores/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/terminos", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/cookies", prioridad: 0.2, frecuencia: "yearly" },
 ];

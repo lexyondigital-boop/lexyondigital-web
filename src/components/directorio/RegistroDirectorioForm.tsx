@@ -235,7 +235,7 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
         <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} required className="mt-0.5" />
         <span>
           Confirmo que los datos son verdaderos y acepto el{" "}
-          <Link href="/privacidad/profesionales" className="underline">
+          <Link href={`${c.ruta}/privacidad/profesionales`} className="underline">
             aviso de privacidad
           </Link>{" "}
           y los{" "}

@@ -22,9 +22,14 @@ export function TablaAncha({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Responsable() {
+export function Responsable({ marca, linea }: { marca?: string; linea?: string }) {
   return (
     <>
+      {marca && linea && (
+        <p>
+          <strong>{marca}</strong> es la línea de LexyonDigital dedicada a {linea}.
+        </p>
+      )}
       <p>
         El responsable de tus datos personales es <strong>CONSULTINGOLD S.A.S. DE C.V.</strong> (RFC CON260325H62), con
         domicilio en Calle 127 número 624, Fraccionamiento Los Héroes, Mérida, Yucatán, C.P. 97306, México, titular de las
@@ -178,12 +183,11 @@ export function Seguridad() {
   );
 }
 
-export function EnlacesExternos({ extra }: { extra?: string }) {
+export function EnlacesExternos({ sitios }: { sitios: string }) {
   return (
     <p>
-      Nuestras páginas tienen enlaces a sitios que no controlamos, como el Semanario Judicial de la Federación, el Diario Oficial de
-      la Federación, el portal del SAT{extra ? `, ${extra}` : ""}. Al abrirlos sales de LexyonDigital y aplica el aviso de privacidad
-      de cada sitio; te recomendamos leerlo.
+      Nuestras páginas tienen enlaces a sitios que no controlamos, como {sitios}. Al abrirlos sales de LexyonDigital y aplica el
+      aviso de privacidad de cada sitio; te recomendamos leerlo.
     </p>
   );
 }

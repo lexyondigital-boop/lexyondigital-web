@@ -124,5 +124,5 @@ export function submarcaDeRuta(ruta: string | null | undefined): Submarca | null
 export function enlaceActivo(ruta: string, href: string, config: ConfigSubmarca): boolean {
   if (ruta === href) return true;
   if (href !== config.directorio || !ruta.startsWith(`${href}/`)) return false;
-  return !["registro", "precios"].includes(ruta.slice(href.length + 1));
+  return !["registro", "precios", "privacidad"].includes(ruta.slice(href.length + 1).split("/")[0]);
 }
