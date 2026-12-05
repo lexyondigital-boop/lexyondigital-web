@@ -77,8 +77,8 @@ export default function PrivacidadPage() {
         solicite (por ejemplo, identificación oficial del representante, comprobante de domicilio, constancia de
         situación fiscal o acta constitutiva). Estos datos y documentos se usan únicamente para tramitar y
         mantener el número ante el operador, se guardan en almacenamiento privado al que solo tiene acceso el
-        personal autorizado de LexyonDigital, y se transfieren a Twilio Inc. (sección 4) para su validación
-        regulatoria.
+        personal autorizado de LexyonDigital, y se entregan a nuestro proveedor de telefonía (sección 4) para su
+        validación regulatoria.
       </p>
       <h3>2.4 Si visitas este sitio o llenas el formulario de prueba gratuita</h3>
       <p>
@@ -134,31 +134,97 @@ export default function PrivacidadPage() {
         principal, usando los medios de contacto de la sección 8.
       </p>
 
-      <h2>4. Transferencia de datos a terceros</h2>
+      <h2>4. Proveedores de servicios de terceros</h2>
       <p>
-        Para operar el servicio, compartimos los datos estrictamente necesarios con los siguientes terceros,
-        cada uno bajo su propia política de privacidad y, en su caso, acuerdo de procesamiento de datos:
+        Para operar el servicio contratamos proveedores de servicios de terceros, a quienes entregamos solo los datos
+        estrictamente necesarios. Estos son los tipos de servicio que contratamos:
       </p>
-      <ul>
-        <li><strong>Meta Platforms, Inc.</strong> (WhatsApp Business Platform) — para enviar y recibir los mensajes de WhatsApp.</li>
-        <li><strong>OpenAI, L.L.C.</strong> — para generar respuestas de texto, transcribir audio de voz y generar imágenes, según la configuración de cada cuenta.</li>
-        <li><strong>Anthropic, PBC</strong> — como proveedor alternativo de generación de respuestas de texto con IA.</li>
-        <li><strong>xAI Corp.</strong> — como proveedor alternativo de generación de imágenes/video.</li>
-        <li><strong>Runway AI, Inc.</strong> — para generación de video, incluyendo, cuando el cliente use esa función, un video de referencia que este haya subido.</li>
-        <li><strong>Replicate, Inc.</strong> — como proveedor alternativo de generación de imágenes/video.</li>
-        <li><strong>ElevenLabs, Inc.</strong> — como proveedor alternativo de síntesis de voz.</li>
-        <li><strong>Retell AI, Inc.</strong> — para operar llamadas atendidas por agentes de voz con IA; recibe el nombre, teléfono y correo del contacto, además de la grabación y transcripción de la llamada.</li>
-        <li><strong>Google LLC</strong> — para agendar citas en Google Calendar, enviar correos (si el negocio conecta su Gmail) o respaldar contactos en Google Sheets/Drive, cuando el negocio activa esas integraciones.</li>
-        <li><strong>Twilio Inc.</strong> (Estados Unidos) — para enviar y recibir SMS, realizar, desviar y grabar llamadas telefónicas, y, cuando un negocio solicita un número a su nombre, para la validación regulatoria del número; recibe el número de teléfono del contacto, el contenido de los SMS, los datos y la grabación de las llamadas y, en el caso de los negocios que solicitan un número, sus datos de identificación y documentos.</li>
-        <li><strong>Zadarma Ltd.</strong> — como proveedor de telefonía para llamadas de voz.</li>
-        <li><strong>Stripe, Inc.</strong> — para procesar pagos y recargas de saldo.</li>
-        <li><strong>Supabase, Inc.</strong> — como proveedor de base de datos y almacenamiento donde se guarda la información.</li>
-        <li><strong>Hostinger International Ltd.</strong> — como proveedor del servidor donde corre la aplicación (no recibe datos personales de forma independiente, únicamente hospeda el cómputo).</li>
-        <li><strong>Cloudflare, Inc.</strong> — para verificación anti-abuso (captcha) en los formularios.</li>
-        <li><strong>Google LLC</strong> (Google Analytics 4 y Google Ads) — para medir el uso del sitio y la eficacia de nuestros anuncios, solo si aceptas las cookies de medición (sección 9).</li>
-      </ul>
+      <div className="-mx-1 overflow-x-auto px-1">
+        <table className="min-w-[600px]">
+          <thead>
+            <tr>
+              <th>Tipo de servicio</th>
+              <th>Para qué lo usamos</th>
+              <th>Qué datos recibe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Mensajería</strong>
+              </td>
+              <td>Enviar y recibir los mensajes de WhatsApp.</td>
+              <td>Número, nombre de perfil y contenido de los mensajes</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Inteligencia artificial</strong>
+              </td>
+              <td>Generar respuestas de texto, transcribir audios de voz, sintetizar voz y generar imágenes o videos, según la configuración de cada cuenta.</td>
+              <td>Contenido de las conversaciones y, cuando el negocio usa esas funciones, audios, imágenes o videos de referencia</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Agentes de voz</strong>
+              </td>
+              <td>Operar las llamadas atendidas por agentes de voz con inteligencia artificial.</td>
+              <td>Nombre, teléfono y correo del contacto; grabación y transcripción de la llamada</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Telefonía y SMS</strong>
+              </td>
+              <td>Enviar y recibir SMS, realizar, desviar y grabar llamadas y, cuando un negocio solicita un número a su nombre, tramitar su validación regulatoria.</td>
+              <td>Teléfono, contenido de los SMS, datos y grabación de las llamadas; en su caso, datos de identificación y documentos del negocio</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Calendario, correo y hojas de cálculo</strong>
+              </td>
+              <td>Agendar citas, enviar correos o respaldar contactos, solo cuando el negocio conecta sus propias cuentas.</td>
+              <td>Los datos de citas, correos o contactos que el negocio decida sincronizar</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Pagos</strong>
+              </td>
+              <td>Procesar pagos y recargas de saldo.</td>
+              <td>Datos del pago; el número completo de la tarjeta no lo vemos ni lo guardamos</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Alojamiento y almacenamiento en la nube</strong>
+              </td>
+              <td>Guardar la información en la base de datos y el almacenamiento de archivos.</td>
+              <td>Toda la información de la plataforma</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Servidores y correo electrónico</strong>
+              </td>
+              <td>Hacer funcionar el sitio y la aplicación, y enviar y recibir correos.</td>
+              <td>Solo la hospedan; no la usan por su cuenta</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Seguridad</strong>
+              </td>
+              <td>Verificar que quien llena un formulario es una persona y no un programa automatizado.</td>
+              <td>Datos técnicos de la visita</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Medición y publicidad</strong>
+              </td>
+              <td>Medir el uso del sitio y la eficacia de nuestros anuncios, solo si aceptas las cookies de medición (sección 9).</td>
+              <td>Identificadores de cookies y páginas vistas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
-        Estos proveedores tratan los datos por nuestra cuenta y según nuestras instrucciones (encargados), por lo que
+        Estos proveedores tratan los datos por nuestra cuenta y según nuestras instrucciones (encargados), con obligación
+        de confidencialidad, por lo que
         entregárselos no es una transferencia en términos del artículo 2, fracción XX, de la LFPDPPP. También podemos
         entregar datos a autoridades cuando una ley o una autoridad competente lo exija, en los casos que el artículo 36 de
         la LFPDPPP permite sin tu consentimiento. No vendemos tus datos personales ni los compartimos con terceros para
@@ -169,7 +235,7 @@ export default function PrivacidadPage() {
       <p>
         Parte de los datos personales que tratamos se almacenan y procesan fuera de México. Nuestra base de
         datos principal está hospedada en servidores ubicados en <strong>Estados Unidos</strong>, y los
-        terceros listados en la sección 4 operan, en su mayoría, desde Estados Unidos u otros países fuera de
+        proveedores de la sección 4 operan, en su mayoría, desde Estados Unidos u otros países fuera de
         México. Lo hacen como encargados, con las mismas obligaciones de confidencialidad y seguridad que tenemos
         nosotros y solo para prestarnos el servicio contratado. Si en el futuro necesitáramos transferir tus datos a un
         tercero fuera de México para un fin distinto, te lo informaremos y, cuando la ley lo pida, te pediremos tu
@@ -229,7 +295,7 @@ export default function PrivacidadPage() {
       <h2>9. Uso de cookies</h2>
       <p>
         El sitio lexyondigital.com.mx usa cookies técnicas necesarias para funcionar. Las cookies de medición y
-        publicidad de Google (Google Analytics 4 y Google Ads) solo se activan si pulsas &quot;Aceptar&quot; en el aviso de
+        publicidad de terceros solo se activan si pulsas &quot;Aceptar&quot; en el aviso de
         cookies; tu decisión se recuerda 12 meses y puedes cambiarla en &quot;Preferencias de cookies&quot;, al pie de
         cada página. Consulta el detalle completo en nuestra <Link href="/cookies">Política de Cookies</Link>.
       </p>
