@@ -20,7 +20,7 @@ function fichaDe(s: Servicio) {
 }
 
 // Servicios cuya tarjeta es un video corto (archivos en public/videos).
-const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia", "paginas-web-seo": "paginas-web", "capacitacion-marketing-digital": "capacitacion" };
+const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia", "paginas-web-seo": "paginas-web", "capacitacion-marketing-digital": "capacitacion", "asesoria-legal": "abogados" };
 
 const ICONOS: Record<string, React.ReactNode> = {
   "paginas-web-seo": (
@@ -86,8 +86,8 @@ export function ServiciosGrid() {
         {SERVICIOS.map((s) => VIDEOS[s.slug] ? (
           <TarjetaVideo
             key={s.slug}
-            href={`/servicios/${s.slug}`}
-            nombre={s.nombre}
+            href={fichaDe(s).href}
+            nombre={fichaDe(s).nombre}
             video={`/videos/${VIDEOS[s.slug]}.mp4`}
             mudo={`/videos/${VIDEOS[s.slug]}-mudo.mp4`}
             portada={`/videos/${VIDEOS[s.slug]}.jpg`}
