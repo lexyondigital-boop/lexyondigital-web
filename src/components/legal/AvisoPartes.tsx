@@ -44,15 +44,18 @@ export function Responsable({ marca, linea }: { marca?: string; linea?: string }
   );
 }
 
-export type Proveedor = { nombre: string; que: string; donde: string };
+// Proveedores por categoría de servicio, sin nombres de empresas ni de
+// herramientas (la ley pide informar las transferencias, no listar a los
+// encargados).
+export type Proveedor = { categoria: string; que: string };
 
 export const PROVEEDORES_BASE: Proveedor[] = [
-  { nombre: "Supabase, Inc.", que: "Base de datos, almacenamiento de archivos (incluidas las fotografías) e inicio de sesión", donde: "Estados Unidos" },
-  { nombre: "Hostinger International Ltd.", que: "Servidores donde corre el sitio y la plataforma, y correo electrónico", donde: "Centros de datos de Hostinger fuera de México" },
-  { nombre: "Cloudflare, Inc.", que: "Verificación anti-robots (Turnstile) en los formularios", donde: "Estados Unidos" },
-  { nombre: "Google LLC", que: "Medición del sitio (Google Analytics 4) y de anuncios (Google Ads), solo si aceptas las cookies", donde: "Estados Unidos" },
-  { nombre: "Meta Platforms, Inc.", que: "WhatsApp Business, cuando nos escribes por WhatsApp", donde: "Estados Unidos" },
-  { nombre: "OpenAI, L.L.C. y Anthropic, PBC", que: "Asistente con inteligencia artificial que contesta los mensajes de WhatsApp que nos envías", donde: "Estados Unidos" },
+  { categoria: "Alojamiento y almacenamiento en la nube", que: "Guardar la información del directorio, las fotografías y las cuentas, y operar el inicio de sesión" },
+  { categoria: "Servidores y correo electrónico", que: "Hacer funcionar el sitio y la plataforma, y enviar y recibir correos" },
+  { categoria: "Seguridad", que: "Verificar que quien llena un formulario es una persona y no un programa automatizado" },
+  { categoria: "Mensajería", que: "Enviar y recibir los mensajes de WhatsApp, cuando nos escribes por ese medio" },
+  { categoria: "Inteligencia artificial", que: "Generar las respuestas del asistente que contesta los mensajes que nos envías" },
+  { categoria: "Medición y publicidad", que: "Medir el uso del sitio y la eficacia de nuestros anuncios, solo si aceptas las cookies" },
 ];
 
 export function TablaProveedores({ extra = [] }: { extra?: Proveedor[] }) {
@@ -60,17 +63,17 @@ export function TablaProveedores({ extra = [] }: { extra?: Proveedor[] }) {
     <TablaAncha>
       <thead>
         <tr>
-          <th>Proveedor</th>
-          <th>Qué hace por nosotros</th>
-          <th>Dónde trata los datos</th>
+          <th>Tipo de servicio</th>
+          <th>Para qué lo usamos</th>
         </tr>
       </thead>
       <tbody>
         {[...PROVEEDORES_BASE, ...extra].map((p) => (
-          <tr key={p.nombre}>
-            <td>{p.nombre}</td>
+          <tr key={p.categoria}>
+            <td>
+              <strong>{p.categoria}</strong>
+            </td>
             <td>{p.que}</td>
-            <td>{p.donde}</td>
           </tr>
         ))}
       </tbody>
@@ -82,9 +85,10 @@ export function Proveedores({ extra = [] }: { extra?: Proveedor[] }) {
   return (
     <>
       <p>
-        Para operar usamos proveedores que tratan datos <strong>solo por nuestra cuenta y según nuestras instrucciones</strong>{" "}
-        (encargados). No pueden usarlos para fines propios y los obligamos por contrato a protegerlos. Entregarles datos no es
-        una transferencia en términos de la ley (artículo 2, fracción XX, de la LFPDPPP).
+        Para operar contratamos <strong>proveedores de servicios de terceros</strong> que tratan datos solo por nuestra cuenta y
+        según nuestras instrucciones (encargados). No pueden usarlos para fines propios y los obligamos por contrato a guardar
+        confidencialidad y protegerlos. Entregarles datos no es una transferencia en términos de la ley (artículo 2, fracción XX,
+        de la LFPDPPP). Estos son los tipos de servicio que contratamos:
       </p>
       <TablaProveedores extra={extra} />
     </>
@@ -196,7 +200,7 @@ export function Cookies() {
   return (
     <p>
       Usamos cookies técnicas necesarias para que el sitio y el inicio de sesión funcionen. Las cookies de medición y publicidad
-      de Google (Google Analytics 4 y Google Ads) <strong>solo se activan si pulsas &quot;Aceptar&quot;</strong> en el aviso de cookies;
+      de terceros <strong>solo se activan si pulsas &quot;Aceptar&quot;</strong> en el aviso de cookies;
       tu decisión se recuerda 12 meses y puedes cambiarla cuando quieras desde &quot;Preferencias de cookies&quot;, al pie de cada página.
       El detalle de cada cookie y su duración está en la <Link href="/cookies">Política de Cookies</Link>.
     </p>

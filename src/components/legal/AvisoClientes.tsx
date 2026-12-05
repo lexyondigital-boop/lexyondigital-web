@@ -132,8 +132,8 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
       <h3>De forma automática</h3>
       <ul>
         <li>La dirección IP desde la que envías la solicitud, que guardamos cifrada (no la dirección original) para prevenir abusos.</li>
-        <li>La verificación anti-robots de Cloudflare Turnstile en el formulario.</li>
-        <li>Cookies de medición de Google, solo si las aceptas (sección {n("cookies")}).</li>
+        <li>La verificación anti-robots del formulario.</li>
+        <li>Cookies de medición, solo si las aceptas (sección {n("cookies")}).</li>
       </ul>
       <p>No obtenemos datos tuyos de otras fuentes. Para buscar {c.singular} no necesitas cuenta ni darnos ningún dato.</p>
 
@@ -162,7 +162,7 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
       <p>
         Usamos lo que nos escribes para responder tus dudas y orientarte hacia un {c.singular} del directorio. En WhatsApp, un asistente
         con inteligencia artificial puede contestar primero; para generar la respuesta, el contenido de la conversación se procesa con
-        OpenAI o Anthropic (sección {n("compartimos")}). Una persona del equipo revisa los casos que lo necesitan. El asistente{" "}
+        un proveedor de inteligencia artificial (sección {n("compartimos")}). Una persona del equipo revisa los casos que lo necesitan. El asistente{" "}
         <strong>no da {e.asesoria}</strong>: para eso te conecta con un {c.singular}.
       </p>
 
@@ -197,7 +197,7 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
       <p>Estas finalidades no son necesarias para atenderte, pero nos ayudan a mejorar el servicio:</p>
       <ul>
         <li>
-          Medir el uso de {c.marca} y la eficacia de nuestros anuncios con Google Analytics 4 y Google Ads,{" "}
+          Medir el uso de {c.marca} y la eficacia de nuestros anuncios con herramientas de medición de terceros,{" "}
           <strong>solo si aceptas las cookies</strong>.
         </li>
         <li>Preguntarte, después de tu solicitud, cómo te fue con el {c.singular} o con el directorio (encuestas de satisfacción).</li>

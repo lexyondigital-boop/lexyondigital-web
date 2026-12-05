@@ -90,7 +90,7 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
     ],
     [
       "Planes de pago y facturación",
-      "Datos fiscales (RFC, razón social, régimen, código postal), plan, pagos; la tarjeta la procesa Stripe",
+      "Datos fiscales (RFC, razón social, régimen, código postal), plan, pagos; la tarjeta la procesa el proveedor de pagos",
       "Tú",
       "5 años, por obligación fiscal (Código Fiscal de la Federación)",
     ],
@@ -165,9 +165,9 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       <h3>De forma automática</h3>
       <ul>
         <li>La dirección IP desde la que te registras, que guardamos cifrada (no la dirección original) para prevenir registros falsos.</li>
-        <li>La verificación anti-robots de Cloudflare Turnstile en los formularios.</li>
+        <li>La verificación anti-robots de los formularios.</li>
         <li>Registros de acceso al panel (fecha, hora, navegador) por seguridad.</li>
-        <li>Cookies de medición de Google, solo si las aceptas (sección {n("cookies")}).</li>
+        <li>Cookies de medición, solo si las aceptas (sección {n("cookies")}).</li>
       </ul>
 
       <T id="usos" />
@@ -199,7 +199,7 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
         </tbody>
       </TablaAncha>
       <p>
-        Tu perfil es una página pública: puede aparecer en buscadores como Google y cualquier persona puede verla o compartirla. Cuando
+        Tu perfil es una página pública: puede aparecer en los buscadores de internet y cualquier persona puede verla o compartirla. Cuando
         lo actualizas o te das de baja, el cambio se refleja en nuestro sitio de inmediato, pero no controlamos las copias que guarden
         los buscadores u otros sitios. No escribas en tu descripción datos de tus clientes ni datos tuyos que no quieras hacer públicos.
       </p>
@@ -250,7 +250,7 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       <h3>{n("usos")}.6 Planes de pago y facturación</h3>
       <p>
         Si contratas un plan de pago, usamos tus datos fiscales para emitir tu CFDI y llevar nuestra contabilidad. Los pagos con tarjeta
-        los procesa <strong>Stripe</strong>: nosotros no vemos ni guardamos el número completo de tu tarjeta. Como los datos financieros
+        los procesa un <strong>proveedor de pagos certificado</strong>: nosotros no vemos ni guardamos el número completo de tu tarjeta. Como los datos financieros
         y patrimoniales requieren tu consentimiento expreso (artículo 7 de la LFPDPPP), te lo pediremos al contratar.
       </p>
 
@@ -298,8 +298,9 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
         <li>Enviarte novedades, contenido profesional, invitaciones y promociones de {c.marca} y LexyonDigital.</li>
         <li>Pedirte tu opinión en encuestas sobre el servicio.</li>
         <li>
-          Medir el uso del sitio y la eficacia de nuestros anuncios con Google Analytics 4 y Google Ads (solo si el visitante acepta las
-          cookies). Como el título de tu página de perfil incluye tu nombre, Google puede recibir ese título junto con la visita.
+          Medir el uso del sitio y la eficacia de nuestros anuncios con herramientas de medición de terceros (solo si el visitante
+          acepta las cookies). Como el título de tu página de perfil incluye tu nombre, esas herramientas pueden recibir ese título
+          junto con la visita.
         </li>
         <li>Invitar a registrarse a {c.plural} que aún no están en el directorio (prospección, sección {n("obtencion")}).</li>
       </ul>
@@ -314,7 +315,7 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       <h3>El público</h3>
       <p>Los datos de tu perfil público que se indican en la sección {n("usos")}.1, una vez aprobado.</p>
       <h3>Proveedores</h3>
-      <Proveedores extra={[{ nombre: "Stripe, Inc.", que: "Procesamiento de pagos con tarjeta, si contratas un plan de pago", donde: "Estados Unidos" }]} />
+      <Proveedores extra={[{ categoria: "Pagos", que: "Cobrar con tarjeta, si contratas un plan de pago" }]} />
       <h3>Autoridades</h3>
       <Autoridades />
       <p>
