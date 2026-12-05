@@ -100,11 +100,13 @@ export type PerfilPublico = {
   sitio_web: string | null;
   cedula_verificada: boolean;
   destacado: boolean;
+  // Foto aprobada por el equipo (cuadrada, 600 px, WebP, sin metadatos).
+  foto_url: string | null;
   publicado_en: string | null;
 };
 
 const COLUMNAS =
-  "id, tipo, slug, nombre, despacho, titulo, descripcion, especialidades, estado, ciudad, modalidad, anios_experiencia, sitio_web, cedula_verificada, destacado, publicado_en";
+  "id, tipo, slug, nombre, despacho, titulo, descripcion, especialidades, estado, ciudad, modalidad, anios_experiencia, sitio_web, cedula_verificada, destacado, foto_url, publicado_en";
 
 function cliente() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -202,6 +204,16 @@ export async function perfilesPublicados(): Promise<{ tipo: TipoDirectorio; slug
   } catch {
     return [];
   }
+}
+
+// Iniciales para el perfil sin foto ("Lic. Ana Ruiz" -> "AR").
+export function iniciales(nombre: string): string {
+  return nombre
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? "")
+    .join("");
 }
 
 export function nombreVisible(p: Pick<PerfilPublico, "titulo" | "nombre">): string {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -8,6 +9,7 @@ import {
   CONFIG_DIRECTORIO,
   especialidadesDe,
   ESTADOS_MEXICO,
+  iniciales,
   MODALIDADES,
   nombreVisible,
   perfilPorSlug,
@@ -53,6 +55,33 @@ function Aviso({ tipo }: { tipo: TipoDirectorio }) {
   );
 }
 
+// Foto del perfil o, si no tiene, sus iniciales en el color de la marca.
+function FotoPerfil({ p, tamaño }: { p: PerfilPublico; tamaño: number }) {
+  const clase = "shrink-0 overflow-hidden rounded-2xl border border-[var(--color-borde)] bg-[var(--color-bg-elevada)]";
+  if (p.foto_url) {
+    return (
+      <Image
+        src={p.foto_url}
+        alt={`Foto de ${nombreVisible(p)}`}
+        width={tamaño}
+        height={tamaño}
+        sizes={`${tamaño}px`}
+        className={`${clase} object-cover`}
+        style={{ width: tamaño, height: tamaño }}
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={`${clase} flex items-center justify-center font-bold text-[var(--color-marca)]`}
+      style={{ width: tamaño, height: tamaño, fontSize: tamaño * 0.36 }}
+    >
+      {iniciales(p.nombre)}
+    </span>
+  );
+}
+
 // ---------- Listado ----------
 
 export async function metadataListado(tipo: TipoDirectorio, searchParams: ParamsBusqueda): Promise<Metadata> {
@@ -70,16 +99,21 @@ function TarjetaPerfil({ p, nombres }: { p: PerfilPublico; nombres: Map<string, 
   const c = CONFIG_DIRECTORIO[p.tipo];
   return (
     <li className={`${TARJETA} flex flex-col`}>
-      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
-        {p.cedula_verificada && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-emerald-600">Cédula verificada</span>}
-        {p.destacado && <span className="rounded-full bg-[var(--color-bg-elevada)] px-2 py-0.5 text-[var(--color-marca)]">Destacado</span>}
+      <div className="flex items-start gap-4">
+        <FotoPerfil p={p} tamaño={72} />
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+            {p.cedula_verificada && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-emerald-600">Cédula verificada</span>}
+            {p.destacado && <span className="rounded-full bg-[var(--color-bg-elevada)] px-2 py-0.5 text-[var(--color-marca)]">Destacado</span>}
+          </div>
+          <h2 className="mt-1.5 text-base font-semibold text-[var(--color-texto)]">
+            <Link href={`${c.ruta}/${p.slug}`} className="hover:underline">
+              {nombreVisible(p)}
+            </Link>
+          </h2>
+          {p.despacho && <p className="text-sm text-[var(--color-texto-mute)]">{p.despacho}</p>}
+        </div>
       </div>
-      <h2 className="mt-2 text-base font-semibold text-[var(--color-texto)]">
-        <Link href={`${c.ruta}/${p.slug}`} className="hover:underline">
-          {nombreVisible(p)}
-        </Link>
-      </h2>
-      {p.despacho && <p className="text-sm text-[var(--color-texto-mute)]">{p.despacho}</p>}
       <p className="mt-1 text-sm text-[var(--color-texto-mute)]">
         {p.ciudad}, {p.estado} · {MODALIDADES[p.modalidad]}
       </p>
@@ -224,6 +258,8 @@ export async function metadataPerfil(tipo: TipoDirectorio, params: Promise<{ slu
     titulo: `${nombreVisible(p)} · Directorio de ${c.plural} en ${p.ciudad} — ${c.marca}`,
     descripcion: `${nombreVisible(p)}${p.despacho ? ` (${p.despacho})` : ""} en ${p.ciudad}, ${p.estado}. ${areas}. Escríbele desde el directorio de ${c.marca}.`.slice(0, 158),
     ruta: `${c.ruta}/${slug}`,
+    // Al compartir el perfil por WhatsApp o redes sale su foto.
+    imagen: p.foto_url,
   });
 }
 
@@ -251,6 +287,7 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
             areaServed: p.modalidad === "presencial" ? p.estado : "MX",
             knowsAbout: p.especialidades.map((e) => nombres.get(e) ?? e),
             sameAs: p.sitio_web ? [p.sitio_web] : undefined,
+            image: p.foto_url ?? undefined,
           },
           {
             "@type": "BreadcrumbList",
@@ -276,16 +313,21 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem]">
         <div>
-          <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
-            {p.cedula_verificada && <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-600">Cédula profesional verificada</span>}
-            <span className="rounded-full bg-[var(--color-bg-elevada)] px-2.5 py-1 text-[var(--color-texto-mute)]">{MODALIDADES[p.modalidad]}</span>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <FotoPerfil p={p} tamaño={128} />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+                {p.cedula_verificada && <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-600">Cédula profesional verificada</span>}
+                <span className="rounded-full bg-[var(--color-bg-elevada)] px-2.5 py-1 text-[var(--color-texto-mute)]">{MODALIDADES[p.modalidad]}</span>
+              </div>
+              <h1 className="mt-3 text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-4xl">{nombre}</h1>
+              {p.despacho && <p className="mt-1 text-lg text-[var(--color-texto-mute)]">{p.despacho}</p>}
+              <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
+                {p.ciudad}, {p.estado}
+                {p.anios_experiencia != null && p.anios_experiencia > 0 ? ` · ${p.anios_experiencia} años de experiencia` : ""}
+              </p>
+            </div>
           </div>
-          <h1 className="mt-3 text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-4xl">{nombre}</h1>
-          {p.despacho && <p className="mt-1 text-lg text-[var(--color-texto-mute)]">{p.despacho}</p>}
-          <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
-            {p.ciudad}, {p.estado}
-            {p.anios_experiencia != null && p.anios_experiencia > 0 ? ` · ${p.anios_experiencia} años de experiencia` : ""}
-          </p>
 
           <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-[var(--color-texto-mute)]">Especialidades</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
