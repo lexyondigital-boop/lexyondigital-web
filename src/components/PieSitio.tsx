@@ -82,8 +82,13 @@ function PieSubmarca({ submarca }: { submarca: Submarca }) {
           <h3 className="text-sm font-semibold text-[var(--color-texto)]">Legal</h3>
           <ul className="mt-3 space-y-2 text-sm text-[var(--color-texto-mute)]">
             <li>
-              <Link href="/privacidad" className={`underline ${ENLACE}`}>
-                Aviso de Privacidad
+              <Link href="/privacidad/clientes" className={`underline ${ENLACE}`}>
+                Aviso de privacidad clientes
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacidad/profesionales" className={`underline ${ENLACE}`}>
+                Aviso de privacidad profesionales
               </Link>
             </li>
             <li>

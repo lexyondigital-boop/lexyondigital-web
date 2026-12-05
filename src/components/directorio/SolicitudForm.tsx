@@ -101,7 +101,7 @@ export function SolicitudForm({ slug, nombre, tipo }: { slug: string; nombre: st
           <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} required className="mt-0.5" />
           <span>
             Acepto que LexyonDigital comparta mis datos con este profesional para que me contacte, conforme al{" "}
-            <Link href="/privacidad" className="underline">
+            <Link href="/privacidad/clientes" className="underline">
               aviso de privacidad
             </Link>
             . No compartas contraseñas ni datos bancarios.

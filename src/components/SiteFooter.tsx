@@ -88,6 +88,16 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/privacidad/clientes" className="underline hover:text-[var(--color-texto)]">
+                Aviso de privacidad clientes
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacidad/profesionales" className="underline hover:text-[var(--color-texto)]">
+                Aviso de privacidad profesionales
+              </Link>
+            </li>
+            <li>
               <Link href="/terminos" className="underline hover:text-[var(--color-texto)]">
                 Términos y Condiciones
               </Link>

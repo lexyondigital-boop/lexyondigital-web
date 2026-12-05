@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalLayout } from "@/components/LegalLayout";
 import { metadataPagina } from "@/lib/metadata-pagina";
 
@@ -16,7 +17,17 @@ export default function PrivacidadPage() {
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
         Calle 127 número 624, Fraccionamiento Los Héroes, Mérida, Yucatán, C.P. 97306 (en adelante,
         &quot;LexyonDigital&quot;), es responsable del tratamiento de tus datos personales conforme a la Ley
-        Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.
+        Federal de Protección de Datos Personales en Posesión de los Particulares publicada en el Diario Oficial de la
+        Federación el 20 de marzo de 2025 (LFPDPPP).
+      </p>
+      <p>
+        Nuestro Departamento de Datos Personales atiende tus solicitudes y dudas sobre privacidad en{" "}
+        <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a>.
+      </p>
+      <p>
+        Si buscas a un abogado o contador en LexyonLegal o LexyonContable, consulta el{" "}
+        <Link href="/privacidad/clientes">Aviso de privacidad clientes</Link>; si eres abogado o contador del directorio, el{" "}
+        <Link href="/privacidad/profesionales">Aviso de privacidad profesionales</Link>. Ahí se detalla ese tratamiento.
       </p>
 
       <h2>2. Datos personales que recabamos</h2>
@@ -49,7 +60,7 @@ export default function PrivacidadPage() {
         Es responsabilidad de ese negocio haber obtenido tu autorización previa para contactarte por
         WhatsApp antes de agregarte a su plataforma, salvo que tú le hayas escrito primero. Si no diste esa
         autorización, o ya no quieres recibir mensajes suyos, puedes solicitar la baja directamente con ese
-        negocio o escribiéndonos a <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>, y lo
+        negocio o escribiéndonos a <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a>, y lo
         haremos valer con el negocio correspondiente.
       </p>
       <h3>2.2 Si eres usuario o administrador de la plataforma LexyonDigital</h3>
@@ -92,12 +103,14 @@ export default function PrivacidadPage() {
         cualquier momento desde tu panel, y pedir la baja del directorio escribiendo a{" "}
         <a href="mailto:abogados@lexyondigital.com.mx">abogados@lexyondigital.com.mx</a> o{" "}
         <a href="mailto:contadores@lexyondigital.com.mx">contadores@lexyondigital.com.mx</a>; al darte de baja también borramos tu fotografía.
+        El detalle completo está en el <Link href="/privacidad/profesionales">Aviso de privacidad profesionales</Link>.
       </p>
       <h3>2.6 Si escribes a un profesional del directorio</h3>
       <p>
         Cuando envías una solicitud a un abogado o contador desde su perfil, recabamos tu nombre, teléfono,
         correo (opcional) y tu mensaje, y se los hacemos llegar a ese profesional para que te contacte. Los
-        honorarios y el servicio los acuerdas directamente con él; LexyonDigital no presta esos servicios.
+        honorarios y el servicio los acuerdas directamente con él; LexyonDigital no presta esos servicios. El detalle
+        completo está en el <Link href="/privacidad/clientes">Aviso de privacidad clientes</Link>.
       </p>
 
       <h2>3. Finalidades del tratamiento</h2>
@@ -141,11 +154,15 @@ export default function PrivacidadPage() {
         <li><strong>Stripe, Inc.</strong> — para procesar pagos y recargas de saldo.</li>
         <li><strong>Supabase, Inc.</strong> — como proveedor de base de datos y almacenamiento donde se guarda la información.</li>
         <li><strong>Hostinger International Ltd.</strong> — como proveedor del servidor donde corre la aplicación (no recibe datos personales de forma independiente, únicamente hospeda el cómputo).</li>
-        <li><strong>Cloudflare, Inc.</strong> — para verificación anti-abuso (captcha) en el formulario de registro.</li>
+        <li><strong>Cloudflare, Inc.</strong> — para verificación anti-abuso (captcha) en los formularios.</li>
+        <li><strong>Google LLC</strong> (Google Analytics 4 y Google Ads) — para medir el uso del sitio y la eficacia de nuestros anuncios, solo si aceptas las cookies de medición (sección 9).</li>
       </ul>
       <p>
-        No vendemos tus datos personales ni los compartimos con terceros para fines distintos a los descritos
-        en este aviso.
+        Estos proveedores tratan los datos por nuestra cuenta y según nuestras instrucciones (encargados), por lo que
+        entregárselos no es una transferencia en términos del artículo 2, fracción XX, de la LFPDPPP. También podemos
+        entregar datos a autoridades cuando una ley o una autoridad competente lo exija, en los casos que el artículo 36 de
+        la LFPDPPP permite sin tu consentimiento. No vendemos tus datos personales ni los compartimos con terceros para
+        fines distintos a los descritos en este aviso.
       </p>
 
       <h2>5. Transferencia internacional de datos</h2>
@@ -153,9 +170,10 @@ export default function PrivacidadPage() {
         Parte de los datos personales que tratamos se almacenan y procesan fuera de México. Nuestra base de
         datos principal está hospedada en servidores ubicados en <strong>Estados Unidos</strong>, y los
         terceros listados en la sección 4 operan, en su mayoría, desde Estados Unidos u otros países fuera de
-        México. Al usar nuestros servicios o interactuar con un negocio que los usa, consientes esta
-        transferencia internacional, necesaria para la prestación del servicio, conforme al artículo 36 de la
-        LFPDPPP.
+        México. Lo hacen como encargados, con las mismas obligaciones de confidencialidad y seguridad que tenemos
+        nosotros y solo para prestarnos el servicio contratado. Si en el futuro necesitáramos transferir tus datos a un
+        tercero fuera de México para un fin distinto, te lo informaremos y, cuando la ley lo pida, te pediremos tu
+        consentimiento.
       </p>
 
       <h2>6. Medidas de seguridad</h2>
@@ -193,17 +211,27 @@ export default function PrivacidadPage() {
         su caso, nos hayas otorgado.
       </p>
       <p>
-        Para ejercer cualquiera de estos derechos, contáctanos en{" "}
-        <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a> indicando tu nombre, el medio por
-        el que tuviste contacto con nosotros (por ejemplo, el negocio cuyo WhatsApp usaste) y el derecho que
+        Para ejercer cualquiera de estos derechos, escribe a{" "}
+        <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a> indicando tu nombre, un medio
+        para responderte, una copia de tu identificación (o la de tu representante y el documento que lo acredite), el
+        medio por el que tuviste contacto con nosotros (por ejemplo, el negocio cuyo WhatsApp usaste) y el derecho que
         deseas ejercer. Si tu solicitud corresponde a datos tratados por LexyonDigital por cuenta de un
         negocio cliente, podemos canalizarla a dicho negocio como responsable primario de esos datos.
+      </p>
+      <p>
+        Te responderemos en un máximo de 20 días hábiles y, si procede, haremos efectiva tu solicitud dentro de los 15
+        días hábiles siguientes; cada plazo puede ampliarse una sola vez por un periodo igual cuando el caso lo justifique
+        (artículo 31 de la LFPDPPP). Si no recibes respuesta o no estás de acuerdo con ella, puedes acudir a la
+        Secretaría Anticorrupción y Buen Gobierno dentro de los 15 días siguientes a la respuesta (artículo 40 de la
+        LFPDPPP).
       </p>
 
       <h2>9. Uso de cookies</h2>
       <p>
-        El sitio lexyondigital.com.mx no utiliza cookies de rastreo o analítica propias. Consulta el detalle
-        completo en nuestra <a href="/cookies">Política de Cookies</a>.
+        El sitio lexyondigital.com.mx usa cookies técnicas necesarias para funcionar. Las cookies de medición y
+        publicidad de Google (Google Analytics 4 y Google Ads) solo se activan si pulsas &quot;Aceptar&quot; en el aviso de
+        cookies; tu decisión se recuerda 12 meses y puedes cambiarla en &quot;Preferencias de cookies&quot;, al pie de
+        cada página. Consulta el detalle completo en nuestra <Link href="/cookies">Política de Cookies</Link>.
       </p>
 
       <h2>10. Cambios a este aviso</h2>
@@ -215,7 +243,7 @@ export default function PrivacidadPage() {
 
       <h2>11. Contacto</h2>
       <p>
-        Para cualquier duda sobre este aviso: <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>.
+        Para cualquier duda sobre este aviso: <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a>.
       </p>
     </LegalLayout>
   );

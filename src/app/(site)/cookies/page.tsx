@@ -10,7 +10,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function CookiesPage() {
   return (
-    <LegalLayout titulo="Política de Cookies" actualizado="10 de noviembre de 2026">
+    <LegalLayout titulo="Política de Cookies" actualizado="5 de diciembre de 2026">
       <h2>1. Alcance de este aviso</h2>
       <p>
         Este aviso describe el uso de cookies y tecnologías similares en el sitio{" "}
@@ -53,6 +53,7 @@ export default function CookiesPage() {
         </tbody>
       </table>
       <p>
+        Tu decisión (aceptar o rechazar) se guarda solo en tu navegador durante 12 meses; después te volvemos a preguntar.
         No vendemos tus datos ni construimos perfiles para terceros. Puedes cambiar tu decisión cuando quieras con el enlace{" "}
         <strong>&quot;Preferencias de cookies&quot;</strong> al pie de cualquier página. Más información sobre cómo usa Google estos
         datos: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.
