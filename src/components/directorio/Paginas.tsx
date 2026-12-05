@@ -342,7 +342,7 @@ export function metadataRegistro(tipo: TipoDirectorio): Metadata {
 const BENEFICIOS = [
   { titulo: "Gratis", texto: "El perfil en el directorio no tiene costo ni plazo forzoso." },
   { titulo: "Cédula verificada", texto: "Revisamos tu cédula en el Registro Nacional de Profesionistas y lo mostramos en tu perfil." },
-  { titulo: "Solicitudes a tu correo", texto: "Quien te escribe desde el directorio te llega directo, con su teléfono y lo que necesita." },
+  { titulo: "Tu panel gratis", texto: "Ves tus solicitudes, editas tu perfil y llevas hasta 50 contactos en un CRM sencillo. También te llegan a tu correo." },
 ];
 
 export async function PaginaRegistro({ tipo }: { tipo: TipoDirectorio }) {

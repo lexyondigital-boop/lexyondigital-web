@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Turnstile } from "@/components/Turnstile";
+import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
 import { evento } from "@/lib/medicion";
 import { CONFIG_DIRECTORIO, ESTADOS_MEXICO, MODALIDADES, URL_API_DIRECTORIO, type Especialidad, type TipoDirectorio } from "@/lib/directorio";
 
@@ -38,6 +38,8 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [listo, setListo] = useState(false);
+  const [resultado, setResultado] = useState<{ cuenta: string | null; avisoCorreo: string | null }>({ cuenta: null, avisoCorreo: null });
+  const turnstileRef = useRef<TurnstileHandle>(null);
 
   const cambiar = (campo: keyof typeof VACIO) => (e: { target: { value: string } }) => setDatos((d) => ({ ...d, [campo]: e.target.value }));
 
@@ -53,6 +55,10 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
     }
     setEnviando(true);
     setError(null);
+    // Segundo token de Turnstile: la plataforma crea tu panel y Supabase
+    // exige su propio captcha para mandar el correo de "crea tu contraseña"
+    // (un token solo sirve una vez).
+    const tokenCorreo = await turnstileRef.current?.obtenerTokenFresco();
     const res = await fetch(`${URL_API_DIRECTORIO}/registro`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -74,6 +80,7 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
         acepta,
         sitio_web_2: datos.trampa,
         turnstile_token: token,
+        turnstile_token_correo: tokenCorreo,
       }),
     }).catch(() => null);
     setEnviando(false);
@@ -86,6 +93,7 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
       setError(r.error ?? "No se pudo completar el registro.");
       return;
     }
+    setResultado({ cuenta: r.cuenta ?? null, avisoCorreo: r.avisoCorreo ?? null });
     setListo(true);
     evento("sign_up", { method: "directorio", tipo });
   }
@@ -98,6 +106,18 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
           Revisamos tus datos{datos.cedula ? " y tu cédula profesional" : ""} y te avisamos a <strong className="text-[var(--color-texto)]">{datos.correo}</strong> cuando tu
           perfil esté publicado, normalmente en uno o dos días hábiles.
         </p>
+        {resultado.cuenta === "creada" && !resultado.avisoCorreo && (
+          <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
+            También te creamos tu <strong className="text-[var(--color-texto)]">panel gratis</strong>: revisa tu correo para crear tu contraseña. Ahí verás
+            tus solicitudes y podrás editar tu perfil.
+          </p>
+        )}
+        {resultado.cuenta === "correo_existente" && (
+          <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
+            Tu correo ya tiene acceso a la plataforma de LexyonDigital: ligaremos tu perfil a tu cuenta y lo verás en &ldquo;Mi directorio&rdquo;.
+          </p>
+        )}
+        {resultado.avisoCorreo && <p className="mt-2 text-sm text-amber-600">{resultado.avisoCorreo}</p>}
         <Link href={c.ruta} className="mt-4 inline-block text-sm font-medium text-[var(--color-marca)] hover:underline">
           Ver el directorio
         </Link>
@@ -226,7 +246,7 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
         </span>
       </label>
       <div className="mt-4">
-        <Turnstile onVerify={setToken} />
+        <Turnstile ref={turnstileRef} onVerify={setToken} />
       </div>
       {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
       <button
