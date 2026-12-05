@@ -20,7 +20,7 @@ function fichaDe(s: Servicio) {
 }
 
 // Servicios cuya tarjeta es un video corto (archivos en public/videos).
-const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia", "paginas-web-seo": "paginas-web", "capacitacion-marketing-digital": "capacitacion", "asesoria-legal": "abogados" };
+const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia", "paginas-web-seo": "paginas-web", "capacitacion-marketing-digital": "capacitacion", "asesoria-legal": "abogados", contabilidad: "contadores" };
 
 const ICONOS: Record<string, React.ReactNode> = {
   "paginas-web-seo": (
