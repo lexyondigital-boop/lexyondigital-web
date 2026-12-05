@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { BotonPreferenciasCookies } from "@/components/MedicionGoogle";
 import { SUBMARCAS, submarcaDeRuta, type Submarca } from "@/lib/submarcas";
-import { RAZON_SOCIAL, RFC, TELEFONO_E164, TELEFONO_VISIBLE } from "@/lib/sitio";
+import { TELEFONO_E164, TELEFONO_VISIBLE } from "@/lib/sitio";
 
 const ENLACE = "hover:text-[var(--color-texto)]";
 
@@ -100,7 +100,7 @@ function PieSubmarca({ submarca }: { submarca: Submarca }) {
         <Link href="/" className="underline hover:text-[var(--color-texto)]">
           LexyonDigital
         </Link>
-        , marca de <strong>{RAZON_SOCIAL}</strong> · RFC {RFC}. Todos los derechos reservados.
+        . Todos los derechos reservados.
       </div>
     </footer>
   );

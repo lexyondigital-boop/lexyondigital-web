@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { BotonPreferenciasCookies } from "@/components/MedicionGoogle";
-import { RAZON_SOCIAL, REDES_SOCIALES, RFC, TELEFONO_E164, TELEFONO_VISIBLE, URL_RESENA_GOOGLE, URL_WHATSAPP } from "@/lib/sitio";
+import { REDES_SOCIALES, TELEFONO_E164, TELEFONO_VISIBLE, URL_RESENA_GOOGLE, URL_WHATSAPP } from "@/lib/sitio";
 
 const ESTILO_RED = {
   facebook: { label: "Facebook", color: "#1877f2", icon: "f" },
@@ -105,8 +105,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-[var(--color-borde)] px-5 py-4 text-center text-xs text-[var(--color-texto-mute)] sm:px-8">
-        © {new Date().getFullYear()} LexyonDigital es una marca de <strong>{RAZON_SOCIAL}</strong> · RFC {RFC}. Todos los
-        derechos reservados.
+        © {new Date().getFullYear()} LexyonDigital. Todos los derechos reservados.
       </div>
     </footer>
   );
