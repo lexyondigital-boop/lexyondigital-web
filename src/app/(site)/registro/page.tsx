@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { RegistroForm } from "@/components/RegistroForm";
+import { redirect } from "next/navigation";
+import { RegistroPorPerfil } from "@/components/RegistroPorPerfil";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { PAQUETES } from "@/lib/planes";
 import { BannerPrueba } from "@/components/BannerPrueba";
@@ -10,9 +11,14 @@ export const metadata: Metadata = metadataPagina({
   ruta: "/registro",
 });
 
-export default async function RegistroPage({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
-  const { plan } = await searchParams;
+// ?soy=abogado|contador|medico|otro (anuncios y enlaces directos): abogados
+// y contadores van a su propio registro; médico u otro abren los planes.
+export default async function RegistroPage({ searchParams }: { searchParams: Promise<{ plan?: string; soy?: string }> }) {
+  const { plan, soy } = await searchParams;
+  if (soy === "abogado") redirect("/abogados/registro");
+  if (soy === "contador") redirect("/contadores/registro");
   const planInicial = PAQUETES.find((p) => p.clave === plan)?.clave ?? null;
+  const perfilInicial = soy === "medico" || soy === "otro" ? soy : null;
 
   return (
     <section className="mx-auto max-w-md px-5 py-16 sm:px-8 sm:py-24">
@@ -25,7 +31,7 @@ export default async function RegistroPage({ searchParams }: { searchParams: Pro
           Marketing, legal, contable y un agente de IA que atiende tu WhatsApp -- todo en un solo lugar.
         </p>
       </div>
-      <RegistroForm planInicial={planInicial} />
+      <RegistroPorPerfil planInicial={planInicial} perfilInicial={perfilInicial} />
     </section>
   );
 }

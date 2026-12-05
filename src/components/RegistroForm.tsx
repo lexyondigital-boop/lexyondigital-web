@@ -20,12 +20,13 @@ function pesos(monto: number) {
 
 // planInicial: viene de /registro?plan=… (los botones de /precios). Sin él
 // se preselecciona el paquete destacado.
-export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] | null }) {
+// nichoInicial: lo que eligió en "¿A qué te dedicas?" (p. ej. médico).
+export function RegistroForm({ planInicial, nichoInicial = "" }: { planInicial?: Paquete["clave"] | null; nichoInicial?: string }) {
   const [plan, setPlan] = useState<Paquete["clave"]>(planInicial ?? PAQUETES.find((p) => p.destacado)?.clave ?? PAQUETES[0].clave);
   const [periodo, setPeriodo] = useState<"mensual" | "anual">("mensual");
   const [nombreCuenta, setNombreCuenta] = useState("");
   const [giro, setGiro] = useState("");
-  const [nicho, setNicho] = useState("");
+  const [nicho, setNicho] = useState(nichoInicial);
   const [nichoOtro, setNichoOtro] = useState("");
   const [nombreAdmin, setNombreAdmin] = useState("");
   const [codigoPais, setCodigoPais] = useState(CODIGO_PAIS_POR_DEFECTO);
@@ -82,6 +83,8 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
         turnstile_token_correo: turnstileTokenCorreo,
         plan_elegido: plan,
         periodo_elegido: periodo,
+        // La plataforma guarda cuándo aceptó Términos y Aviso de Privacidad.
+        acepta_terminos: aceptaTerminos,
       }),
     }).catch(() => null);
 
