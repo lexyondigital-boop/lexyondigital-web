@@ -45,7 +45,7 @@ export function SiteFooter() {
                 Directorio de contadores
               </Link>
             </li>
-            <li>info@lexyondigital.com.mx</li>
+            <li>contacto@lexyondigital.com.mx</li>
             <li>
               <a href={`tel:${TELEFONO_E164}`} className="hover:text-[var(--color-texto)]">
                 {TELEFONO_VISIBLE}
