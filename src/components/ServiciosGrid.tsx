@@ -1,11 +1,23 @@
 import Link from "next/link";
 import { TarjetaVideo } from "@/components/TarjetaVideo";
 import { SERVICIOS, type Servicio } from "@/lib/servicios";
+import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
 
 // A diferencia de los demás, este no tiene página de detalle propia (sin
 // beneficios/pasos/FAQ que mostrar ahí): es una tarjeta que manda directo al
 // sitio externo de nuestro aliado, en pestaña nueva.
 const URL_PPR = "https://elgueydeloseguross.com.mx/ppr";
+
+// Las fichas de Legal y Contable llevan al directorio de su sub-marca
+// (/abogados, /contadores) con la descripción de ese directorio.
+const DIRECTORIO: Record<string, TipoDirectorio> = { "asesoria-legal": "legal", contabilidad: "contable" };
+
+function fichaDe(s: Servicio) {
+  const tipo = DIRECTORIO[s.slug];
+  if (!tipo) return { href: `/servicios/${s.slug}`, nombre: s.nombre, resumen: s.resumen };
+  const c = CONFIG_DIRECTORIO[tipo];
+  return { href: c.ruta, nombre: c.tituloListado.replace(/ en México$/, ""), resumen: c.descripcion };
+}
 
 // Servicios cuya tarjeta es un video corto (archivos en public/videos).
 const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia", "capacitacion-marketing-digital": "capacitacion" };
@@ -83,7 +95,7 @@ export function ServiciosGrid() {
         ) : (
           <Link
             key={s.slug}
-            href={`/servicios/${s.slug}`}
+            href={fichaDe(s).href}
             className="group rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6 transition-colors hover:border-[var(--color-borde-alto)]"
           >
             <span
@@ -92,8 +104,8 @@ export function ServiciosGrid() {
             >
               {ICONOS[s.slug]}
             </span>
-            <h3 className="mt-4 text-lg font-semibold text-[var(--color-texto)]">{s.nombre}</h3>
-            <p className="mt-2 text-sm text-[var(--color-texto-mute)]">{s.resumen}</p>
+            <h3 className="mt-4 text-lg font-semibold text-[var(--color-texto)]">{fichaDe(s).nombre}</h3>
+            <p className="mt-2 text-sm text-[var(--color-texto-mute)]">{fichaDe(s).resumen}</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[var(--color-marca)]">
               Saber más
               <span className="transition-transform group-hover:translate-x-0.5">→</span>

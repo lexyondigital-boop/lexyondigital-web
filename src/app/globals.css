@@ -132,6 +132,9 @@
   --color-texto-mute: #6b5b74;
 
   --color-marca: #0b7a70;
+  /* Explícito: las páginas de Contable lo fijan en un contenedor, sin
+     heredarlo del tema que tenga <html>. */
+  --color-marca-fg: #ffffff;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
   --color-icono: #35d6c4;
