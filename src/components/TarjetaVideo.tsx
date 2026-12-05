@@ -6,7 +6,8 @@ import { evento } from "@/lib/medicion";
 
 // Tarjeta de servicio con video: se reproduce sola y sin sonido al entrar en
 // pantalla; al tocarla empieza desde el principio con sonido y controles.
-export function TarjetaVideo({ href, nombre, video, mudo, portada }: { href: string; nombre: string; video: string; mudo: string; portada: string }) {
+// externo: el enlace "Saber más" lleva a otro sitio y se abre en otra pestaña.
+export function TarjetaVideo({ href, nombre, video, mudo, portada, externo = false }: { href: string; nombre: string; video: string; mudo: string; portada: string; externo?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [conSonido, setConSonido] = useState(false);
 
@@ -57,10 +58,17 @@ export function TarjetaVideo({ href, nombre, video, mudo, portada }: { href: str
               Ver con sonido
             </button>
           )}
-          <Link href={href} className="group inline-flex items-center gap-1 py-2 text-sm font-medium text-[var(--color-marca)]">
-            Saber más<span className="sr-only"> sobre {nombre}</span>
-            <span className="transition-transform group-hover:translate-x-0.5">→</span>
-          </Link>
+          {externo ? (
+            <a href={href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 py-2 text-sm font-medium text-[var(--color-marca)]">
+              Saber más<span className="sr-only"> sobre {nombre} (se abre en otra pestaña)</span>
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+          ) : (
+            <Link href={href} className="group inline-flex items-center gap-1 py-2 text-sm font-medium text-[var(--color-marca)]">
+              Saber más<span className="sr-only"> sobre {nombre}</span>
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </Link>
+          )}
         </div>
         <p className="mt-auto pt-2 text-xs text-[var(--color-texto-mute)]">Imagen y voz generadas con IA.</p>
       </div>

@@ -27,6 +27,6 @@
 .agenda{margin-top:2.2rem;scroll-margin-top:1.5rem;--color-texto:#f6eefa;--color-texto-mute:#c3b1cd;--color-borde:#4a3458;--color-borde-alto:#7c5a92;--color-tarjeta:#120a18;--color-bg-elevada:#241530;--color-marca:#a855f7;--color-accion:#c6ff3d;--color-accion-fg:#0c0710;--text-xs:.9375rem;--text-sm:1.0625rem;color-scheme:dark;
 h2,h3,p{margin:revert-layer;font-size:revert-layer;line-height:revert-layer;letter-spacing:-.015em;font-weight:revert-layer}a:not(.btn){text-decoration:revert-layer}}
 .info{display:grid;gap:1.3rem;max-width:560px}.info label{display:grid;gap:.5rem;font-weight:620}.info input,.info select,.info textarea{font:inherit;font-weight:400;color:var(--tinta);background:var(--noche);border:2px solid #5d4570;border-radius:14px;padding:.85rem 1rem;min-height:54px;width:100%;color-scheme:dark}.info ::placeholder{color:#a895b4;opacity:1}.info .nota{margin:0}
-.ayuda{margin-top:2.4rem;font-size:1.0625rem}
+.ayuda{margin-top:2.4rem;font-size:1.0625rem}.listo{background:var(--noche);border-radius:16px;padding:1rem 1.2rem;font-size:1.125rem;font-weight:620}.listo a{color:var(--lima)}
 @media(max-width:860px){.diag .g,.recorrido,.uno .g,.pl.dos-p{grid-template-columns:minmax(0,1fr)}.ps{grid-template-columns:1fr 1fr}.marco{aspect-ratio:auto}.abajo{display:block;padding:.6rem 0 1rem}.recorrido figure .marco{display:none}.tabs.doble button{flex:1 1 100%}}
 }

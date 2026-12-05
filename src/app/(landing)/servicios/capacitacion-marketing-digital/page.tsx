@@ -35,7 +35,9 @@ const PREGUNTAS: [string, string][] = [
   ["¿El precio incluye el presupuesto de mis anuncios?", "No. Ese dinero lo pagas directo a Meta y tú decides cuánto."],
   ["¿Ustedes manejan mis anuncios?", "No en este servicio. Te enseñamos a hacerlo con tu propia cuenta."],
   ["¿Me garantizan clientes?", "No. Te llevas una estrategia, tu cuenta lista y sabes cómo medir lo que haces."],
-  ["¿Y si me quedan dudas?", "Las respondemos por WhatsApp durante 30 días."],
+  ["¿Y si me quedan dudas?", "Las respondemos por WhatsApp durante 30 días, contados desde tu primera sesión."],
+  ["¿Cómo pago?", "Con tarjeta en línea a través de Stripe o por transferencia."],
+  ["¿Las sesiones del paquete vencen?", "No. Agendas cada sesión cuando te acomode."],
   ["¿En qué se distingue del taller de la Biblioteca?", "El taller es un video que ves por tu cuenta. La asesoría se hace contigo, con tus redes y tu cuenta."],
 ];
 
@@ -82,7 +84,7 @@ export default function LandingCapacitacion() {
       <p className="lead">Asesoría uno a uno por videollamada: revisamos tu estrategia, la diseñamos con las 4P y te enseñamos Meta Ads paso a paso.</p>
       <div className="dos">
         <a className="btn" data-ubicacion="cta_portada" data-accion="agendar" href="#agendar">Agendar mi sesión</a>
-        <a className="btn otro" data-ubicacion="info_portada" data-accion="informacion" href="#agendar">Enviarme información</a>
+        <a className="btn otro" data-ubicacion="info_portada" data-accion="informacion" href="#agendar">Recibir información gratis</a>
       </div>
       <p className="nota">${PRECIO_SESION} por sesión de una hora o tres por ${PRECIO_PAQUETE}, IVA incluido.</p>
     </div>
@@ -127,7 +129,7 @@ export default function LandingCapacitacion() {
     <li><h3>Tu estrategia con las 4P</h3><p>Producto, precio, plaza y promoción, más tu cliente ideal.</p><p className="llevas"><b>Te llevas</b> tu estrategia de marketing en una hoja.</p></li>
     <li><h3>Meta Ads paso a paso</h3><p>Tu cuenta, tus publicaciones, tu campaña y la segmentación de tu cliente ideal.</p><p className="llevas"><b>Te llevas</b> tu cuenta lista y tu primera campaña armada contigo.</p></li>
   </ol>
-  <p className="sigue">Y después, dudas por WhatsApp durante 30 días.</p>
+  <p className="sigue">Y resolvemos tus dudas por WhatsApp durante 30 días desde tu primera sesión.</p>
 </div></section>
 
 <section className="sec cuatrop"><div className="w">
@@ -152,7 +154,7 @@ export default function LandingCapacitacion() {
   <dl>
     <div><dt>A tu ritmo</dt><dd>Preguntas lo que quieras y se repite las veces que haga falta.</dd></div>
     <div><dt>Con tu negocio</dt><dd>Trabajamos con tus redes y tu cuenta, no con un ejemplo ajeno.</dd></div>
-    <div><dt>Con quien te contesta después</dt><dd>Durante 30 días resolvemos tus dudas por WhatsApp.</dd></div>
+    <div><dt>Con quien te contesta después</dt><dd>Durante 30 días desde tu primera sesión resolvemos tus dudas por WhatsApp.</dd></div>
   </dl>
 </div></section>
 
@@ -173,7 +175,7 @@ export default function LandingCapacitacion() {
       <a className="btn" data-ubicacion="cta_tres" data-accion="agendar" data-opcion="tres" href="#agendar">Agendar mis tres sesiones</a>
     </div>
   </div>
-  <p className="nota">No incluye el presupuesto de tus anuncios, que pagas directo a Meta. El pago de la asesoría se coordina por WhatsApp.</p>
+  <p className="nota">Pagas con tarjeta en línea (Stripe) o por transferencia. Las sesiones del paquete no vencen. No incluye el presupuesto de tus anuncios, que pagas directo a Meta.</p>
 </div></section>
 
 <section className="sec faq"><div className="w g">
@@ -187,7 +189,7 @@ export default function LandingCapacitacion() {
 
 <section className="sec reserva" id="agendar"><div className="w">
   <h2>Da el primer paso</h2>
-  <p className="lead">Elige día y hora, o pide información y te respondemos por WhatsApp.</p>
+  <p className="lead">Elige día y hora, o recibe gratis el PDF con toda la información.</p>
   <Reserva />
   <p className="nota ayuda">¿Prefieres que te ayudemos? <a data-ubicacion="whatsapp" href={`${URL_WHATSAPP}?text=${encodeURIComponent("Hola, quiero agendar una sesión de la Capacitación en Marketing Digital.")}`} target="_blank" rel="noreferrer">Escríbenos por WhatsApp</a> y te agendamos.</p>
 </div></section>
