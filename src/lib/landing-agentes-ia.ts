@@ -6,7 +6,7 @@ export const VIDEO_YOUTUBE: string = "";
 
 // Video servido desde public/. Provisional (presentador generado con IA) hasta
 // tener el grabado en YouTube.
-export const VIDEO_PROPIO: string = "/videos/agentes-ia-landing.mp4";
+export const VIDEO_PROPIO: string = "/videos/agentes-ia-landing-7d.mp4";
 
 // Fecha límite de la configuración gratis, p. ej. "31 de diciembre de 2026".
 export const VIGENCIA_OFERTA: string = "";
