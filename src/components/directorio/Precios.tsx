@@ -67,7 +67,20 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
   const legal = tipo === "legal";
   const planes = [
     {
-      nombre: "Despacho",
+      nombre: "Esencial",
+      precio: "$289",
+      anual: "$3,295 al año",
+      texto: "Para atender por WhatsApp y agendar consultas sin perder ningún mensaje.",
+      items: [
+        "Todo lo del plan Directorio",
+        "WhatsApp conectado al CRM",
+        "Asistente con IA (300 respuestas al mes)",
+        "Agenda de citas con reservas desde tu página",
+        "1 usuario y 300 contactos",
+      ],
+    },
+    {
+      nombre: "Despacho Pro",
       precio: "$449",
       anual: "$5,119 al año",
       texto: "Para atender las solicitudes del directorio y llevar tu despacho en la plataforma.",
@@ -76,6 +89,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
         legal ? "Expedientes, audiencias y términos con alertas" : "Clientes fiscales, declaraciones e igualas",
         "Las solicitudes entran a tu CRM",
         "WhatsApp conectado al CRM",
+        "Asistente con IA (500 respuestas al mes)",
         "Agenda de citas",
       ],
     },
@@ -85,8 +99,8 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       anual: "$10,249 al año",
       texto: "Para que nadie se quede sin respuesta, aunque estés en audiencia o fuera de horario.",
       items: [
-        "Todo lo del plan Despacho",
-        "Asistente con IA que responde a tus clientes las 24 horas",
+        "Todo lo del plan Despacho Pro",
+        "Asistente con IA que responde a tus clientes las 24 horas (1,500 respuestas al mes)",
         legal ? "Le dice a cada cliente cómo va su expediente y cuándo es su audiencia" : "Le dice a cada cliente cómo van sus declaraciones y su iguala",
         legal ? "Recordatorios por WhatsApp de sus audiencias" : "Recordatorios por WhatsApp de declaraciones e iguala",
       ],
@@ -139,7 +153,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
         Si eres {c.singular}
       </h2>
       <p className="mt-2 text-sm text-[var(--color-texto-mute)]">Precios en pesos mexicanos, IVA incluido.</p>
-      <div className="mt-5 grid gap-5 md:grid-cols-3">
+      <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         <div className={`${TARJETA} flex flex-col`} style={{ borderColor: "var(--color-marca)" }}>
           <h3 className="text-lg font-semibold text-[var(--color-texto)]">Directorio</h3>
           <p className="mt-1 text-sm text-[var(--color-texto-mute)]">Para que los clientes te encuentren.</p>

@@ -54,7 +54,7 @@ export default function TerminosPage() {
           </li>
         ))}
         <li>
-          <strong>Despacho</strong> (abogados y contadores): $449 MXN al mes, o $5,119 MXN al año, IVA incluido.
+          <strong>Despacho Pro</strong> (abogados y contadores): $449 MXN al mes, o $5,119 MXN al año, IVA incluido.
         </li>
         <li>
           <strong>Despacho IA</strong> (abogados y contadores): $899 MXN al mes, o $10,249 MXN al año, IVA incluido.
@@ -265,9 +265,9 @@ export default function TerminosPage() {
         de inmediato y borramos tu fotografía.
       </p>
 
-      <h2 id="despacho">9. Planes Despacho y Despacho IA</h2>
+      <h2 id="despacho">9. Planes Despacho Pro y Despacho IA</h2>
       <p>
-        Los planes Despacho incluyen herramientas para despachos jurídicos (expedientes, actuaciones, audiencias y
+        Los planes Despacho (Despacho Pro y Despacho IA) incluyen herramientas para despachos jurídicos (expedientes, actuaciones, audiencias y
         términos con alertas, documentos, plantillas de contratos y honorarios) y contables (clientes fiscales,
         obligaciones, calendario con acuses e igualas). Despacho IA agrega un agente que responde a tus clientes por
         WhatsApp cómo van sus asuntos, recordatorios automáticos por WhatsApp y resúmenes de expedientes con
