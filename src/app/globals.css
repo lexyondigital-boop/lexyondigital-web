@@ -365,3 +365,36 @@ body {
   .palabra-entrada, .aparecer, .flotar, .halo-telefono, .burbuja-chat, .boton-brillo { animation: none; }
   .palabra-rotativa { transition: none; }
 }
+
+/* Banner «Tu sistema. Tu marca.» de la página principal: entrada suave al
+   entrar en pantalla y pulso del botón. */
+.banner-tu-sistema .foto img { transform: scale(1); transition: transform 14s linear; }
+.banner-tu-sistema.en-vista .foto img { transform: scale(1.06); }
+.banner-tu-sistema .foto,
+.banner-tu-sistema .texto-eyebrow,
+.banner-tu-sistema .titular,
+.banner-tu-sistema .texto-cuerpo,
+.banner-tu-sistema .pastilla,
+.banner-tu-sistema .cta {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.banner-tu-sistema.en-vista .foto { opacity: 1; transform: none; }
+.banner-tu-sistema.en-vista .texto-eyebrow { opacity: 1; transform: none; transition-delay: 0.15s; }
+.banner-tu-sistema.en-vista .titular { opacity: 1; transform: none; transition-delay: 0.3s; }
+.banner-tu-sistema.en-vista .texto-cuerpo { opacity: 1; transform: none; transition-delay: 0.6s; }
+.banner-tu-sistema.en-vista .pastilla { opacity: 1; transform: none; transition-delay: calc(0.9s + var(--i) * 0.25s); }
+.banner-tu-sistema.en-vista .cta {
+  opacity: 1;
+  transform: none;
+  transition-delay: 1.8s;
+  animation: pulso-tu-sistema 2.6s ease-in-out 2.6s infinite;
+}
+@keyframes pulso-tu-sistema {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accion) 55%, transparent); }
+  60% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-accion) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-tu-sistema * { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; }
+}

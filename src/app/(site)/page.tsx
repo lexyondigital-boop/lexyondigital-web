@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { ServiciosGrid } from "@/components/ServiciosGrid";
+import { BannerTuSistema } from "@/components/BannerTuSistema";
 import { InformacionInicio } from "@/components/InformacionInicio";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { DESCRIPCION_INICIO, TITULO_INICIO } from "@/lib/sitio";
@@ -17,6 +18,7 @@ export default function Inicio() {
       />
       <Hero />
       <ServiciosGrid />
+      <BannerTuSistema />
       <InformacionInicio />
     </>
   );
