@@ -21,8 +21,8 @@ export const metadata: Metadata = metadataPagina({ titulo: SERVICIO.tituloSeo, d
 
 const RESUMEN_PLAN: Record<Paquete["clave"], string[]> = {
   esencial: ["1 usuario y 1 número de WhatsApp", "300 respuestas del agente al mes", "1 profesional en agenda", "300 contactos"],
-  profesional: ["3 usuarios con permisos", "1,200 respuestas del agente al mes", "3 profesionales en agenda", "2,500 contactos y campañas por WhatsApp"],
-  empresarial: ["10 usuarios y 2 números de WhatsApp", "6,000 respuestas del agente al mes", "Profesionales ilimitados", "10,000 contactos"],
+  profesional: ["3 usuarios con permisos", "500 respuestas del agente al mes", "3 profesionales en agenda", "1,000 contactos y campañas por WhatsApp y correo"],
+  empresarial: ["10 usuarios y 2 números de WhatsApp", "6,000 respuestas del agente al mes", "20 profesionales en agenda", "Modelos de IA de alta calidad (Claude)"],
 };
 
 const PREGUNTAS: [string, string][] = [
