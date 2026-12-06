@@ -239,8 +239,8 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
             aviso de privacidad
           </Link>{" "}
           y los{" "}
-          <Link href="/terminos" className="underline">
-            términos
+          <Link href="/terminos#directorio" className="underline">
+            términos del directorio
           </Link>
           . LexyonDigital puede contactarme sobre mi perfil y sus planes para {c.plural}.
         </span>

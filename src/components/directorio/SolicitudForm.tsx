@@ -103,6 +103,10 @@ export function SolicitudForm({ slug, nombre, tipo }: { slug: string; nombre: st
             Acepto que LexyonDigital comparta mis datos con este profesional para que me contacte, conforme al{" "}
             <Link href={`/${tipo === "legal" ? "abogados" : "contadores"}/privacidad/clientes`} className="underline">
               aviso de privacidad
+            </Link>{" "}
+            y los{" "}
+            <Link href="/terminos#directorio" className="underline">
+              términos del directorio
             </Link>
             . No compartas contraseñas ni datos bancarios.
           </span>
