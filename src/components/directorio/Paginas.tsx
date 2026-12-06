@@ -415,11 +415,10 @@ export async function PaginaRegistro({ tipo }: { tipo: TipoDirectorio }) {
         <RegistroDirectorioForm tipo={tipo} especialidades={especialidades} />
       </div>
       <div className={`${TARJETA} mt-10`}>
-        <h2 className="font-semibold text-[var(--color-texto)]">Próximamente: planes Despacho</h2>
+        <h2 className="font-semibold text-[var(--color-texto)]">Planes Despacho ya disponibles</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">
-          Para que las solicitudes del directorio entren a un CRM con WhatsApp y agenda de citas (Despacho, $449 al mes con IVA) y para tener
-          además un asistente con IA que responde a tus clientes las 24 horas (Despacho IA, $899 al mes con IVA). Te avisamos cuando estén
-          disponibles.
+          Para que las solicitudes del directorio entren a un CRM con WhatsApp y agenda de citas (Despacho Pro, $449 al mes con IVA) y para
+          tener además un asistente con IA que responde a tus clientes las 24 horas (Despacho IA, $899 al mes con IVA).
         </p>
         <Link href={`${c.ruta}/precios`} className="mt-3 inline-block text-sm font-semibold text-[var(--color-marca)] hover:underline">
           Ver precios y planes →
