@@ -68,10 +68,11 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
   const faq = preguntas(tipo);
 
   const legal = tipo === "legal";
-  // Esencial es el mismo plan que se vende en /precios (la plataforma):
-  // mismo precio y mismas funciones, para no mostrar dos descripciones
-  // distintas del mismo plan en el sitio. Despacho Pro y Despacho IA son
-  // propios del directorio, sin equivalente ahí.
+  // Esencial es el mismo plan que se vende en /precios (la plataforma): el
+  // precio sale de ahí (PAQUETES) para que nunca se desalinee, pero la
+  // lista de funciones se queda corta a propósito -- es la versión resumida
+  // para esta tarjeta, no la lista completa de /precios (esa es mucho más
+  // larga y desbalancea la altura de las cuatro tarjetas en escritorio).
   const esencial = PAQUETES.find((p) => p.clave === "esencial")!;
   const planes = [
     {
@@ -80,7 +81,14 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       precio: pesos(esencial.mensual),
       anual: `${pesos(esencial.anual)} al año`,
       texto: "Para atender por WhatsApp y agendar consultas sin perder ningún mensaje.",
-      items: ["Todo lo del plan Directorio", ...esencial.resumen],
+      items: [
+        "Todo lo del plan Directorio",
+        "WhatsApp conectado al CRM",
+        "Asistente con IA (300 respuestas al mes)",
+        "Agenda de citas con reservas desde tu página",
+        "Pipeline de ventas",
+        "1 usuario y 300 contactos",
+      ],
     },
     {
       clave: "despacho",
