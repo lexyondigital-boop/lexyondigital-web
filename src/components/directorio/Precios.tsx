@@ -2,13 +2,15 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
-import { PAQUETES } from "@/lib/planes";
+import { pesos, PAQUETES } from "@/lib/planes";
 
 // /abogados/precios, /contadores/precios y /salud/precios: qué cuesta buscar
-// (nada) y los planes para el profesional. Todos llevan al registro: el
-// perfil es gratis y los planes se contratan después desde Mi plan en la
-// plataforma. Abogados y contadores ven los planes Despacho; salud, los
-// planes de negocios con el expediente clínico (NOM-004).
+// (nada) y los planes para el profesional (Despacho para abogados y
+// contadores; Esencial, Profesional y Empresarial con expediente clínico
+// para salud). El perfil siempre es gratis; elegir un plan de
+// pago manda al registro con ese plan pegado en el link (?plan=), que activa
+// su prueba de 7 días desde que nace la cuenta (ver registrarPerfil en
+// lexyondigital-saas). Se contrata de verdad después, desde Mi plan.
 
 const TARJETA = "rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6";
 const BOTON_ACCION = "inline-block rounded-full px-6 py-3 text-center text-sm font-semibold transition-opacity hover:opacity-90";
@@ -76,13 +78,20 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
   const faq = preguntas(tipo);
 
   const legal = tipo === "legal";
-  const [esencial, profesional, empresarial] = PAQUETES;
-  const anual = (n: number) => `$${n.toLocaleString("es-MX")} al año`;
+  // Esencial es el mismo plan que se vende en /precios (la plataforma): el
+  // precio sale de ahí (PAQUETES) para que nunca se desalinee, pero la
+  // lista de funciones se queda corta a propósito -- es la versión resumida
+  // para esta tarjeta, no la lista completa de /precios (esa es mucho más
+  // larga y desbalancea la altura de las cuatro tarjetas en escritorio).
+  const esencial = PAQUETES.find((p) => p.clave === "esencial")!;
+  const profesional = PAQUETES.find((p) => p.clave === "profesional")!;
+  const empresarial = PAQUETES.find((p) => p.clave === "empresarial")!;
   const planesSalud = [
     {
+      clave: "esencial",
       nombre: esencial.nombre,
-      precio: `$${esencial.mensual}`,
-      anual: anual(esencial.anual),
+      precio: pesos(esencial.mensual),
+      anual: `${pesos(esencial.anual)} al año`,
       texto: "Para el consultorio que atiende y agenda por WhatsApp y lleva sus expedientes en orden.",
       items: [
         "Todo lo del plan Directorio",
@@ -94,9 +103,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       ],
     },
     {
+      clave: "profesional",
       nombre: profesional.nombre,
-      precio: `$${profesional.mensual}`,
-      anual: anual(profesional.anual),
+      precio: pesos(profesional.mensual),
+      anual: `${pesos(profesional.anual)} al año`,
       texto: "Para el consultorio con asistente o varios profesionales.",
       items: [
         "Todo lo de Esencial",
@@ -108,9 +118,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       ],
     },
     {
+      clave: "empresarial",
       nombre: empresarial.nombre,
-      precio: `$${empresarial.mensual.toLocaleString("es-MX")}`,
-      anual: anual(empresarial.anual),
+      precio: pesos(empresarial.mensual),
+      anual: `${pesos(empresarial.anual)} al año`,
       texto: "Para la clínica con equipo, varias agendas y control de accesos.",
       items: [
         "Todo lo de Profesional",
@@ -124,9 +135,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
   ];
   const planesDespacho = [
     {
-      nombre: "Esencial",
-      precio: "$289",
-      anual: "$3,295 al año",
+      clave: "esencial",
+      nombre: esencial.nombre,
+      precio: pesos(esencial.mensual),
+      anual: `${pesos(esencial.anual)} al año`,
       texto: "Para atender por WhatsApp y agendar consultas sin perder ningún mensaje.",
       items: [
         "Todo lo del plan Directorio",
@@ -138,6 +150,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       ],
     },
     {
+      clave: "despacho",
       nombre: "Despacho Pro",
       precio: "$449",
       anual: "$5,119 al año",
@@ -154,6 +167,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       ],
     },
     {
+      clave: "despacho_ia",
       nombre: "Despacho IA",
       precio: "$899",
       anual: "$10,249 al año",
@@ -213,7 +227,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       </div>
 
       {/* Profesionales */}
-      {/* /registro → "Soy abogado / Soy contador / Soy médico" llega directo aquí. */}
+      {/* /registro → "Soy abogado / Soy contador" llega directo aquí. */}
       <h2 id="profesionales" className="mt-16 scroll-mt-24 text-xl font-semibold text-[var(--color-texto)] sm:text-2xl">
         Si eres {c.singular}
       </h2>
@@ -254,10 +268,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
             <p className="mt-1 text-sm text-[var(--color-texto-mute)]">o {pl.anual}</p>
             <Lista items={pl.items} />
             <div className="mt-auto pt-6">
-              <Link href={`${c.ruta}/registro`} className={`${BOTON_SECUNDARIO} w-full`}>
-                Empezar gratis
+              <Link href={`${c.ruta}/registro?plan=${pl.clave}`} className={`${BOTON_SECUNDARIO} w-full`}>
+                Probar 7 días gratis
               </Link>
-              <p className="mt-2 text-center text-xs text-[var(--color-texto-mute)]">Te registras gratis y lo contratas desde Mi plan.</p>
+              <p className="mt-2 text-center text-xs text-[var(--color-texto-mute)]">Sin tarjeta. Lo contratas desde Mi plan antes de que termine la prueba.</p>
             </div>
           </div>
         ))}

@@ -3,6 +3,8 @@ import { metadataRegistro, PaginaRegistro } from "@/components/directorio/Pagina
 export const dynamic = "force-dynamic";
 export const metadata = metadataRegistro("legal");
 
-export default function Page() {
-  return <PaginaRegistro tipo="legal" />;
+type Props = { searchParams: Promise<{ [k: string]: string | string[] | undefined }> };
+
+export default function Page({ searchParams }: Props) {
+  return <PaginaRegistro tipo="legal" searchParams={searchParams} />;
 }

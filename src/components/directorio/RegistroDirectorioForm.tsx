@@ -6,6 +6,8 @@ import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
 import { evento } from "@/lib/medicion";
 import { CONFIG_DIRECTORIO, ESTADOS_MEXICO, MODALIDADES, URL_API_DIRECTORIO, type Especialidad, type TipoDirectorio } from "@/lib/directorio";
 
+const NOMBRE_PLAN: Record<string, string> = { esencial: "Esencial", despacho: "Despacho Pro", despacho_ia: "Despacho IA", profesional: "Profesional", empresarial: "Empresarial" };
+
 const INPUT =
   "w-full rounded-lg border border-[var(--color-borde)] bg-[var(--color-bg-elevada)] px-3 py-2.5 text-sm text-[var(--color-texto)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-marca)]";
 const ETIQUETA = "mb-1.5 block text-sm font-medium text-[var(--color-texto)]";
@@ -27,9 +29,11 @@ const VACIO = {
   trampa: "",
 };
 
-// Registro gratuito en el directorio. El perfil queda en revisión hasta que
-// el equipo verifica la cédula y lo publica (ver /api/directorio/registro).
-export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDirectorio; especialidades: Especialidad[] }) {
+// Registro en el directorio: el perfil queda en revisión hasta que el
+// equipo verifica la cédula y lo publica (ver /api/directorio/registro).
+// Con planElegido (viene de Precios), la cuenta nace con la prueba de 7
+// días de ese plan ya activa en vez del plan Directorio gratis sin más.
+export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { tipo: TipoDirectorio; especialidades: Especialidad[]; planElegido?: string | null }) {
   const c = CONFIG_DIRECTORIO[tipo];
   const [datos, setDatos] = useState(VACIO);
   const [elegidas, setElegidas] = useState<string[]>([]);
@@ -78,6 +82,7 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
         correo: datos.correo,
         sitio_web: datos.sitio_web,
         acepta,
+        plan_elegido: planElegido ?? "",
         sitio_web_2: datos.trampa,
         turnstile_token: token,
         turnstile_token_correo: tokenCorreo,
@@ -108,8 +113,17 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
         </p>
         {resultado.cuenta === "creada" && !resultado.avisoCorreo && (
           <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
-            También te creamos tu <strong className="text-[var(--color-texto)]">panel gratis</strong>: revisa tu correo para crear tu contraseña. Ahí verás
-            tus solicitudes y podrás editar tu perfil.
+            {planElegido ? (
+              <>
+                También activamos tu <strong className="text-[var(--color-texto)]">prueba de 7 días de {NOMBRE_PLAN[planElegido] ?? "tu plan"}</strong>: revisa tu correo para
+                crear tu contraseña. Contrátalo cuando quieras desde Mi plan antes de que termine.
+              </>
+            ) : (
+              <>
+                También te creamos tu <strong className="text-[var(--color-texto)]">panel gratis</strong>: revisa tu correo para crear tu contraseña. Ahí verás
+                tus solicitudes y podrás editar tu perfil.
+              </>
+            )}
           </p>
         )}
         {resultado.cuenta === "correo_existente" && (
@@ -255,7 +269,7 @@ export function RegistroDirectorioForm({ tipo, especialidades }: { tipo: TipoDir
         className="mt-5 w-full rounded-full px-6 py-3 text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
         style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)" }}
       >
-        {enviando ? "Enviando…" : "Registrarme gratis"}
+        {enviando ? "Enviando…" : planElegido ? "Empezar mi prueba de 7 días" : "Registrarme gratis"}
       </button>
     </form>
   );

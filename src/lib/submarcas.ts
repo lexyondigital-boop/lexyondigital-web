@@ -65,7 +65,9 @@ export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
     directorio: "/abogados",
     menu: [
       { href: "/abogados", label: "Buscar abogado" },
-      { href: "/abogados/registro", label: "¿Eres abogado?" },
+      // A los planes, no al formulario: el profesional elige plan primero y
+      // de ahí pasa al registro (ver Precios.tsx).
+      { href: "/abogados/precios#profesionales", label: "¿Eres abogado?" },
       {
         label: "Centro jurídico",
         hijos: [
@@ -89,7 +91,8 @@ export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
     directorio: "/contadores",
     menu: [
       { href: "/contadores", label: "Buscar contador" },
-      { href: "/contadores/registro", label: "¿Eres contador?" },
+      // A los planes, no al formulario (ver el menú de legal).
+      { href: "/contadores/precios#profesionales", label: "¿Eres contador?" },
       {
         label: "Centro fiscal",
         hijos: [
@@ -113,7 +116,7 @@ export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
     directorio: "/salud",
     menu: [
       { href: "/salud", label: "Buscar profesional" },
-      { href: "/salud/registro", label: "¿Eres profesional de la salud?" },
+      { href: "/salud/precios#profesionales", label: "¿Eres profesional de la salud?" },
       {
         label: "Centro de salud",
         hijos: [
