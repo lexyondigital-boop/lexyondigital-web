@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { LegalLayout } from "@/components/LegalLayout";
 import { ACTUALIZADO_AVISOS } from "@/components/legal/AvisoPartes";
-import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
+import { CONFIG_DIRECTORIO, TIPOS_DIRECTORIO } from "@/lib/directorio";
 
 // /privacidad/clientes y /privacidad/profesionales: cada sub-marca tiene su
 // propio aviso; aquí solo se elige cuál (enlaces del pie general y enlaces
 // que ya se hayan compartido).
 export function ElegirAviso({ para }: { para: "clientes" | "profesionales" }) {
-  const tipos: TipoDirectorio[] = ["legal", "contable"];
   return (
     <LegalLayout titulo={`Aviso de privacidad ${para}`} actualizado={ACTUALIZADO_AVISOS}>
       <p>
@@ -16,7 +15,7 @@ export function ElegirAviso({ para }: { para: "clientes" | "profesionales" }) {
           : "Cada directorio tiene su propio aviso de privacidad para los profesionales registrados. Elige el que te corresponde:"}
       </p>
       <ul>
-        {tipos.map((t) => {
+        {TIPOS_DIRECTORIO.map((t) => {
           const c = CONFIG_DIRECTORIO[t];
           return (
             <li key={t}>

@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout titulo="Aviso de Privacidad" actualizado="5 de diciembre de 2026">
+    <LegalLayout titulo="Aviso de Privacidad" actualizado="7 de diciembre de 2026">
       <h2>1. Identidad y domicilio del responsable</h2>
       <p>
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
@@ -25,8 +25,8 @@ export default function PrivacidadPage() {
         <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a>.
       </p>
       <p>
-        Si buscas a un abogado o contador en LexyonLegal o LexyonContable, consulta el{" "}
-        <Link href="/privacidad/clientes">Aviso de privacidad clientes</Link>; si eres abogado o contador del directorio, el{" "}
+        Si buscas a un abogado, contador o profesional de la salud en LexyonLegal, LexyonContable o LexyonSalud, consulta
+        el <Link href="/privacidad/clientes">Aviso de privacidad clientes</Link>; si eres profesional del directorio, el{" "}
         <Link href="/privacidad/profesionales">Aviso de privacidad profesionales</Link>. Ahí se detalla ese tratamiento.
       </p>
 
@@ -86,10 +86,10 @@ export default function PrivacidadPage() {
         de tu negocio, tu nombre, teléfono y correo, y tu dirección IP (esta última únicamente con fines de
         seguridad para prevenir abuso del formulario; se elimina a las 24 horas).
       </p>
-      <h3>2.5 Si te registras en el directorio de abogados o contadores</h3>
+      <h3>2.5 Si te registras en el directorio de abogados, contadores o profesionales de la salud</h3>
       <p>
-        Al registrarte en el directorio de LexyonLegal (lexyondigital.com.mx/abogados) o LexyonContable
-        (lexyondigital.com.mx/contadores) recabamos tu nombre, título, despacho, número de cédula profesional,
+        Al registrarte en el directorio de LexyonLegal (lexyondigital.com.mx/abogados), LexyonContable
+        (lexyondigital.com.mx/contadores) o LexyonSalud (lexyondigital.com.mx/salud) recabamos tu nombre, título, despacho, número de cédula profesional,
         estado y ciudad, especialidades, modalidad de atención, años de experiencia, descripción de tu práctica,
         sitio web, teléfono y correo. Si lo decides, también tu <strong>fotografía</strong>, que solo se publica
         con tu autorización expresa y después de que el equipo la revisa. Al guardarla la recortamos y le
@@ -102,7 +102,8 @@ export default function PrivacidadPage() {
         verificarlo en el Registro Nacional de Profesionistas. Puedes editar tu perfil o quitar tu fotografía en
         cualquier momento desde tu panel, y pedir la baja del directorio escribiendo a{" "}
         <a href="mailto:abogados@lexyondigital.com.mx">abogados@lexyondigital.com.mx</a> o{" "}
-        <a href="mailto:contadores@lexyondigital.com.mx">contadores@lexyondigital.com.mx</a>; al darte de baja también borramos tu fotografía.
+        <a href="mailto:contadores@lexyondigital.com.mx">contadores@lexyondigital.com.mx</a> (en salud, a contacto@lexyondigital.com.mx); al
+        darte de baja también borramos tu fotografía.
         El detalle completo está en el <Link href="/privacidad/profesionales">Aviso de privacidad profesionales</Link>.
       </p>
       <h3>2.6 Si escribes a un profesional del directorio</h3>

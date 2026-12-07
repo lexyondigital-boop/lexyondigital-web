@@ -5,7 +5,8 @@ import { URL_WHATSAPP } from "@/lib/sitio";
 // logo "LexyonLegal" / "LexyonContable", menú y pie de página propios.
 //   Legal:  todo /abogados (y /servicios/asesoria-legal)  -> tema Negro (naranja)
 //   Contable: todo /contadores (y /servicios/contabilidad) -> Blanco tornasol (turquesa)
-export type Submarca = "legal" | "contable";
+//   Salud: todo /salud -> Blanco tornasol con botones azul cielo (#8BADED)
+export type Submarca = "legal" | "contable" | "salud";
 
 export type IconoMenu = "blog" | "libro" | "pergamino" | "edificio";
 
@@ -49,6 +50,8 @@ export type ConfigSubmarca = {
 const SEMANARIO = "https://sjf.scjn.gob.mx/SJFHome/home";
 const DOF = "https://dof.gob.mx";
 const SAT = "https://www.sat.gob.mx";
+const SECRETARIA_SALUD = "https://www.gob.mx/salud";
+const COFEPRIS = "https://www.gob.mx/cofepris";
 
 // Los mensajes de WhatsApp conservan "LexyonDigital Legal/Contable": es la
 // frase con la que el agente reconoce la línea.
@@ -103,11 +106,38 @@ export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
       "Directorio de contadores con cédula profesional revisada en todo México. Encuentra al contador que necesitas por estado y especialidad y escríbele sin costo.",
     correo: "contadores@lexyondigital.com.mx",
   },
+  salud: {
+    nombre: "LexyonSalud",
+    tema: "salud-claro",
+    inicio: "/salud",
+    directorio: "/salud",
+    menu: [
+      { href: "/salud", label: "Buscar profesional" },
+      { href: "/salud/registro", label: "¿Eres profesional de la salud?" },
+      {
+        label: "Centro de salud",
+        hijos: [
+          { href: "/blog", label: "Blog", icono: "blog", oculto: true },
+          { href: SECRETARIA_SALUD, label: "Secretaría de Salud", icono: "edificio", externo: true },
+          { href: COFEPRIS, label: "COFEPRIS", icono: "libro", externo: true },
+          { href: DOF, label: "DOF", icono: "pergamino", externo: true },
+        ],
+      },
+      { href: "/salud/precios", label: "Precios" },
+    ],
+    whatsapp: wa("Hola, me interesa LexyonDigital Salud."),
+    whatsappPlanes: wa("Hola, LexyonDigital Salud. Soy profesional de la salud y quiero conocer los planes."),
+    descripcion:
+      "Directorio de profesionales de la salud con cédula profesional revisada en todo México. Encuentra médico, dentista, psicólogo, nutriólogo o fisioterapeuta por estado y escríbele sin costo.",
+    // Hasta que exista salud@, el correo general.
+    correo: "contacto@lexyondigital.com.mx",
+  },
 };
 
 const RUTAS: Record<Submarca, string[]> = {
   legal: ["/servicios/asesoria-legal", "/abogados"],
   contable: ["/servicios/contabilidad", "/contadores"],
+  salud: ["/salud"],
 };
 
 export function submarcaDeRuta(ruta: string | null | undefined): Submarca | null {

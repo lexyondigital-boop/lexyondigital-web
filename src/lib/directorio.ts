@@ -1,13 +1,16 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Directorio de abogados (LexyonDigital Legal) y contadores (LexyonDigital
-// Contable). Los perfiles viven en la plataforma (lexyondigital-saas,
+// Directorio de abogados (LexyonDigital Legal), contadores (LexyonDigital
+// Contable) y profesionales de la salud (LexyonSalud). Los perfiles viven
+// en la plataforma (lexyondigital-saas,
 // tablas directorio_*): aquí se leen con la llave anon, que solo ve los
 // perfiles publicados y solo sus columnas públicas. El registro y las
 // solicitudes se mandan desde el navegador a la plataforma
 // (/api/directorio/registro y /api/directorio/solicitud).
 
-export type TipoDirectorio = "legal" | "contable";
+export type TipoDirectorio = "legal" | "contable" | "salud";
+
+export const TIPOS_DIRECTORIO: TipoDirectorio[] = ["legal", "contable", "salud"];
 
 export const URL_API_DIRECTORIO = "https://app.lexyondigital.com.mx/api/directorio";
 
@@ -21,6 +24,12 @@ export const CONFIG_DIRECTORIO: Record<
     tituloListado: string;
     descripcion: string;
     lineaWhatsapp: string;
+    // Cómo se llama el lugar donde atiende: despacho o consultorio.
+    negocio: string;
+    // A quién atiende: clientes o pacientes.
+    clientes: string;
+    // Tipo de schema.org del perfil.
+    schema: string;
   }
 > = {
   legal: {
@@ -32,6 +41,9 @@ export const CONFIG_DIRECTORIO: Record<
     descripcion:
       "Encuentra abogados por estado y especialidad: civil, familiar, mercantil, laboral, penal, marcas y más. Perfiles con cédula profesional revisada.",
     lineaWhatsapp: "LexyonDigital Legal",
+    negocio: "despacho",
+    clientes: "clientes",
+    schema: "Attorney",
   },
   contable: {
     ruta: "/contadores",
@@ -42,6 +54,22 @@ export const CONFIG_DIRECTORIO: Record<
     descripcion:
       "Encuentra contadores por estado y especialidad: declaraciones, RESICO, nómina, facturación y defensa ante el SAT. Perfiles con cédula profesional revisada.",
     lineaWhatsapp: "LexyonDigital Contable",
+    negocio: "despacho",
+    clientes: "clientes",
+    schema: "AccountingService",
+  },
+  salud: {
+    ruta: "/salud",
+    marca: "LexyonSalud",
+    plural: "profesionales de la salud",
+    singular: "profesional de la salud",
+    tituloListado: "Directorio de profesionales de la salud en México",
+    descripcion:
+      "Encuentra médicos generales, pediatras, dentistas, psicólogos, nutriólogos y fisioterapeutas por estado. Perfiles con cédula profesional revisada.",
+    lineaWhatsapp: "LexyonDigital Salud",
+    negocio: "consultorio",
+    clientes: "pacientes",
+    schema: "MedicalBusiness",
   },
 };
 
@@ -149,6 +177,15 @@ const ESPECIALIDADES_RESPALDO: Record<TipoDirectorio, Especialidad[]> = {
     { clave: "finanzas_costos", nombre: "Finanzas y costos" },
     { clave: "plataformas_digitales", nombre: "Plataformas digitales" },
   ],
+  // Migración 20270509000000_linea_salud.sql.
+  salud: [
+    { clave: "medicina_general", nombre: "Medicina general" },
+    { clave: "pediatria", nombre: "Pediatría" },
+    { clave: "odontologia", nombre: "Odontología" },
+    { clave: "psicologia", nombre: "Psicología" },
+    { clave: "nutricion", nombre: "Nutrición" },
+    { clave: "fisioterapia", nombre: "Fisioterapia" },
+  ],
 };
 
 export async function especialidadesDe(tipo: TipoDirectorio): Promise<Especialidad[]> {
@@ -194,7 +231,7 @@ export async function perfilPorSlug(tipo: TipoDirectorio, slug: string): Promise
   return (data as PerfilPublico | null) ?? null;
 }
 
-// Para el sitemap: todos los perfiles publicados de ambos tipos.
+// Para el sitemap: todos los perfiles publicados de todos los tipos.
 export async function perfilesPublicados(): Promise<{ tipo: TipoDirectorio; slug: string; publicado_en: string | null }[]> {
   const sb = cliente();
   if (!sb) return [];

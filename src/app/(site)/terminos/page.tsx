@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalLayout } from "@/components/LegalLayout";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { PAQUETES, pesos } from "@/lib/planes";
@@ -11,7 +12,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="6 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="7 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -26,8 +27,9 @@ export default function TerminosPage() {
         agente de atención por WhatsApp con inteligencia artificial, agentes de voz para llamadas telefónicas,
         gestión de contactos y pipelines de venta (CRM), agenda de citas, envío de campañas de correo
         electrónico, y generación de contenido (imágenes y video) con inteligencia artificial. Para despachos
-        jurídicos y contables incluye además expedientes, contabilidad e igualas (planes Despacho, sección 9) y el
-        directorio público de abogados y contadores LexyonLegal y LexyonContable (sección 8). No todas las
+        jurídicos y contables incluye además expedientes, contabilidad e igualas (planes Despacho, sección 9); para
+        profesionales de la salud, el expediente clínico (sección 8.5); y el directorio público de abogados,
+        contadores y profesionales de la salud LexyonLegal, LexyonContable y LexyonSalud (sección 8). No todas las
         funciones están disponibles en todos los planes.
       </p>
 
@@ -234,10 +236,12 @@ export default function TerminosPage() {
         no es reembolsable una vez realizada.
       </p>
 
-      <h2 id="directorio">8. Directorio de abogados y contadores (LexyonLegal y LexyonContable)</h2>
+      <h2 id="directorio">8. Directorio de abogados, contadores y profesionales de la salud (LexyonLegal, LexyonContable y LexyonSalud)</h2>
       <p>
-        LexyonDigital publica en lexyondigital.com.mx/abogados y lexyondigital.com.mx/contadores un directorio para
-        que el público encuentre abogados y contadores en México y les escriba. Registrarse y aparecer en el
+        LexyonDigital publica en lexyondigital.com.mx/abogados, lexyondigital.com.mx/contadores y
+        lexyondigital.com.mx/salud un directorio para que el público encuentre abogados, contadores y profesionales
+        de la salud en México y les escriba. En LexyonSalud la cédula profesional es obligatoria y el directorio no
+        es un servicio de urgencias. Registrarse y aparecer en el
         directorio es gratis, y LexyonDigital no cobra comisión por los asuntos o clientes que consigas por ese medio.
       </p>
       <h3>8.1 Registro, revisión y publicación del perfil</h3>
@@ -273,7 +277,7 @@ export default function TerminosPage() {
       </p>
       <h3>8.3 LexyonDigital solo pone en contacto</h3>
       <p>
-        LexyonDigital no presta servicios legales ni contables, no es parte de la relación entre el profesional y
+        LexyonDigital no presta servicios legales, contables ni de salud, no es parte de la relación entre el profesional y
         quien lo contacta, no fija honorarios y no responde por la calidad del servicio, los honorarios ni el
         resultado de los asuntos. Lo que acuerden es entre ustedes. Si buscas un profesional, la elección es tuya:
         te recomendamos confirmar su cédula y pedir por escrito su propuesta de honorarios antes de contratarlo.
@@ -283,10 +287,33 @@ export default function TerminosPage() {
         Al registrarte en el directorio te creamos un panel gratuito en la plataforma para ver tus solicitudes, editar
         tu perfil y llevar hasta 50 contactos. El plan Directorio no vence; podemos modificarlo o terminarlo con al
         menos 30 días de aviso. Puedes pedir la baja de tu perfil en cualquier momento escribiendo a{" "}
-        <a href="mailto:abogados@lexyondigital.com.mx">abogados@lexyondigital.com.mx</a> o{" "}
-        <a href="mailto:contadores@lexyondigital.com.mx">contadores@lexyondigital.com.mx</a>: lo retiramos del público
-        de inmediato y borramos tu fotografía.
+        <a href="mailto:abogados@lexyondigital.com.mx">abogados@lexyondigital.com.mx</a>,{" "}
+        <a href="mailto:contadores@lexyondigital.com.mx">contadores@lexyondigital.com.mx</a> o{" "}
+        <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a> (salud): lo retiramos del
+        público de inmediato y borramos tu fotografía.
       </p>
+      <h3 id="expediente-clinico">8.5 Expediente clínico (LexyonSalud)</h3>
+      <ul>
+        <li>
+          Los planes de LexyonSalud incluyen un expediente clínico organizado según la NOM-004-SSA3-2012 (Esencial en
+          adelante), cartas de consentimiento informado (Profesional en adelante) y bitácora de accesos (Empresarial y A
+          medida). Es una herramienta de registro: no diagnostica, no prescribe ni sustituye tu criterio profesional.
+        </li>
+        <li>
+          Tú eres responsable del contenido del expediente, de su veracidad, de la confidencialidad de la información de
+          tus pacientes, de obtener su consentimiento y de conservar el expediente al menos 5 años desde el último acto,
+          como lo pide la norma. LexyonDigital lo guarda como encargado del tratamiento (ver el{" "}
+          <Link href="/salud/privacidad/profesionales">Aviso de privacidad profesionales de LexyonSalud</Link>).
+        </li>
+        <li>
+          Las notas firmadas no se pueden modificar ni borrar; las correcciones se agregan como nota de aclaración. La
+          firma de las notas es una firma electrónica simple, no una firma electrónica avanzada.
+        </li>
+        <li>
+          Si cancelas tu plan, descarga o imprime los expedientes que debas conservar antes de que se elimine la cuenta
+          (30 días después de la cancelación): al eliminarse, los expedientes se borran y no se pueden recuperar.
+        </li>
+      </ul>
 
       <h2 id="despacho">9. Planes Despacho Pro y Despacho IA</h2>
       <p>

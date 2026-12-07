@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { SUBMARCAS, submarcaDeRuta } from "@/lib/submarcas";
 
-// En las páginas de una sub-marca (Legal, Contable) todo lo de adentro
+// En las páginas de una sub-marca (Legal, Contable, Salud) todo lo de adentro
 // toma su tema fijo: las variables de color de [data-theme] aplican a
 // cualquier elemento, no solo a <html>, así que basta con envolver.
 export function MarcoSitio({ children }: { children: ReactNode }) {

@@ -7,7 +7,7 @@ import Link from "next/link";
 // Posesión de los Particulares publicada en el DOF el 20 de marzo de 2025.
 
 export const CORREO_PRIVACIDAD = "privacidad@lexyondigital.com.mx";
-export const ACTUALIZADO_AVISOS = "5 de diciembre de 2026";
+export const ACTUALIZADO_AVISOS = "7 de diciembre de 2026";
 
 export function CorreoPrivacidad() {
   return <a href={`mailto:${CORREO_PRIVACIDAD}`}>{CORREO_PRIVACIDAD}</a>;
@@ -33,7 +33,7 @@ export function Responsable({ marca, linea }: { marca?: string; linea?: string }
       <p>
         El responsable de tus datos personales es <strong>CONSULTINGOLD S.A.S. DE C.V.</strong> (RFC CON260325H62), con
         domicilio en Calle 127 número 624, Fraccionamiento Los Héroes, Mérida, Yucatán, C.P. 97306, México, titular de las
-        marcas <strong>LexyonDigital</strong>, <strong>LexyonLegal</strong> y <strong>LexyonContable</strong> (en este aviso,
+        marcas <strong>LexyonDigital</strong>, <strong>LexyonLegal</strong>, <strong>LexyonContable</strong> y <strong>LexyonSalud</strong> (en este aviso,
         &quot;LexyonDigital&quot; o &quot;nosotros&quot;).
       </p>
       <p>

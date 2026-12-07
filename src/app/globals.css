@@ -148,6 +148,34 @@
   --halo-accion: none;
 }
 
+/* LexyonSalud: los mismos tonos de Blanco tornasol (Contable), con los
+   botones en azul cielo #8BADED y texto oscuro encima. Enlaces y menú
+   activo en el azul profundo #3b64b8 para leerse sobre blanco (5.7:1). */
+[data-theme="salud-claro"] {
+  --color-bg: #f7f3f9;
+  --color-bg-elevada: #ffffff;
+  --color-tarjeta: #ffffff;
+  --color-borde: #e2d7e8;
+  --color-borde-alto: #d3c2dc;
+
+  --color-texto: #1c1123;
+  --color-texto-mute: #6b5b74;
+
+  --color-marca: #3b64b8;
+  --color-marca-fg: #ffffff;
+  --color-ia: #d62d8b;
+  --color-datos: #8baded;
+  --color-icono: #8baded;
+  --gradiente-wordmark: linear-gradient(90deg, #3b64b8, #8baded, #a855f7);
+  --color-accion: #8baded;
+  --color-accion-fg: #1c1123;
+  --color-en-vivo: #7ea616;
+  --color-aviso: #b3690a;
+
+  --gradiente-marca: linear-gradient(90deg, #a855f7, #ec4899, #ffb020, #8baded);
+  --halo-accion: none;
+}
+
 @theme inline {
   --color-bg: var(--color-bg);
   --color-bg-elevada: var(--color-bg-elevada);

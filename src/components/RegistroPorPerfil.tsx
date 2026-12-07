@@ -6,17 +6,17 @@ import { evento } from "@/lib/medicion";
 import { RegistroForm } from "@/components/RegistroForm";
 import type { Paquete } from "@/lib/planes";
 
-// "¿A qué te dedicas?" antes de los planes: abogados y contadores se van a
-// los precios de LexyonLegal / LexyonContable (directorio y planes Despacho),
-// y de ahí a su registro;
-// médicos y demás negocios ven los planes de LexyonDigital.
+// "¿A qué te dedicas?" antes de los planes: abogados, contadores y
+// profesionales de la salud se van a los precios de LexyonLegal,
+// LexyonContable o LexyonSalud (directorio gratis y sus planes), y de ahí a
+// su registro; los demás negocios ven los planes de LexyonDigital.
 
 export type Perfil = "medico" | "otro";
 
 const OPCIONES = [
   { clave: "abogado", texto: "Soy abogado", icono: "⚖️", href: "/abogados/precios#profesionales" },
   { clave: "contador", texto: "Soy contador", icono: "📊", href: "/contadores/precios#profesionales" },
-  { clave: "medico", texto: "Soy médico", icono: "🩺", href: null },
+  { clave: "medico", texto: "Soy médico", icono: "🩺", href: "/salud/precios#profesionales" },
   { clave: "otro", texto: "Otro negocio", icono: "🏪", href: null },
 ] as const;
 
@@ -56,7 +56,7 @@ export function RegistroPorPerfil({ planInicial, perfilInicial }: { planInicial:
             ),
           )}
         </div>
-        <p className="mt-4 text-center text-xs text-[var(--color-texto-mute)]">Abogados y contadores tienen sus propios planes, con perfil gratis en el directorio.</p>
+        <p className="mt-4 text-center text-xs text-[var(--color-texto-mute)]">Abogados, contadores y profesionales de la salud tienen sus propios planes, con perfil gratis en el directorio.</p>
       </div>
     );
   }

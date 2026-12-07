@@ -20,7 +20,7 @@ import {
 import { SolicitudForm } from "@/components/directorio/SolicitudForm";
 import { RegistroDirectorioForm } from "@/components/directorio/RegistroDirectorioForm";
 
-// Páginas del directorio, compartidas por /abogados y /contadores (las
+// Páginas del directorio, compartidas por /abogados, /contadores y /salud (las
 // rutas solo eligen el tipo).
 
 type ParamsBusqueda = Promise<{ [k: string]: string | string[] | undefined }>;
@@ -51,6 +51,7 @@ function Aviso({ tipo }: { tipo: TipoDirectorio }) {
       Los {c.plural} del directorio son profesionales independientes. LexyonDigital revisa su cédula profesional antes de publicar el perfil (cuando lo
       indica la etiqueta &ldquo;Cédula verificada&rdquo;), pero no presta sus servicios ni responde por ellos: acuerda el alcance y los honorarios
       directamente con el profesional.
+      {tipo === "salud" && " El directorio no es un servicio de urgencias: si tu vida o la de alguien más está en riesgo, llama al 911."}
     </p>
   );
 }
@@ -153,8 +154,8 @@ export async function PaginaListado({ tipo, searchParams }: { tipo: TipoDirector
 
       <form method="get" className="mt-10 grid gap-3 rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-4 sm:grid-cols-[1fr_1fr_1fr_auto]">
         <label className="block">
-          <span className="sr-only">Buscar por nombre, despacho o ciudad</span>
-          <input name="q" defaultValue={filtros.q} placeholder="Nombre, despacho o ciudad" maxLength={60} className={INPUT} />
+          <span className="sr-only">Buscar por nombre, {c.negocio} o ciudad</span>
+          <input name="q" defaultValue={filtros.q} placeholder={`Nombre, ${c.negocio} o ciudad`} maxLength={60} className={INPUT} />
         </label>
         <label className="block">
           <span className="sr-only">Estado</span>
@@ -231,7 +232,7 @@ export async function PaginaListado({ tipo, searchParams }: { tipo: TipoDirector
         <div>
           <h2 className="text-lg font-semibold text-[var(--color-texto)]">¿Eres {c.singular}? Aparece en el directorio sin costo</h2>
           <p className="mt-1 text-sm text-[var(--color-texto-mute)]">
-            Crea tu perfil, revisamos tu cédula y las solicitudes de clientes te llegan a tu correo.
+            Crea tu perfil, revisamos tu cédula y las solicitudes de {c.clientes} te llegan a tu correo.
           </p>
         </div>
         <Link href={`${c.ruta}/registro`} className={`${BOTON_ACCION} mt-4 shrink-0 sm:mt-0`} style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)" }}>
@@ -278,7 +279,7 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": tipo === "legal" ? "Attorney" : "AccountingService",
+            "@type": c.schema,
             "@id": `${url}#perfil`,
             name: p.despacho ? `${nombre} — ${p.despacho}` : nombre,
             url,
@@ -353,7 +354,7 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
           {p.sitio_web && (
             <p className="mt-6 text-sm">
               <a href={p.sitio_web} target="_blank" rel="nofollow noreferrer ugc" className="text-[var(--color-marca)] hover:underline">
-                Sitio web del despacho
+                Sitio web del {c.negocio}
               </a>
             </p>
           )}
@@ -375,7 +376,7 @@ export function metadataRegistro(tipo: TipoDirectorio): Metadata {
   const c = CONFIG_DIRECTORIO[tipo];
   return metadataPagina({
     titulo: `Registro gratis en el directorio de ${c.plural} — ${c.marca}`,
-    descripcion: `Crea gratis tu perfil de ${c.singular} en el directorio de ${c.marca}: revisamos tu cédula y las solicitudes de clientes de todo México te llegan a tu correo.`,
+    descripcion: `Crea gratis tu perfil de ${c.singular} en el directorio de ${c.marca}: revisamos tu cédula y las solicitudes de ${c.clientes} de todo México te llegan a tu correo.`,
     ruta: `${c.ruta}/registro`,
   });
 }
@@ -415,11 +416,24 @@ export async function PaginaRegistro({ tipo }: { tipo: TipoDirectorio }) {
         <RegistroDirectorioForm tipo={tipo} especialidades={especialidades} />
       </div>
       <div className={`${TARJETA} mt-10`}>
-        <h2 className="font-semibold text-[var(--color-texto)]">Planes Despacho ya disponibles</h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">
-          Para que las solicitudes del directorio entren a un CRM con WhatsApp y agenda de citas (Despacho Pro, $449 al mes con IVA) y para
-          tener además un asistente con IA que responde a tus clientes las 24 horas (Despacho IA, $899 al mes con IVA).
-        </p>
+        {tipo === "salud" ? (
+          <>
+            <h2 className="font-semibold text-[var(--color-texto)]">Expediente clínico y agenda en un solo lugar</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">
+              Desde Esencial ($289 al mes con IVA): expediente clínico conforme a la NOM-004 con historia clínica, notas y recetas, agenda de
+              citas con recordatorios y un asistente con IA que atiende tu WhatsApp. Profesional suma consentimiento informado; Empresarial,
+              bitácora de accesos.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 className="font-semibold text-[var(--color-texto)]">Planes Despacho ya disponibles</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">
+              Para que las solicitudes del directorio entren a un CRM con WhatsApp y agenda de citas (Despacho Pro, $449 al mes con IVA) y para
+              tener además un asistente con IA que responde a tus clientes las 24 horas (Despacho IA, $899 al mes con IVA).
+            </p>
+          </>
+        )}
         <Link href={`${c.ruta}/precios`} className="mt-3 inline-block text-sm font-semibold text-[var(--color-marca)] hover:underline">
           Ver precios y planes →
         </Link>

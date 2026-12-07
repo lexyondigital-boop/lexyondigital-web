@@ -2,10 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
+import { PAQUETES } from "@/lib/planes";
 
-// /abogados/precios y /contadores/precios: qué cuesta buscar (nada) y los
-// planes para el profesional. Todos llevan al registro: el perfil es gratis
-// y los planes Despacho se contratan después desde Mi plan en la plataforma.
+// /abogados/precios, /contadores/precios y /salud/precios: qué cuesta buscar
+// (nada) y los planes para el profesional. Todos llevan al registro: el
+// perfil es gratis y los planes se contratan después desde Mi plan en la
+// plataforma. Abogados y contadores ven los planes Despacho; salud, los
+// planes de negocios con el expediente clínico (NOM-004).
 
 const TARJETA = "rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6";
 const BOTON_ACCION = "inline-block rounded-full px-6 py-3 text-center text-sm font-semibold transition-opacity hover:opacity-90";
@@ -38,7 +41,7 @@ function preguntas(tipo: TipoDirectorio) {
   return [
     {
       p: "¿Cobran comisión?",
-      r: `No. ${c.marca} no cobra comisión al cliente ni al ${c.singular} por la asesoría. Los honorarios se acuerdan y se pagan directamente con el profesional.`,
+      r: `No. ${c.marca} no cobra comisión al cliente ni al ${c.singular} por la ${tipo === "salud" ? "consulta" : "asesoría"}. Los honorarios se acuerdan y se pagan directamente con el profesional.`,
     },
     {
       p: "¿Cómo revisan la cédula profesional?",
@@ -46,8 +49,16 @@ function preguntas(tipo: TipoDirectorio) {
     },
     {
       p: "¿Puedo cancelar?",
-      r: "El perfil en el directorio es gratis y no tiene plazo forzoso: puedes pedir que lo demos de baja cuando quieras. Los planes Despacho se contratan mes a mes o por año desde Mi plan, y los cancelas cuando quieras.",
+      r: `El perfil en el directorio es gratis y no tiene plazo forzoso: puedes pedir que lo demos de baja cuando quieras. Los planes ${tipo === "salud" ? "" : "Despacho "}se contratan mes a mes o por año desde Mi plan, y los cancelas cuando quieras.`,
     },
+    ...(tipo === "salud"
+      ? [
+          {
+            p: "¿El expediente clínico cumple la NOM-004?",
+            r: "Sigue su estructura: ficha de identificación, historia clínica, notas de evolución, interconsulta, referencia y alta, recetas con tus datos y cédula, y consentimiento informado (desde Profesional). Las notas no se pueden modificar: las correcciones van en una nota de aclaración. Tú eres responsable del expediente y de conservarlo al menos 5 años.",
+          },
+        ]
+      : []),
   ];
 }
 
@@ -55,7 +66,7 @@ export function metadataPrecios(tipo: TipoDirectorio): Metadata {
   const c = CONFIG_DIRECTORIO[tipo];
   return metadataPagina({
     titulo: `Precios — ${c.marca}`,
-    descripcion: `Buscar ${c.singular} en ${c.marca} es gratis y sin comisión: los honorarios los acuerdas con el profesional. Para ${c.plural}: perfil gratis en el directorio y planes Despacho.`,
+    descripcion: `Buscar ${c.singular} en ${c.marca} es gratis y sin comisión: los honorarios los acuerdas con el profesional. Para ${c.plural}: perfil gratis en el directorio y ${tipo === "salud" ? "planes con expediente clínico" : "planes Despacho"}.`,
     ruta: `${c.ruta}/precios`,
   });
 }
@@ -65,7 +76,53 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
   const faq = preguntas(tipo);
 
   const legal = tipo === "legal";
-  const planes = [
+  const [esencial, profesional, empresarial] = PAQUETES;
+  const anual = (n: number) => `$${n.toLocaleString("es-MX")} al año`;
+  const planesSalud = [
+    {
+      nombre: esencial.nombre,
+      precio: `$${esencial.mensual}`,
+      anual: anual(esencial.anual),
+      texto: "Para el consultorio que atiende y agenda por WhatsApp y lleva sus expedientes en orden.",
+      items: [
+        "Todo lo del plan Directorio",
+        "Expediente clínico NOM-004: historia clínica, notas de evolución y recetas",
+        "Notas firmadas que no se pueden modificar y resguardo de 5 años",
+        "Agenda de citas con recordatorios",
+        "Asistente con IA en WhatsApp (300 respuestas al mes)",
+        "1 usuario y 300 contactos",
+      ],
+    },
+    {
+      nombre: profesional.nombre,
+      precio: `$${profesional.mensual}`,
+      anual: anual(profesional.anual),
+      texto: "Para el consultorio con asistente o varios profesionales.",
+      items: [
+        "Todo lo de Esencial",
+        "Cartas de consentimiento informado con firma del paciente",
+        "Agenda con 3 profesionales",
+        "Campañas por WhatsApp y correo",
+        "Asistente con IA (500 respuestas al mes)",
+        "3 usuarios y 1,000 contactos",
+      ],
+    },
+    {
+      nombre: empresarial.nombre,
+      precio: `$${empresarial.mensual.toLocaleString("es-MX")}`,
+      anual: anual(empresarial.anual),
+      texto: "Para la clínica con equipo, varias agendas y control de accesos.",
+      items: [
+        "Todo lo de Profesional",
+        "Bitácora de quién vio, imprimió o agregó notas a cada expediente",
+        "Agenda con 20 profesionales",
+        "Asistente con IA de alta calidad (5,000 respuestas al mes)",
+        "Contenido con IA y anuncios de Meta",
+        "10 usuarios y 2,500 contactos",
+      ],
+    },
+  ];
+  const planesDespacho = [
     {
       nombre: "Esencial",
       precio: "$289",
@@ -112,6 +169,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       ],
     },
   ];
+  const planes = tipo === "salud" ? planesSalud : planesDespacho;
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
@@ -141,7 +199,8 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
             items={[
               `Busca por estado y especialidad sin registrarte ni pagar.`,
               `Te conectamos con ${c.plural} registrados, con cédula profesional revisada.`,
-              `Los honorarios de la asesoría los define y los cobra cada ${c.singular}: los acuerdas directamente con el profesional.`,
+              ...(tipo === "salud" ? ["El directorio no atiende urgencias: si tu vida o la de alguien más está en riesgo, llama al 911."] : []),
+              `Los honorarios de la ${tipo === "salud" ? "consulta" : "asesoría"} los define y los cobra cada ${c.singular}: los acuerdas directamente con el profesional.`,
               `${c.marca} no cobra comisión ni interviene en el pago.`,
             ]}
           />
@@ -154,7 +213,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       </div>
 
       {/* Profesionales */}
-      {/* /registro → "Soy abogado / Soy contador" llega directo aquí. */}
+      {/* /registro → "Soy abogado / Soy contador / Soy médico" llega directo aquí. */}
       <h2 id="profesionales" className="mt-16 scroll-mt-24 text-xl font-semibold text-[var(--color-texto)] sm:text-2xl">
         Si eres {c.singular}
       </h2>
@@ -168,7 +227,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
           <Lista
             items={[
               "Perfil público con cédula verificada",
-              "Las solicitudes de clientes te llegan a tu correo",
+              `Las solicitudes de ${c.clientes} te llegan a tu correo`,
               "Panel con CRM de hasta 50 contactos",
               "7 días de prueba de la plataforma completa",
             ]}

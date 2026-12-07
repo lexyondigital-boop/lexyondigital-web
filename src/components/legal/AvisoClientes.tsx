@@ -23,7 +23,7 @@ import {
 import { ENFOQUE } from "@/components/legal/enfoque";
 
 // Aviso de privacidad clientes de cada sub-marca:
-// /abogados/privacidad/clientes y /contadores/privacidad/clientes.
+// /abogados, /contadores y /salud /privacidad/clientes.
 
 export function metadataAvisoClientes(tipo: TipoDirectorio): Metadata {
   const c = CONFIG_DIRECTORIO[tipo];
@@ -181,10 +181,16 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
       </ul>
 
       <h3>{n("usos")}.6 Qué no escribir en tu mensaje</h3>
-      <p>
-        <strong>No te pedimos datos sensibles</strong> (salud, religión, opiniones políticas, preferencia sexual, origen étnico, entre
-        otros) ni datos financieros. En el mensaje basta con contar brevemente qué necesitas; {e.ejemploMensaje}
-      </p>
+      {e.sensibles ? (
+        <p>
+          {e.sensibles} En el mensaje basta con contar brevemente qué necesitas; {e.ejemploMensaje}
+        </p>
+      ) : (
+        <p>
+          <strong>No te pedimos datos sensibles</strong> (salud, religión, opiniones políticas, preferencia sexual, origen étnico, entre
+          otros) ni datos financieros. En el mensaje basta con contar brevemente qué necesitas; {e.ejemploMensaje}
+        </p>
+      )}
       <p>{e.noEscribir}</p>
 
       <h3>{n("usos")}.7 Menores de edad</h3>

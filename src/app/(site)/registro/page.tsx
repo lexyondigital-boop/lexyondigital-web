@@ -11,14 +11,15 @@ export const metadata: Metadata = metadataPagina({
   ruta: "/registro",
 });
 
-// ?soy=abogado|contador|medico|otro (anuncios y enlaces directos): abogados
-// y contadores van a sus precios; médico u otro abren los planes.
+// ?soy=abogado|contador|medico|otro (anuncios y enlaces directos): abogados,
+// contadores y médicos van a los precios de su línea; otro abre los planes.
 export default async function RegistroPage({ searchParams }: { searchParams: Promise<{ plan?: string; soy?: string }> }) {
   const { plan, soy } = await searchParams;
   if (soy === "abogado") redirect("/abogados/precios#profesionales");
   if (soy === "contador") redirect("/contadores/precios#profesionales");
+  if (soy === "medico") redirect("/salud/precios#profesionales");
   const planInicial = PAQUETES.find((p) => p.clave === plan)?.clave ?? null;
-  const perfilInicial = soy === "medico" || soy === "otro" ? soy : null;
+  const perfilInicial = soy === "otro" ? soy : null;
 
   return (
     <section className="mx-auto max-w-md px-5 py-16 sm:px-8 sm:py-24">
