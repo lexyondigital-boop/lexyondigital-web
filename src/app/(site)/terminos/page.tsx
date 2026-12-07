@@ -38,12 +38,26 @@ export default function TerminosPage() {
         suscripción de pago, el acceso a la cuenta se suspende.
       </p>
       <p>
-        La prueba que se activa desde el plan Directorio (sección 8) es distinta: dura 7 días, no requiere tarjeta
-        y solo puede usarse una vez por cuenta. Incluye únicamente el plan Esencial (la plataforma general, con
-        agente de IA en WhatsApp, agenda, pipeline y contactos), sin Expedientes, Contable ni los planes Despacho.
-        Al terminar sin contratar un plan de pago, la cuenta regresa al plan Directorio gratuito, sin cobro y sin
-        perder su perfil en el directorio. El WhatsApp conectado sigue conectado, pero el agente deja de responder
-        hasta que contrates un plan que incluya respuestas.
+        La prueba que se activa desde el plan Directorio (sección 8) dura 7 días, no requiere tarjeta y solo puede
+        usarse una vez por cuenta. Depende de la línea de tu perfil:
+      </p>
+      <ul>
+        <li>
+          <strong>Abogados:</strong> el plan Esencial (agente de IA en WhatsApp, agenda, pipeline y contactos) más
+          Expedientes, audiencias, términos, contratos y honorarios, con recordatorios por WhatsApp de audiencias y
+          términos.
+        </li>
+        <li>
+          <strong>Contadores:</strong> el plan Esencial más clientes fiscales y calendario del SAT, con recordatorios
+          por WhatsApp de declaraciones e igualas.
+        </li>
+      </ul>
+      <p>
+        Ninguna prueba incluye campañas, contenido con IA, anuncios de Meta, agentes de voz ni el plan Despacho IA. La
+        cuenta muestra en Mi plan lo que incluye su prueba, solo como información. Al terminar sin contratar un plan de
+        pago, la cuenta regresa al plan Directorio gratuito, sin cobro y sin perder su perfil en el directorio. El
+        WhatsApp conectado sigue conectado, pero el agente deja de responder hasta que contrates un plan que incluya
+        respuestas.
       </p>
       <p>
         Eres responsable de la veracidad de la información que proporciones al registrarte y de mantener la
