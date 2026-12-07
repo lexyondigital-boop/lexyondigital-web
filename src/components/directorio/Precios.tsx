@@ -243,7 +243,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
               "Perfil público con cédula verificada",
               `Las solicitudes de ${c.clientes} te llegan a tu correo`,
               "Panel con CRM de hasta 50 contactos",
-              "7 días de prueba de la plataforma completa",
+              c.prueba,
             ]}
           />
           <div className="mt-auto pt-6">

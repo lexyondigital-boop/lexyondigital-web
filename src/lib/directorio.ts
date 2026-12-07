@@ -30,6 +30,10 @@ export const CONFIG_DIRECTORIO: Record<
     clientes: string;
     // Tipo de schema.org del perfil.
     schema: string;
+    // Qué trae la prueba de 7 días de esta línea (planes prueba_abogados,
+    // prueba_contadores y prueba_salud de la plataforma): Esencial más el
+    // módulo de la línea, con 100 contactos y 150 respuestas de IA.
+    prueba: string;
   }
 > = {
   legal: {
@@ -44,6 +48,7 @@ export const CONFIG_DIRECTORIO: Record<
     negocio: "despacho",
     clientes: "clientes",
     schema: "Attorney",
+    prueba: "7 días de prueba de Esencial con Expedientes (100 contactos y 150 respuestas de IA)",
   },
   contable: {
     ruta: "/contadores",
@@ -57,6 +62,7 @@ export const CONFIG_DIRECTORIO: Record<
     negocio: "despacho",
     clientes: "clientes",
     schema: "AccountingService",
+    prueba: "7 días de prueba de Esencial con clientes fiscales y calendario del SAT (100 contactos y 150 respuestas de IA)",
   },
   salud: {
     ruta: "/salud",
@@ -70,6 +76,7 @@ export const CONFIG_DIRECTORIO: Record<
     negocio: "consultorio",
     clientes: "pacientes",
     schema: "MedicalBusiness",
+    prueba: "7 días de prueba de Esencial con expediente clínico (100 contactos y 150 respuestas de IA)",
   },
 };
 
