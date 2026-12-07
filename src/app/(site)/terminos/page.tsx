@@ -34,11 +34,20 @@ export default function TerminosPage() {
       <h2>3. Registro y periodo de prueba</h2>
       <p>
         Puedes registrarte para una prueba gratuita de 7 días sin necesidad de tarjeta de crédito, con las
-        funciones y límites del plan Profesional. Al
-        finalizar el periodo de prueba sin que se convierta en una suscripción de pago, el acceso a la cuenta
-        se suspende. La prueba que se activa desde el plan gratuito del directorio incluye solo la plataforma
-        general, sin Expedientes ni Contable, y al terminar la cuenta regresa al plan Directorio. Eres responsable de la veracidad de la información que proporciones al registrarte y de
-        mantener la confidencialidad de tus credenciales de acceso.
+        funciones y límites del plan Profesional. Al finalizar el periodo de prueba sin que se convierta en una
+        suscripción de pago, el acceso a la cuenta se suspende.
+      </p>
+      <p>
+        La prueba que se activa desde el plan Directorio (sección 8) es distinta: dura 7 días, no requiere tarjeta
+        y solo puede usarse una vez por cuenta. Incluye únicamente el plan Esencial (la plataforma general, con
+        agente de IA en WhatsApp, agenda, pipeline y contactos), sin Expedientes, Contable ni los planes Despacho.
+        Al terminar sin contratar un plan de pago, la cuenta regresa al plan Directorio gratuito, sin cobro y sin
+        perder su perfil en el directorio. El WhatsApp conectado sigue conectado, pero el agente deja de responder
+        hasta que contrates un plan que incluya respuestas.
+      </p>
+      <p>
+        Eres responsable de la veracidad de la información que proporciones al registrarte y de mantener la
+        confidencialidad de tus credenciales de acceso.
       </p>
 
       <h2>4. Planes, precios y pagos</h2>
