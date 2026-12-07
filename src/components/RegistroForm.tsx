@@ -20,12 +20,13 @@ function pesos(monto: number) {
 
 // planInicial: viene de /registro?plan=… (los botones de /precios). Sin él
 // se preselecciona el paquete destacado.
-export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] | null }) {
+// nichoInicial: lo que eligió en "¿A qué te dedicas?" (p. ej. médico).
+export function RegistroForm({ planInicial, nichoInicial = "" }: { planInicial?: Paquete["clave"] | null; nichoInicial?: string }) {
   const [plan, setPlan] = useState<Paquete["clave"]>(planInicial ?? PAQUETES.find((p) => p.destacado)?.clave ?? PAQUETES[0].clave);
   const [periodo, setPeriodo] = useState<"mensual" | "anual">("mensual");
   const [nombreCuenta, setNombreCuenta] = useState("");
   const [giro, setGiro] = useState("");
-  const [nicho, setNicho] = useState("");
+  const [nicho, setNicho] = useState(nichoInicial);
   const [nichoOtro, setNichoOtro] = useState("");
   const [nombreAdmin, setNombreAdmin] = useState("");
   const [codigoPais, setCodigoPais] = useState(CODIGO_PAIS_POR_DEFECTO);
@@ -82,6 +83,8 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
         turnstile_token_correo: turnstileTokenCorreo,
         plan_elegido: plan,
         periodo_elegido: periodo,
+        // La plataforma guarda cuándo aceptó Términos y Aviso de Privacidad.
+        acepta_terminos: aceptaTerminos,
       }),
     }).catch(() => null);
 
@@ -111,7 +114,7 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
       <div className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
         <span
           className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-xl"
-          style={{ background: "var(--color-marca)", color: "#fff" }}
+          style={{ background: "var(--color-marca)", color: "var(--color-marca-fg)" }}
         >
           ✓
         </span>
@@ -124,7 +127,7 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
             definas tu contraseña y entres a la plataforma.
           </p>
         )}
-        <p className="mt-2 text-sm text-[var(--color-texto-mute)]">Tu prueba gratuita de 14 días ya está activa.</p>
+        <p className="mt-2 text-sm text-[var(--color-texto-mute)]">Tu prueba gratuita de 7 días ya está activa.</p>
         <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
           Elegiste el plan <strong className="text-[var(--color-texto)]">{PAQUETES.find((p) => p.clave === plan)?.nombre}</strong> ({periodo}): lo
           contratas desde Mi plan cuando quieras, antes de que termine la prueba.
@@ -138,7 +141,7 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
       <fieldset className="mb-6">
         <legend className="mb-1 text-sm font-medium text-[var(--color-texto)]">¿Qué plan te interesa?</legend>
         <p className="mb-3 text-xs text-[var(--color-texto-mute)]">
-          La prueba de 14 días es gratis y sin tarjeta. Al terminar contratas este plan (o cambias a otro) desde la plataforma.
+          La prueba de 7 días es gratis y sin tarjeta. Al terminar contratas este plan (o cambias a otro) desde la plataforma.
         </p>
         <div className="mb-3 flex rounded-lg border border-[var(--color-borde)] p-0.5 text-xs" role="group" aria-label="Periodo de pago">
           {(["mensual", "anual"] as const).map((p) => (
@@ -151,7 +154,7 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
                 periodo === p ? "bg-[var(--color-accion)] text-[var(--color-accion-fg)]" : "bg-transparent text-[var(--color-texto-mute)]"
               }`}
             >
-              {p === "anual" ? "Anual (2 meses gratis)" : "Mensual"}
+              {p === "anual" ? "Anual (5 % de descuento)" : "Mensual"}
             </button>
           ))}
         </div>
@@ -175,7 +178,7 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
                     </span>
                     <span className="text-sm font-semibold text-[var(--color-texto)]">
                       {pesos(periodo === "anual" ? p.anual : p.mensual)}
-                      <span className="ml-1 text-xs font-normal text-[var(--color-texto-mute)]">{periodo === "anual" ? "/año" : "/mes"} + IVA</span>
+                      <span className="ml-1 text-xs font-normal text-[var(--color-texto-mute)]">{periodo === "anual" ? "/año" : "/mes"} con IVA</span>
                     </span>
                   </span>
                   <span className="mt-0.5 block text-xs text-[var(--color-texto-mute)]">{p.para}</span>
@@ -323,7 +326,7 @@ export function RegistroForm({ planInicial }: { planInicial?: Paquete["clave"] |
         style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)", boxShadow: "var(--halo-accion)" }}
         className="mt-6 w-full rounded-lg px-5 py-3 text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-60"
       >
-        {enviando ? "Creando tu cuenta…" : "Empezar prueba gratis de 14 días"}
+        {enviando ? "Creando tu cuenta…" : "Empezar prueba gratis de 7 días"}
       </button>
 
       <p className="mt-3 text-center text-xs text-[var(--color-texto-mute)]">Sin tarjeta de crédito. Cancela cuando quieras.</p>

@@ -24,6 +24,11 @@ export const MEDICION_ACTIVA = Boolean(ID_GA4 || ID_GOOGLE_ADS);
 export const DOMINIOS_ENLAZADOS = ["lexyondigital.com.mx", "www.lexyondigital.com.mx", "app.lexyondigital.com.mx"];
 
 export const CLAVE_CONSENTIMIENTO = "ld_consentimiento_cookies";
+// Fecha (ms) en que se guardó la decisión. Vale 12 meses (lo promete el
+// Aviso de Privacidad); después el banner vuelve a preguntar.
+export const CLAVE_CONSENTIMIENTO_FECHA = "ld_consentimiento_cookies_en";
+export const DIAS_CONSENTIMIENTO = 365;
+const MS_CONSENTIMIENTO = DIAS_CONSENTIMIENTO * 24 * 60 * 60 * 1000;
 export type EstadoConsentimiento = "aceptado" | "rechazado";
 export const EVENTO_ABRIR_PREFERENCIAS = "ld:abrir-preferencias-cookies";
 
@@ -33,7 +38,19 @@ const gtag = (): Gtag | null => (typeof window !== "undefined" && typeof (window
 export function leerConsentimiento(): EstadoConsentimiento | null {
   try {
     const v = window.localStorage.getItem(CLAVE_CONSENTIMIENTO);
-    return v === "aceptado" || v === "rechazado" ? v : null;
+    if (v !== "aceptado" && v !== "rechazado") return null;
+    const en = Number(window.localStorage.getItem(CLAVE_CONSENTIMIENTO_FECHA));
+    if (!en) {
+      // Decisión de antes de que se guardara la fecha: cuenta desde hoy.
+      window.localStorage.setItem(CLAVE_CONSENTIMIENTO_FECHA, String(Date.now()));
+      return v;
+    }
+    if (Date.now() - en > MS_CONSENTIMIENTO) {
+      window.localStorage.removeItem(CLAVE_CONSENTIMIENTO);
+      window.localStorage.removeItem(CLAVE_CONSENTIMIENTO_FECHA);
+      return null;
+    }
+    return v;
   } catch {
     return null;
   }
@@ -47,6 +64,7 @@ export function valoresConsentimiento(estado: EstadoConsentimiento) {
 export function guardarConsentimiento(estado: EstadoConsentimiento) {
   try {
     window.localStorage.setItem(CLAVE_CONSENTIMIENTO, estado);
+    window.localStorage.setItem(CLAVE_CONSENTIMIENTO_FECHA, String(Date.now()));
   } catch {
     // Sin almacenamiento (modo privado): vale para esta visita.
   }
@@ -82,5 +100,5 @@ export function scriptInicialGoogle(): string {
   const config = ids
     .map((id) => `gtag('config',${JSON.stringify(id)}${id === ID_GA4 ? `,{linker:{domains:${JSON.stringify(DOMINIOS_ENLAZADOS)}}}` : ""});`)
     .join("");
-  return `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem(${JSON.stringify(CLAVE_CONSENTIMIENTO)})==='aceptado'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}gtag('set','url_passthrough',true);gtag('js',new Date());${config}`;
+  return `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var t=Number(localStorage.getItem(${JSON.stringify(CLAVE_CONSENTIMIENTO_FECHA)}));if(localStorage.getItem(${JSON.stringify(CLAVE_CONSENTIMIENTO)})==='aceptado'&&(!t||Date.now()-t<${MS_CONSENTIMIENTO})){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}gtag('set','url_passthrough',true);gtag('js',new Date());${config}`;
 }

@@ -65,7 +65,7 @@ function Botones() {
         className="inline-block rounded-full px-6 py-3 text-sm font-semibold transition-opacity hover:opacity-90"
         style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)", boxShadow: "var(--halo-accion)" }}
       >
-        Prueba gratis 14 días
+        Prueba gratis 7 días
       </Link>
       <Link
         href="/precios"
@@ -172,7 +172,7 @@ export default async function SolucionPage({ params }: { params: Promise<{ slug:
       </section>
 
       <section className="mt-16 rounded-3xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
-        <h2 className="text-2xl font-bold text-[var(--color-texto)]">Pruébalo 14 días gratis</h2>
+        <h2 className="text-2xl font-bold text-[var(--color-texto)]">Pruébalo 7 días gratis</h2>
         <p className="mx-auto mt-3 max-w-xl text-[var(--color-texto-mute)]">
           Conecta tu WhatsApp y deja que el agente atienda a tus clientes mientras tú te enfocas en tu negocio.
         </p>

@@ -63,7 +63,7 @@ const PREGUNTAS = [
   },
   {
     pregunta: "¿Puedo probarlo sin costo?",
-    respuesta: "Sí. Puedes registrarte y usar la plataforma gratis durante 14 días, sin tarjeta de crédito.",
+    respuesta: "Sí. Puedes registrarte y usar la plataforma gratis durante 7 días, sin tarjeta de crédito.",
   },
   {
     pregunta: "¿Mis clientes saben que hablan con una IA?",
@@ -138,7 +138,7 @@ export function InformacionInicio() {
             className="inline-block rounded-lg px-5 py-3 text-sm font-semibold transition-opacity hover:opacity-90"
             style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)", boxShadow: "var(--halo-accion)" }}
           >
-            Prueba gratis 14 días
+            Prueba gratis 7 días
           </Link>
         </div>
       </section>

@@ -3,11 +3,17 @@
 /* ============================================================
    LexyonDigital — tokens de marca (mismo sistema que app.lexyondigital.com.mx)
    Cada tema no es solo una paleta: el rol de cada acento puede
-   cambiar de tratamiento entre temas (ej. el lima es botón de
-   acción en Negro/Tornasol Oscuro, pero baja a solo punto de
-   estado "en vivo" en Tornasol Claro, donde la acción pasa a
-   violeta sólido). Por eso --color-accion y --color-accion-fg
-   se redefinen por tema en vez de mapear un swatch fijo.
+   cambiar de tratamiento entre temas: el botón de acción es
+   blanco con texto negro en Negro, lima con texto oscuro en
+   Tornasol Oscuro, y turquesa (#35d6c4, el mismo de --color-datos)
+   con texto ciruela en Tornasol Claro, donde enlaces y menú activo
+   van en el turquesa oscuro #0b7a70 (--color-marca) para leerse
+   sobre blanco. Por eso
+   --color-accion y --color-accion-fg se redefinen por tema en
+   vez de mapear un swatch fijo. El wordmark completo va en
+   --gradiente-wordmark, que arranca con el color de cada submarca:
+   naranja en Negro (Legal), turquesa en Claro (Contable) y el
+   tornasol original en Tornasol Oscuro (Negocios).
    ============================================================ */
 
 :root {
@@ -21,11 +27,14 @@
   --color-texto: #1c1123;
   --color-texto-mute: #6b5b74;
 
-  --color-marca: #a855f7;
+  --color-marca: #0b7a70;
+  --color-marca-fg: #ffffff;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
-  --color-accion: #7c22ce;
-  --color-accion-fg: #ffffff;
+  --color-icono: #35d6c4;
+  --gradiente-wordmark: linear-gradient(90deg, #0b7a70, #35d6c4, #a855f7);
+  --color-accion: #35d6c4;
+  --color-accion-fg: #1c1123;
   --color-en-vivo: #7ea616;
   --color-aviso: #b3690a;
 
@@ -47,11 +56,14 @@
     --color-texto: #f5f5f5;
     --color-texto-mute: #a3a3a3;
 
-    --color-marca: #a855f7;
+    --color-marca: #f7845e;
+    --color-marca-fg: #000000;
     --color-ia: #ec4899;
-    --color-datos: #35d6c4;
-    --color-accion: #c6ff3d;
-    --color-accion-fg: #10130a;
+    --color-datos: #f7845e;
+    --color-icono: initial;
+    --gradiente-wordmark: linear-gradient(90deg, #f7845e, #ec4899, #a855f7);
+    --color-accion: #ffffff;
+    --color-accion-fg: #000000;
     --color-en-vivo: #c6ff3d;
     --color-aviso: #ffb020;
 
@@ -70,11 +82,14 @@
   --color-texto: #f5f5f5;
   --color-texto-mute: #a3a3a3;
 
-  --color-marca: #a855f7;
+  --color-marca: #f7845e;
+  --color-marca-fg: #000000;
   --color-ia: #ec4899;
-  --color-datos: #35d6c4;
-  --color-accion: #c6ff3d;
-  --color-accion-fg: #10130a;
+  --color-datos: #f7845e;
+  --color-icono: initial;
+  --gradiente-wordmark: linear-gradient(90deg, #f7845e, #ec4899, #a855f7);
+  --color-accion: #ffffff;
+  --color-accion-fg: #000000;
   --color-en-vivo: #c6ff3d;
   --color-aviso: #ffb020;
 
@@ -95,6 +110,8 @@
   --color-marca: #a855f7;
   --color-ia: #ec4899;
   --color-datos: #35d6c4;
+  --color-icono: initial;
+  --gradiente-wordmark: linear-gradient(90deg, #a855f7, #ec4899, #ffb020, #35d6c4);
   --color-accion: #c6ff3d;
   --color-accion-fg: #10130a;
   --color-en-vivo: #c6ff3d;
@@ -114,11 +131,16 @@
   --color-texto: #1c1123;
   --color-texto-mute: #6b5b74;
 
-  --color-marca: #a855f7;
+  --color-marca: #0b7a70;
+  /* Explícito: las páginas de Contable lo fijan en un contenedor, sin
+     heredarlo del tema que tenga <html>. */
+  --color-marca-fg: #ffffff;
   --color-ia: #d62d8b;
   --color-datos: #35d6c4;
-  --color-accion: #7c22ce;
-  --color-accion-fg: #ffffff;
+  --color-icono: #35d6c4;
+  --gradiente-wordmark: linear-gradient(90deg, #0b7a70, #35d6c4, #a855f7);
+  --color-accion: #35d6c4;
+  --color-accion-fg: #1c1123;
   --color-en-vivo: #7ea616;
   --color-aviso: #b3690a;
 
@@ -342,4 +364,37 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .palabra-entrada, .aparecer, .flotar, .halo-telefono, .burbuja-chat, .boton-brillo { animation: none; }
   .palabra-rotativa { transition: none; }
+}
+
+/* Banner «Tu sistema. Tu marca.» de la página principal: entrada suave al
+   entrar en pantalla y pulso del botón. */
+.banner-tu-sistema .foto img { transform: scale(1); transition: transform 14s linear; }
+.banner-tu-sistema.en-vista .foto img { transform: scale(1.06); }
+.banner-tu-sistema .foto,
+.banner-tu-sistema .texto-eyebrow,
+.banner-tu-sistema .titular,
+.banner-tu-sistema .texto-cuerpo,
+.banner-tu-sistema .pastilla,
+.banner-tu-sistema .cta {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.banner-tu-sistema.en-vista .foto { opacity: 1; transform: none; }
+.banner-tu-sistema.en-vista .texto-eyebrow { opacity: 1; transform: none; transition-delay: 0.15s; }
+.banner-tu-sistema.en-vista .titular { opacity: 1; transform: none; transition-delay: 0.3s; }
+.banner-tu-sistema.en-vista .texto-cuerpo { opacity: 1; transform: none; transition-delay: 0.6s; }
+.banner-tu-sistema.en-vista .pastilla { opacity: 1; transform: none; transition-delay: calc(0.9s + var(--i) * 0.25s); }
+.banner-tu-sistema.en-vista .cta {
+  opacity: 1;
+  transform: none;
+  transition-delay: 1.8s;
+  animation: pulso-tu-sistema 2.6s ease-in-out 2.6s infinite;
+}
+@keyframes pulso-tu-sistema {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accion) 55%, transparent); }
+  60% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-accion) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-tu-sistema * { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; }
 }

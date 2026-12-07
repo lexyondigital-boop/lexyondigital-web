@@ -3,6 +3,7 @@
 import Script from "next/script";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   EVENTO_ABRIR_PREFERENCIAS,
   ID_GA4,
@@ -14,12 +15,17 @@ import {
   leerConsentimiento,
   scriptInicialGoogle,
 } from "@/lib/medicion";
+import { SUBMARCAS, submarcaDeRuta } from "@/lib/submarcas";
 
 // Etiqueta de Google (GA4 + Ads) con Consent Mode v2, banner de cookies y
 // eventos de clic (WhatsApp, Probar gratis, Ver precios, teléfono, correo).
 // Si no hay IDs configurados no renderiza nada.
 export function MedicionGoogle() {
   const [banner, setBanner] = useState(false);
+  // En LexyonLegal y LexyonContable el banner enlaza a su Aviso de
+  // privacidad clientes; en el resto del sitio, al aviso general.
+  const submarca = submarcaDeRuta(usePathname());
+  const avisoPrivacidad = submarca ? `${SUBMARCAS[submarca].inicio}/privacidad/clientes` : "/privacidad";
 
   useEffect(() => {
     if (!MEDICION_ACTIVA) return;
@@ -33,7 +39,7 @@ export function MedicionGoogle() {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
       const ev = eventoDeEnlace(a.getAttribute("href") ?? "");
-      if (ev) evento(ev.nombre, { destino: ev.destino, pagina: window.location.pathname, texto: (a.textContent ?? "").trim().slice(0, 80) });
+      if (ev) evento(ev.nombre, { destino: ev.destino, pagina: window.location.pathname, texto: (a.textContent ?? "").trim().slice(0, 80), ...(a.dataset.ubicacion ? { ubicacion: a.dataset.ubicacion } : {}) });
     };
     document.addEventListener("click", alClic, { capture: true });
     return () => {
@@ -67,7 +73,7 @@ export function MedicionGoogle() {
                 Información sobre privacidad.
               </strong>{" "}
               Usamos cookies y tecnologías similares para brindarte nuestros servicios y mejorar tu experiencia.{" "}
-              <Link href="/privacidad" className="underline hover:text-[var(--color-texto)]">
+              <Link href={avisoPrivacidad} className="underline hover:text-[var(--color-texto)]">
                 Aviso de Privacidad
               </Link>{" "}
               ·{" "}

@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SERVICIOS, type Servicio } from "@/lib/servicios";
-import { SOLUCIONES } from "@/lib/soluciones";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { NOMBRE_SITIO, URL_SITIO, URL_WHATSAPP } from "@/lib/sitio";
 
+// Servicios con página propia en (landing)/servicios.
+const CON_LANDING = ["automatizacion-agentes-ia", "capacitacion-marketing-digital"];
+
 export function generateStaticParams() {
-  return SERVICIOS.map((s) => ({ slug: s.slug }));
+  return SERVICIOS.filter((s) => !CON_LANDING.includes(s.slug)).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -77,6 +79,18 @@ function BotonCta({ s, className = "" }: { s: Servicio; className?: string }) {
   );
 }
 
+function BotonAgenda({ s, className = "" }: { s: Servicio; className?: string }) {
+  if (!s.cta.agenda) return null;
+  return (
+    <Link
+      href="/agenda"
+      className={`inline-block rounded-full border border-[var(--color-borde)] px-6 py-3 text-sm font-semibold text-[var(--color-texto)] hover:border-[var(--color-marca)] ${className}`}
+    >
+      {s.cta.agenda}
+    </Link>
+  );
+}
+
 const TITULO_SECCION = "text-2xl font-bold text-[var(--color-texto)] sm:text-3xl";
 const TARJETA = "rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-5";
 
@@ -111,6 +125,7 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
         <p className="mt-5 text-base leading-relaxed text-[var(--color-texto-mute)] sm:text-lg">{s.intro}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <BotonCta s={s} />
+          <BotonAgenda s={s} />
           {s.cta.destino === "registro" && (
             <Link
               href="/precios"
@@ -159,26 +174,12 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      {s.slug === "automatizacion-agentes-ia" && (
-        <section className="mt-16">
-          <h2 className={TITULO_SECCION}>El agente de IA para tu giro</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {SOLUCIONES.map((g) => (
-              <Link key={g.slug} href={`/soluciones/${g.slug}`} className={`${TARJETA} transition-colors hover:border-[var(--color-marca)]`}>
-                <h3 className="font-semibold text-[var(--color-texto)]">{g.giro}</h3>
-                <p className="mt-1.5 line-clamp-2 text-sm text-[var(--color-texto-mute)]">{g.descripcionSeo}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
       <section className="mt-16">
         <h2 className={TITULO_SECCION}>Cómo funciona</h2>
         <ol className="mt-6 grid gap-4 sm:grid-cols-3">
           {s.pasos.map((p, n) => (
             <li key={p.titulo} className={TARJETA}>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-marca)] text-sm font-bold text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-marca)] text-sm font-bold text-[var(--color-marca-fg)]">
                 {n + 1}
               </span>
               <h3 className="mt-3 font-semibold text-[var(--color-texto)]">{p.titulo}</h3>
@@ -206,7 +207,10 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
       <section className="mt-16 rounded-3xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
         <h2 className="text-2xl font-bold text-[var(--color-texto)]">{s.cta.titulo}</h2>
         <p className="mx-auto mt-3 max-w-xl text-[var(--color-texto-mute)]">{s.cta.texto}</p>
-        <BotonCta s={s} className="mt-6" />
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <BotonCta s={s} />
+          <BotonAgenda s={s} />
+        </div>
       </section>
 
       {relacionados.length > 0 && (

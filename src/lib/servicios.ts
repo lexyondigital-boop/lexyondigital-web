@@ -19,7 +19,20 @@ export type Servicio = {
   pasos: { titulo: string; texto: string }[];
   paraQuien: string[];
   preguntas: { pregunta: string; respuesta: string }[];
-  cta: { titulo: string; texto: string; boton: string; destino: "registro" | "whatsapp"; mensajeWhatsapp?: string };
+  cta: {
+    titulo: string;
+    texto: string;
+    boton: string;
+    destino: "registro" | "whatsapp";
+    // Mensaje inicial de WhatsApp. Lleva la frase de la línea de negocio
+    // («LexyonDigital Legal», «LexyonDigital Contable» o «LexyonDigital»)
+    // para que el agente sepa de qué línea viene el cliente.
+    mensajeWhatsapp?: string;
+    // Botón secundario a la agenda en línea (/agenda). Solo en los servicios
+    // que atiende el profesional de esa agenda; legal y contable siguen por
+    // WhatsApp con sus especialistas.
+    agenda?: string;
+  };
   relacionados: string[]; // slugs
 };
 
@@ -35,7 +48,7 @@ export const SERVICIOS: Servicio[] = [
     palabraClave: "agente de IA para WhatsApp",
     tituloSeo: "Agente de IA para WhatsApp que agenda citas | LexyonDigital",
     descripcionSeo:
-      "Agente de inteligencia artificial que responde tu WhatsApp 24/7, agenda citas en tu calendario y guarda cada cliente en un CRM. Prueba gratis 14 días.",
+      "Agente de inteligencia artificial que responde tu WhatsApp 24/7, agenda citas en tu calendario y guarda cada cliente en un CRM. Prueba gratis 7 días.",
     h1: "Agente de IA para WhatsApp que atiende y agenda por ti, 24/7",
     intro:
       "Cada mensaje que no contestas a tiempo es un cliente que se va con la competencia. Nuestro agente de inteligencia artificial responde tu WhatsApp al instante, a cualquier hora: resuelve dudas con la información de tu negocio, agenda, reagenda y cancela citas en tu calendario y guarda a cada persona en un CRM para que tu equipo dé seguimiento.",
@@ -117,14 +130,15 @@ export const SERVICIOS: Servicio[] = [
       {
         pregunta: "¿Cuánto cuesta?",
         respuesta:
-          "Hay tres paquetes mensuales según el número de usuarios, contactos y respuestas del agente. Puedes ver precios y lo que incluye cada uno en la página de precios, y probar la plataforma 14 días gratis.",
+          "Hay tres paquetes mensuales según el número de usuarios, contactos y respuestas del agente. Puedes ver precios y lo que incluye cada uno en la página de precios, y probar la plataforma 7 días gratis.",
       },
     ],
     cta: {
-      titulo: "Pruébalo 14 días gratis",
+      titulo: "Pruébalo 7 días gratis",
       texto: "Conecta tu WhatsApp y deja que el agente atienda a tus clientes mientras tú te enfocas en tu negocio.",
       boton: "Empezar prueba gratis",
       destino: "registro",
+      agenda: "Agenda una demo",
     },
     relacionados: ["paginas-web-seo", "capacitacion-marketing-digital"],
   },
@@ -228,7 +242,8 @@ export const SERVICIOS: Servicio[] = [
       texto: "Cuéntanos de tu negocio y te proponemos la página o landing que necesitas.",
       boton: "Quiero mi página web",
       destino: "whatsapp",
-      mensajeWhatsapp: "Hola, quiero una página web o landing page con SEO para mi negocio.",
+      agenda: "Agenda una asesoría",
+      mensajeWhatsapp: "Hola LexyonDigital, quiero una página web o landing page con SEO para mi negocio.",
     },
     relacionados: ["capacitacion-marketing-digital", "automatizacion-agentes-ia"],
   },
@@ -236,17 +251,17 @@ export const SERVICIOS: Servicio[] = [
     slug: "capacitacion-marketing-digital",
     nombre: "Capacitación en Marketing Digital",
     resumen:
-      "Aprende a correr tus propias campañas de Meta Ads sin depender de una agencia. Talleres prácticos —desde cero hasta optimización avanzada— con acompañamiento real y plantillas listas para usar.",
+      "Asesoría uno a uno por videollamada: revisamos tu estrategia digital, la diseñamos con las 4P y te enseñamos Meta Ads paso a paso. $299 por sesión o tres por $499, IVA incluido.",
     descripcion:
-      "Talleres prácticos de Facebook e Instagram Ads pensados para dueños de negocio y equipos de marketing que quieren dejar de depender de terceros.",
+      "Asesoría particular de marketing digital para profesionistas y negocios sin experiencia: diagnóstico de tu estrategia, las 4P y Meta Ads paso a paso, con tu propia cuenta.",
     color: "marca",
     palabraClave: "curso de Meta Ads",
-    tituloSeo: "Curso de Meta Ads: Facebook e Instagram Ads | LexyonDigital",
+    tituloSeo: "Asesoría de Meta Ads y marketing digital 1 a 1 | LexyonDigital",
     descripcionSeo:
-      "Capacitación práctica en Meta Ads: aprende a crear, segmentar, medir y optimizar tus campañas de Facebook e Instagram sin depender de una agencia.",
-    h1: "Curso de Meta Ads: aprende a anunciarte en Facebook e Instagram",
+      "Asesoría particular de marketing digital: diagnóstico, estrategia con las 4P y Meta Ads paso a paso. $299 por sesión o tres por $499.",
+    h1: "Publicas, ¿pero te escriben?",
     intro:
-      "Pagar una agencia sin entender qué hace con tu presupuesto sale caro. En nuestra capacitación de Meta Ads aprendes a crear y manejar tus propias campañas de Facebook e Instagram: desde configurar el Administrador de anuncios hasta leer los resultados y decidir dónde invertir el siguiente peso.",
+      "Asesoría uno a uno por videollamada: revisamos tu estrategia, la diseñamos con las 4P y te enseñamos Meta Ads paso a paso.",
     beneficios: [
       {
         titulo: "Práctico desde la primera sesión",
@@ -277,7 +292,7 @@ export const SERVICIOS: Servicio[] = [
     ],
     pasos: [
       { titulo: "Diagnóstico", texto: "Revisamos tu negocio, tu cuenta y tus objetivos para definir por dónde empezar." },
-      { titulo: "Talleres prácticos", texto: "Sesiones paso a paso en las que construyes tus campañas con nuestra guía." },
+      { titulo: "Sesiones prácticas", texto: "Sesiones paso a paso en las que construyes tus campañas con nuestra guía." },
       { titulo: "Acompañamiento", texto: "Resolvemos dudas mientras tus campañas corren y ajustamos con datos reales." },
     ],
     paraQuien: [
@@ -294,7 +309,7 @@ export const SERVICIOS: Servicio[] = [
       },
       {
         pregunta: "¿Necesito experiencia previa?",
-        respuesta: "No. Empezamos desde la configuración de la cuenta y avanzamos al ritmo del grupo.",
+        respuesta: "No. Empezamos desde la configuración de la cuenta y avanzamos a tu ritmo.",
       },
       {
         pregunta: "¿Cuánto debo invertir en anuncios?",
@@ -308,10 +323,11 @@ export const SERVICIOS: Servicio[] = [
     ],
     cta: {
       titulo: "Aprende a anunciarte con resultados",
-      texto: "Escríbenos y te decimos qué taller va mejor con tu negocio.",
-      boton: "Quiero información del curso",
+      texto: "Escríbenos y te decimos qué sesión va mejor con tu negocio.",
+      boton: "Quiero información",
       destino: "whatsapp",
-      mensajeWhatsapp: "Hola, quiero información de la capacitación en Meta Ads.",
+      agenda: "Agenda una sesión",
+      mensajeWhatsapp: "Hola LexyonDigital, quiero información de la capacitación en Meta Ads.",
     },
     relacionados: ["paginas-web-seo", "automatizacion-agentes-ia"],
   },
@@ -388,7 +404,7 @@ export const SERVICIOS: Servicio[] = [
       texto: "Cuéntanos qué necesitas y te enviamos una propuesta sin compromiso.",
       boton: "Hablar con un asesor legal",
       destino: "whatsapp",
-      mensajeWhatsapp: "Hola, necesito asesoría legal para mi negocio.",
+      mensajeWhatsapp: "Hola, me interesa LexyonDigital Legal: necesito asesoría legal para mi negocio.",
     },
     relacionados: ["contabilidad", "automatizacion-agentes-ia"],
   },
@@ -452,7 +468,7 @@ export const SERVICIOS: Servicio[] = [
       texto: "Escríbenos y revisamos tu situación fiscal.",
       boton: "Hablar con un contador",
       destino: "whatsapp",
-      mensajeWhatsapp: "Hola, necesito apoyo con la contabilidad de mi negocio.",
+      mensajeWhatsapp: "Hola, me interesa LexyonDigital Contable: necesito apoyo con la contabilidad de mi negocio.",
     },
     relacionados: ["asesoria-legal", "automatizacion-agentes-ia"],
   },

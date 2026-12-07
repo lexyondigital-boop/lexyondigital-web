@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { BotonPreferenciasCookies } from "@/components/MedicionGoogle";
-import { RAZON_SOCIAL, REDES_SOCIALES, RFC, TELEFONO_E164, TELEFONO_VISIBLE, URL_RESENA_GOOGLE, URL_WHATSAPP } from "@/lib/sitio";
+import { REDES_SOCIALES, TELEFONO_E164, TELEFONO_VISIBLE, URL_RESENA_GOOGLE, URL_WHATSAPP } from "@/lib/sitio";
 
 const ESTILO_RED = {
   facebook: { label: "Facebook", color: "#1877f2", icon: "f" },
@@ -35,7 +35,17 @@ export function SiteFooter() {
                 Quiénes somos
               </Link>
             </li>
-            <li>info@lexyondigital.com.mx</li>
+            <li>
+              <Link href="/abogados" className="hover:text-[var(--color-texto)]">
+                Directorio de abogados
+              </Link>
+            </li>
+            <li>
+              <Link href="/contadores" className="hover:text-[var(--color-texto)]">
+                Directorio de contadores
+              </Link>
+            </li>
+            <li>contacto@lexyondigital.com.mx</li>
             <li>
               <a href={`tel:${TELEFONO_E164}`} className="hover:text-[var(--color-texto)]">
                 {TELEFONO_VISIBLE}
@@ -78,6 +88,16 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/privacidad/clientes" className="underline hover:text-[var(--color-texto)]">
+                Aviso de privacidad clientes
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacidad/profesionales" className="underline hover:text-[var(--color-texto)]">
+                Aviso de privacidad profesionales
+              </Link>
+            </li>
+            <li>
               <Link href="/terminos" className="underline hover:text-[var(--color-texto)]">
                 Términos y Condiciones
               </Link>
@@ -95,8 +115,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-[var(--color-borde)] px-5 py-4 text-center text-xs text-[var(--color-texto-mute)] sm:px-8">
-        © {new Date().getFullYear()} LexyonDigital es una marca de <strong>{RAZON_SOCIAL}</strong> · RFC {RFC}. Todos los
-        derechos reservados.
+        © {new Date().getFullYear()} LexyonDigital. Todos los derechos reservados.
       </div>
     </footer>
   );

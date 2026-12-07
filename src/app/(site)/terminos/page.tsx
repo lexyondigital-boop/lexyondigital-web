@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="16 de noviembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="6 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -25,39 +25,45 @@ export default function TerminosPage() {
         LexyonDigital es una plataforma de automatización comercial que incluye, entre otras funciones: un
         agente de atención por WhatsApp con inteligencia artificial, agentes de voz para llamadas telefónicas,
         gestión de contactos y pipelines de venta (CRM), agenda de citas, envío de campañas de correo
-        electrónico, y generación de contenido (imágenes y video) con inteligencia artificial. No todas las
+        electrónico, y generación de contenido (imágenes y video) con inteligencia artificial. Para despachos
+        jurídicos y contables incluye además expedientes, contabilidad e igualas (planes Despacho, sección 9) y el
+        directorio público de abogados y contadores LexyonLegal y LexyonContable (sección 8). No todas las
         funciones están disponibles en todos los planes.
       </p>
 
       <h2>3. Registro y periodo de prueba</h2>
       <p>
-        Puedes registrarte para una prueba gratuita de 14 días sin necesidad de tarjeta de crédito, con las
+        Puedes registrarte para una prueba gratuita de 7 días sin necesidad de tarjeta de crédito, con las
         funciones y límites del plan Profesional. Al
         finalizar el periodo de prueba sin que se convierta en una suscripción de pago, el acceso a la cuenta
-        se suspende. Eres responsable de la veracidad de la información que proporciones al registrarte y de
+        se suspende. La prueba que se activa desde el plan gratuito del directorio incluye solo la plataforma
+        general, sin Expedientes ni Contable, y al terminar la cuenta regresa al plan Directorio. Eres responsable de la veracidad de la información que proporciones al registrarte y de
         mantener la confidencialidad de tus credenciales de acceso.
       </p>
 
       <h2>4. Planes, precios y pagos</h2>
       <p>
         La plataforma se contrata en uno de los siguientes planes. Todos los precios están en pesos mexicanos
-        (MXN) y <strong>no incluyen el Impuesto al Valor Agregado (IVA)</strong>, que se agrega al momento del
-        cobro:
+        (MXN) e <strong>incluyen el Impuesto al Valor Agregado (IVA)</strong>; el plan anual equivale a doce
+        meses con un 5 % de descuento:
       </p>
       <ul>
         {PAQUETES.map((p) => (
           <li key={p.clave}>
-            <strong>{p.nombre}</strong>: {pesos(p.mensual)} MXN al mes + IVA, o {pesos(p.anual)} MXN al año + IVA
-            (precio de lista: {pesos(p.listaMensual)} MXN al mes y {pesos(p.listaAnual)} MXN al año).
+            <strong>{p.nombre}</strong>: {pesos(p.mensual)} MXN al mes, o {pesos(p.anual)} MXN al año, IVA incluido.
           </li>
         ))}
+        <li>
+          <strong>Despacho Pro</strong> (abogados y contadores): $449 MXN al mes, o $5,119 MXN al año, IVA incluido.
+        </li>
+        <li>
+          <strong>Despacho IA</strong> (abogados y contadores): $899 MXN al mes, o $10,249 MXN al año, IVA incluido.
+        </li>
       </ul>
       <p>
-        Los precios anteriores son los que pagas; el precio de lista se muestra como referencia del
-        descuento vigente y podemos dejar de aplicar ese descuento a nuevas contrataciones con el aviso previsto
-        en esta sección. Los límites y funciones de cada plan (usuarios, contactos, números de WhatsApp, respuestas del agente
+        El plan <strong>Directorio</strong> es gratuito y no vence (sección 8). Los precios anteriores son los que pagas. Los límites y funciones de cada plan (usuarios, contactos, números de WhatsApp, respuestas del agente
         de inteligencia artificial, profesionales con agenda, automatizaciones, páginas web, reportes y
-        módulos incluidos), así como los precios de los extras, la implementación y las tarifas del saldo
+        módulos incluidos), así como los precios de los extras y complementos y las tarifas del saldo
         prepago, son los
         publicados en nuestra <a href="/precios">página de precios</a>, que forma parte de estos términos. Si
         contrataste condiciones especiales por escrito con LexyonDigital, prevalecen esas condiciones.
@@ -205,7 +211,130 @@ export default function TerminosPage() {
         no es reembolsable una vez realizada.
       </p>
 
-      <h2>8. Propiedad intelectual</h2>
+      <h2 id="directorio">8. Directorio de abogados y contadores (LexyonLegal y LexyonContable)</h2>
+      <p>
+        LexyonDigital publica en lexyondigital.com.mx/abogados y lexyondigital.com.mx/contadores un directorio para
+        que el público encuentre abogados y contadores en México y les escriba. Registrarse y aparecer en el
+        directorio es gratis, y LexyonDigital no cobra comisión por los asuntos o clientes que consigas por ese medio.
+      </p>
+      <h3>8.1 Registro, revisión y publicación del perfil</h3>
+      <ul>
+        <li>
+          Los datos de tu registro deben ser verdaderos y tuyos. Antes de publicar un perfil revisamos los datos y,
+          cuando la proporcionas, la cédula profesional en el Registro Nacional de Profesionistas.
+        </li>
+        <li>
+          Esa revisión solo confirma que la cédula aparece a tu nombre en esa fecha. No certifica tu capacidad,
+          especialidad, experiencia ni la calidad de tus servicios, y no es una recomendación de LexyonDigital.
+        </li>
+        <li>
+          Podemos no publicar, pausar o retirar un perfil cuando no podamos verificar sus datos, cuando contenga
+          información falsa o engañosa, ante quejas fundadas de usuarios, o cuando incumpla estos términos. Si
+          rechazamos tu registro te avisamos por correo y puedes volver a registrarte pasados 90 días.
+        </li>
+        <li>
+          Eres responsable de lo que publicas en tu perfil (descripción, especialidades, fotografía y sitio web): debe
+          ser verdadero, no prometer resultados (por ejemplo, garantizar que se ganará un juicio o que no habrá
+          multas) y respetar las normas de tu profesión. Revisamos la fotografía antes de mostrarla.
+        </li>
+        <li>
+          El orden en que aparecen los perfiles puede tomar en cuenta la ubicación, la especialidad, qué tan completo
+          está el perfil y los perfiles destacados. Ese orden no es una recomendación.
+        </li>
+      </ul>
+      <h3>8.2 Solicitudes del público</h3>
+      <p>
+        Cuando una persona te escribe desde tu perfil, te enviamos sus datos y su mensaje por correo y a tu panel.
+        Úsalos solo para atender esa solicitud, conforme a la ley y al{" "}
+        <a href="/privacidad">Aviso de Privacidad</a>: no los vendas, no los compartas ni los uses para otros fines.
+      </p>
+      <h3>8.3 LexyonDigital solo pone en contacto</h3>
+      <p>
+        LexyonDigital no presta servicios legales ni contables, no es parte de la relación entre el profesional y
+        quien lo contacta, no fija honorarios y no responde por la calidad del servicio, los honorarios ni el
+        resultado de los asuntos. Lo que acuerden es entre ustedes. Si buscas un profesional, la elección es tuya:
+        te recomendamos confirmar su cédula y pedir por escrito su propuesta de honorarios antes de contratarlo.
+      </p>
+      <h3>8.4 Panel gratuito (plan Directorio) y baja</h3>
+      <p>
+        Al registrarte en el directorio te creamos un panel gratuito en la plataforma para ver tus solicitudes, editar
+        tu perfil y llevar hasta 50 contactos. El plan Directorio no vence; podemos modificarlo o terminarlo con al
+        menos 30 días de aviso. Puedes pedir la baja de tu perfil en cualquier momento escribiendo a{" "}
+        <a href="mailto:abogados@lexyondigital.com.mx">abogados@lexyondigital.com.mx</a> o{" "}
+        <a href="mailto:contadores@lexyondigital.com.mx">contadores@lexyondigital.com.mx</a>: lo retiramos del público
+        de inmediato y borramos tu fotografía.
+      </p>
+
+      <h2 id="despacho">9. Planes Despacho Pro y Despacho IA</h2>
+      <p>
+        Los planes Despacho (Despacho Pro y Despacho IA) incluyen herramientas para despachos jurídicos (expedientes, actuaciones, audiencias y
+        términos con alertas, documentos, plantillas de contratos y honorarios) y contables (clientes fiscales,
+        obligaciones, calendario con acuses e igualas). Despacho IA agrega un agente que responde a tus clientes por
+        WhatsApp cómo van sus asuntos, recordatorios automáticos por WhatsApp y resúmenes de expedientes con
+        inteligencia artificial.
+      </p>
+      <h3>9.1 Son herramientas de apoyo</h3>
+      <p>
+        El cálculo de plazos, las alertas, el calendario de obligaciones fiscales y los recordatorios son una ayuda y
+        no sustituyen tu revisión profesional. Eres responsable de verificar fechas, términos, vencimientos y
+        obligaciones en sus fuentes (acuerdos y notificaciones, el Diario Oficial de la Federación, el SAT y demás
+        autoridades) y de cumplirlos. LexyonDigital no responde por términos vencidos, multas, recargos u otros
+        perjuicios causados por datos capturados de forma incorrecta o incompleta, por alertas o recordatorios que no
+        lleguen (por ejemplo, por fallas de correo, de WhatsApp o de otros proveedores) o por no revisar la
+        información.
+      </p>
+      <h3>9.2 Datos de tus clientes y secreto profesional</h3>
+      <p>
+        Tú eres el responsable de los datos personales de tus clientes y de las demás personas que registres
+        (contrapartes, testigos, trabajadores, etc.), incluidos datos financieros o sensibles: debes contar con tu
+        propio aviso de privacidad y con el fundamento para tratarlos. LexyonDigital actúa como encargado: trata esa
+        información solo para prestarte el servicio, no la usa para fines propios ni la vende, la protege con medidas
+        de seguridad y guarda confidencialidad sobre ella. Nuestro personal solo accede a ella cuando es necesario para
+        darte soporte, por seguridad o por mandato de una autoridad competente. El secreto profesional frente a tus
+        clientes te corresponde a ti.
+      </p>
+      <h3>9.3 Lo que ven tus clientes</h3>
+      <p>
+        El agente de Despacho IA y los avisos «Cómo va tu asunto» solo comparten información de los expedientes y
+        clientes que marcaste para compartir, y solo con el contacto que vinculaste a ellos. Eres responsable de
+        vincular el contacto correcto y de lo que escribes como estado para el cliente. Los recordatorios por WhatsApp
+        se envían con plantillas aprobadas por Meta, cuyo costo cubres según la sección 5, y solo a clientes que
+        aceptaron recibirlos (sección 7).
+      </p>
+
+      <h2 id="ia">10. Uso de inteligencia artificial</h2>
+      <p>
+        Varias funciones usan inteligencia artificial: el agente de WhatsApp y de voz, los resúmenes de expedientes,
+        la generación de contenido y las sugerencias de texto. Al usarlas aceptas lo siguiente:
+      </p>
+      <ul>
+        <li>
+          <strong>La IA puede equivocarse.</strong> Puede dar información inexacta, incompleta o desactualizada.
+          Revisa lo que genera antes de usarlo o enviarlo, sobre todo en temas legales, fiscales, médicos o
+          financieros.
+        </li>
+        <li>
+          <strong>No es asesoría.</strong> Las respuestas y los textos que genera la IA no son asesoría legal,
+          contable, fiscal ni de ningún otro tipo, ni de LexyonDigital ni del profesional, mientras el profesional no
+          los revise y los haga suyos. Configura tu agente para no opinar sobre casos concretos y para pasar la
+          conversación a una persona cuando haga falta.
+        </li>
+        <li>
+          <strong>Transparencia.</strong> No configures el agente para hacerse pasar por una persona: si alguien
+          pregunta, debe decir que es un asistente virtual.
+        </li>
+        <li>
+          <strong>Tú decides.</strong> La IA no toma decisiones con efectos jurídicos sobre nadie. Lo que se envía a
+          tus contactos desde tu cuenta es responsabilidad tuya.
+        </li>
+        <li>
+          <strong>Proveedores.</strong> Para generar cada respuesta, el contenido necesario se envía a proveedores de
+          inteligencia artificial (como OpenAI, Anthropic o Google), que lo tratan como encargados conforme al{" "}
+          <a href="/privacidad">Aviso de Privacidad</a>.
+        </li>
+      </ul>
+
+      <h2>11. Propiedad intelectual</h2>
       <p>
         LexyonDigital conserva todos los derechos sobre la plataforma, su software y su marca. El contenido
         que generes a través de la plataforma (texto, imágenes, video) con tus propios insumos es tuyo,
@@ -214,7 +343,7 @@ export default function TerminosPage() {
         para prestarte el servicio, conforme a nuestro <a href="/privacidad">Aviso de Privacidad</a>.
       </p>
 
-      <h2>9. Disponibilidad del servicio y proveedores externos</h2>
+      <h2>12. Disponibilidad del servicio y proveedores externos</h2>
       <p>
         Hacemos un esfuerzo razonable por mantener la plataforma disponible, pero no garantizamos un
         funcionamiento ininterrumpido o libre de errores. El servicio depende de proveedores externos (Meta,
@@ -222,7 +351,7 @@ export default function TerminosPage() {
         puede afectar la disponibilidad de ciertas funciones y está fuera de nuestro control directo.
       </p>
 
-      <h2>10. Limitación de responsabilidad</h2>
+      <h2>13. Limitación de responsabilidad</h2>
       <p>
         En la máxima medida permitida por la ley aplicable, LexyonDigital no será responsable por daños
         indirectos, incidentales o consecuentes derivados del uso o la imposibilidad de uso de la plataforma,
@@ -230,7 +359,7 @@ export default function TerminosPage() {
         ley no permita limitar dicha responsabilidad.
       </p>
 
-      <h2>11. Cancelación y eliminación de datos</h2>
+      <h2>14. Cancelación y eliminación de datos</h2>
       <p>
         Puedes cancelar tu cuenta en cualquier momento. Tras la cancelación, tus datos y los de tus contactos
         asociados a la cuenta se eliminan de forma automática a los 30 días, conforme se describe en nuestro{" "}
@@ -243,23 +372,23 @@ export default function TerminosPage() {
         .
       </p>
 
-      <h2>12. Ley aplicable y jurisdicción</h2>
+      <h2>15. Ley aplicable y jurisdicción</h2>
       <p>
         Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia,
         las partes se someten a los tribunales competentes de la ciudad de Mérida, Yucatán, renunciando a
         cualquier otro fuero que pudiera corresponderles.
       </p>
 
-      <h2>13. Modificaciones a estos términos</h2>
+      <h2>16. Modificaciones a estos términos</h2>
       <p>
         Podemos actualizar estos Términos y Condiciones. Publicaremos los cambios en esta misma página con
         la fecha de última actualización; el uso continuado de la plataforma después de un cambio implica tu
         aceptación de los nuevos términos.
       </p>
 
-      <h2>14. Contacto</h2>
+      <h2>17. Contacto</h2>
       <p>
-        Para cualquier duda sobre estos términos: <a href="mailto:info@lexyondigital.com.mx">info@lexyondigital.com.mx</a>.
+        Para cualquier duda sobre estos términos: <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>.
       </p>
     </LegalLayout>
   );

@@ -6,7 +6,7 @@ import { CORREO_CONTACTO, DESCRIPCION_INICIO, NOMBRE_SITIO, RAZON_SOCIAL, REDES_
 // agente de IA), así que el grafo describe las tres piezas enlazadas por @id:
 //   Organization        -> quién es, logo, contacto, qué servicios ofrece
 //   WebSite             -> el sitio y su editor
-//   SoftwareApplication -> la plataforma, con su prueba gratis de 14 días
+//   SoftwareApplication -> la plataforma, con su prueba gratis de 7 días
 // Solo datos que el propio sitio ya muestra (razón social y RFC están en el
 // pie; las redes también) -- nada inventado (sin dirección física ni calificaciones).
 export function datosEstructuradosInicio() {
@@ -73,7 +73,7 @@ export function datosEstructuradosInicio() {
         publisher: { "@id": idOrganizacion },
         offers: {
           "@type": "Offer",
-          description: "Prueba gratis de 14 días, sin tarjeta de crédito.",
+          description: "Prueba gratis de 7 días, sin tarjeta de crédito.",
           price: "0",
           priceCurrency: "MXN",
           url: `${URL_SITIO}/registro`,

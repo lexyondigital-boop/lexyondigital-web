@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { HeaderSubmarca } from "@/components/HeaderSubmarca";
+import { submarcaDeRuta } from "@/lib/submarcas";
 
 // Calculadora Ads y Contacto se ocultan del menú por ahora (a pedido del
 // usuario) -- las rutas siguen existiendo, solo no están enlazadas aquí.
@@ -20,15 +22,17 @@ const ENLACES = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const submarca = submarcaDeRuta(pathname);
+  if (submarca) return <HeaderSubmarca submarca={submarca} ruta={pathname} />;
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-borde)] bg-[var(--color-bg)]/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-4 max-[340px]:px-4 sm:gap-4 sm:px-8">
         <Link href="/" onClick={() => setMenuAbierto(false)}>
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-6 whitespace-nowrap lg:flex">
           {ENLACES.map((e) => (
             <Link
               key={e.href}
@@ -45,7 +49,7 @@ export function SiteHeader() {
           <Link
             href="/tienda"
             aria-label="Carrito"
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-[var(--color-borde)] text-[var(--color-texto)] transition-colors hover:border-[var(--color-borde-alto)] sm:flex"
+            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-borde)] text-[var(--color-texto)] transition-colors hover:border-[var(--color-borde-alto)] sm:flex"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
@@ -64,7 +68,7 @@ export function SiteHeader() {
 
           <a
             href="https://app.lexyondigital.com.mx"
-            className="hidden shrink-0 text-sm font-medium text-[var(--color-texto-mute)] transition-colors hover:text-[var(--color-texto)] lg:inline-block"
+            className="hidden shrink-0 text-sm font-medium text-[var(--color-texto-mute)] transition-colors hover:text-[var(--color-texto)] xl:inline-block"
           >
             Ir a la plataforma
           </a>
@@ -81,7 +85,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMenuAbierto((v) => !v)}
             aria-label="Abrir menú"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-borde)] text-[var(--color-texto)] md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-borde)] text-[var(--color-texto)] lg:hidden"
           >
             <span className="text-lg leading-none">{menuAbierto ? "✕" : "☰"}</span>
           </button>
@@ -89,7 +93,7 @@ export function SiteHeader() {
       </div>
 
       {menuAbierto && (
-        <nav className="flex flex-col gap-1 border-t border-[var(--color-borde)] px-5 py-3 md:hidden">
+        <nav className="flex flex-col gap-1 border-t border-[var(--color-borde)] px-5 py-3 lg:hidden">
           {ENLACES.map((e) => (
             <Link
               key={e.href}

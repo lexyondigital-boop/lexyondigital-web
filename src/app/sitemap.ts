@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { SERVICIOS } from "@/lib/servicios";
 import { SOLUCIONES } from "@/lib/soluciones";
 import { URL_SITIO } from "@/lib/sitio";
+import { CONFIG_DIRECTORIO, perfilesPublicados } from "@/lib/directorio";
 
 // Se regenera cada hora: un post o taller recién publicado entra solo, sin
 // redeploy.
@@ -18,8 +19,15 @@ const PAGINAS_FIJAS: { ruta: string; prioridad: number; frecuencia: MetadataRout
   { ruta: "/precios", prioridad: 0.9, frecuencia: "monthly" },
   { ruta: "/blog", prioridad: 0.7, frecuencia: "weekly" },
   { ruta: "/biblioteca", prioridad: 0.7, frecuencia: "weekly" },
+  { ruta: "/agenda", prioridad: 0.8, frecuencia: "weekly" },
   { ruta: "/contacto", prioridad: 0.6, frecuencia: "monthly" },
   { ruta: "/privacidad", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/abogados/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/abogados/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/contadores/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/contadores/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/terminos", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/cookies", prioridad: 0.2, frecuencia: "yearly" },
 ];
@@ -44,10 +52,23 @@ async function publicadas(tabla: "blog_posts" | "talleres", columnas: string): P
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, talleres] = await Promise.all([
+  const [posts, talleres, perfiles] = await Promise.all([
     publicadas("blog_posts", "slug, updated_at, publicado_en"),
     publicadas("talleres", "slug, updated_at"),
+    perfilesPublicados(),
   ]);
+  // Directorio: registro y precios siempre; el listado solo cuando ya tiene perfiles
+  // (vacío lleva noindex).
+  const directorio = (["legal", "contable"] as const).flatMap((tipo) => {
+    const c = CONFIG_DIRECTORIO[tipo];
+    const suyos = perfiles.filter((p) => p.tipo === tipo);
+    return [
+      ...(suyos.length ? [{ url: `${URL_SITIO}${c.ruta}`, changeFrequency: "weekly" as const, priority: 0.7 }] : []),
+      { url: `${URL_SITIO}${c.ruta}/registro`, changeFrequency: "monthly" as const, priority: 0.5 },
+      { url: `${URL_SITIO}${c.ruta}/precios`, changeFrequency: "monthly" as const, priority: 0.5 },
+      ...suyos.map((p) => ({ url: `${URL_SITIO}${c.ruta}/${p.slug}`, lastModified: p.publicado_en ?? undefined, changeFrequency: "monthly" as const, priority: 0.5 })),
+    ];
+  });
 
   return [
     ...PAGINAS_FIJAS.map((p) => ({
@@ -77,5 +98,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    ...directorio,
   ];
 }

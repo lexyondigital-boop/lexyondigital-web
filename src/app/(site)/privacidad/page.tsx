@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalLayout } from "@/components/LegalLayout";
 import { metadataPagina } from "@/lib/metadata-pagina";
 
@@ -10,13 +11,23 @@ export const metadata: Metadata = metadataPagina({
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout titulo="Aviso de Privacidad" actualizado="16 de noviembre de 2026">
+    <LegalLayout titulo="Aviso de Privacidad" actualizado="5 de diciembre de 2026">
       <h2>1. Identidad y domicilio del responsable</h2>
       <p>
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
         Calle 127 número 624, Fraccionamiento Los Héroes, Mérida, Yucatán, C.P. 97306 (en adelante,
         &quot;LexyonDigital&quot;), es responsable del tratamiento de tus datos personales conforme a la Ley
-        Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.
+        Federal de Protección de Datos Personales en Posesión de los Particulares publicada en el Diario Oficial de la
+        Federación el 20 de marzo de 2025 (LFPDPPP).
+      </p>
+      <p>
+        Nuestro Departamento de Datos Personales atiende tus solicitudes y dudas sobre privacidad en{" "}
+        <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a>.
+      </p>
+      <p>
+        Si buscas a un abogado o contador en LexyonLegal o LexyonContable, consulta el{" "}
+        <Link href="/privacidad/clientes">Aviso de privacidad clientes</Link>; si eres abogado o contador del directorio, el{" "}
+        <Link href="/privacidad/profesionales">Aviso de privacidad profesionales</Link>. Ahí se detalla ese tratamiento.
       </p>
 
       <h2>2. Datos personales que recabamos</h2>
@@ -49,7 +60,7 @@ export default function PrivacidadPage() {
         Es responsabilidad de ese negocio haber obtenido tu autorización previa para contactarte por
         WhatsApp antes de agregarte a su plataforma, salvo que tú le hayas escrito primero. Si no diste esa
         autorización, o ya no quieres recibir mensajes suyos, puedes solicitar la baja directamente con ese
-        negocio o escribiéndonos a <a href="mailto:info@lexyondigital.com.mx">info@lexyondigital.com.mx</a>, y lo
+        negocio o escribiéndonos a <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a>, y lo
         haremos valer con el negocio correspondiente.
       </p>
       <h3>2.2 Si eres usuario o administrador de la plataforma LexyonDigital</h3>
@@ -66,14 +77,40 @@ export default function PrivacidadPage() {
         solicite (por ejemplo, identificación oficial del representante, comprobante de domicilio, constancia de
         situación fiscal o acta constitutiva). Estos datos y documentos se usan únicamente para tramitar y
         mantener el número ante el operador, se guardan en almacenamiento privado al que solo tiene acceso el
-        personal autorizado de LexyonDigital, y se transfieren a Twilio Inc. (sección 4) para su validación
-        regulatoria.
+        personal autorizado de LexyonDigital, y se entregan a nuestro proveedor de telefonía (sección 4) para su
+        validación regulatoria.
       </p>
       <h3>2.4 Si visitas este sitio o llenas el formulario de prueba gratuita</h3>
       <p>
-        Al registrarte para la prueba gratuita de 14 días en lexyondigital.com.mx, recabamos el nombre y giro
+        Al registrarte para la prueba gratuita de 7 días en lexyondigital.com.mx, recabamos el nombre y giro
         de tu negocio, tu nombre, teléfono y correo, y tu dirección IP (esta última únicamente con fines de
         seguridad para prevenir abuso del formulario; se elimina a las 24 horas).
+      </p>
+      <h3>2.5 Si te registras en el directorio de abogados o contadores</h3>
+      <p>
+        Al registrarte en el directorio de LexyonLegal (lexyondigital.com.mx/abogados) o LexyonContable
+        (lexyondigital.com.mx/contadores) recabamos tu nombre, título, despacho, número de cédula profesional,
+        estado y ciudad, especialidades, modalidad de atención, años de experiencia, descripción de tu práctica,
+        sitio web, teléfono y correo. Si lo decides, también tu <strong>fotografía</strong>, que solo se publica
+        con tu autorización expresa y después de que el equipo la revisa. Al guardarla la recortamos y le
+        quitamos los datos ocultos del archivo (por ejemplo, la ubicación y el modelo del teléfono).
+      </p>
+      <p>
+        En tu perfil público se muestran tu nombre, título, despacho, ciudad y estado, especialidades, modalidad,
+        años de experiencia, descripción, sitio web, si tu cédula fue verificada y, en su caso, tu fotografía. Tu
+        número de cédula, teléfono y correo <strong>no se publican</strong>: el número de cédula solo se usa para
+        verificarlo en el Registro Nacional de Profesionistas. Puedes editar tu perfil o quitar tu fotografía en
+        cualquier momento desde tu panel, y pedir la baja del directorio escribiendo a{" "}
+        <a href="mailto:abogados@lexyondigital.com.mx">abogados@lexyondigital.com.mx</a> o{" "}
+        <a href="mailto:contadores@lexyondigital.com.mx">contadores@lexyondigital.com.mx</a>; al darte de baja también borramos tu fotografía.
+        El detalle completo está en el <Link href="/privacidad/profesionales">Aviso de privacidad profesionales</Link>.
+      </p>
+      <h3>2.6 Si escribes a un profesional del directorio</h3>
+      <p>
+        Cuando envías una solicitud a un abogado o contador desde su perfil, recabamos tu nombre, teléfono,
+        correo (opcional) y tu mensaje, y se los hacemos llegar a ese profesional para que te contacte. Los
+        honorarios y el servicio los acuerdas directamente con él; LexyonDigital no presta esos servicios. El detalle
+        completo está en el <Link href="/privacidad/clientes">Aviso de privacidad clientes</Link>.
       </p>
 
       <h2>3. Finalidades del tratamiento</h2>
@@ -87,6 +124,7 @@ export default function PrivacidadPage() {
         <li>Administrar tu cuenta de usuario de la plataforma, incluyendo autenticación y control de accesos.</li>
         <li>Procesar pagos y recargas de saldo cuando el servicio lo requiera.</li>
         <li>Dar seguimiento a solicitudes de prueba gratuita y contacto comercial.</li>
+        <li>Publicar y mantener los perfiles del directorio de abogados y contadores, verificar la cédula profesional y hacer llegar a cada profesional las solicitudes que recibe.</li>
         <li>Cumplir obligaciones legales y atender requerimientos de autoridad competente.</li>
       </ul>
       <p>
@@ -96,41 +134,112 @@ export default function PrivacidadPage() {
         principal, usando los medios de contacto de la sección 8.
       </p>
 
-      <h2>4. Transferencia de datos a terceros</h2>
+      <h2>4. Proveedores de servicios de terceros</h2>
       <p>
-        Para operar el servicio, compartimos los datos estrictamente necesarios con los siguientes terceros,
-        cada uno bajo su propia política de privacidad y, en su caso, acuerdo de procesamiento de datos:
+        Para operar el servicio contratamos proveedores de servicios de terceros, a quienes entregamos solo los datos
+        estrictamente necesarios. Estos son los tipos de servicio que contratamos:
       </p>
-      <ul>
-        <li><strong>Meta Platforms, Inc.</strong> (WhatsApp Business Platform) — para enviar y recibir los mensajes de WhatsApp.</li>
-        <li><strong>OpenAI, L.L.C.</strong> — para generar respuestas de texto, transcribir audio de voz y generar imágenes, según la configuración de cada cuenta.</li>
-        <li><strong>Anthropic, PBC</strong> — como proveedor alternativo de generación de respuestas de texto con IA.</li>
-        <li><strong>xAI Corp.</strong> — como proveedor alternativo de generación de imágenes/video.</li>
-        <li><strong>Runway AI, Inc.</strong> — para generación de video, incluyendo, cuando el cliente use esa función, un video de referencia que este haya subido.</li>
-        <li><strong>Replicate, Inc.</strong> — como proveedor alternativo de generación de imágenes/video.</li>
-        <li><strong>ElevenLabs, Inc.</strong> — como proveedor alternativo de síntesis de voz.</li>
-        <li><strong>Retell AI, Inc.</strong> — para operar llamadas atendidas por agentes de voz con IA; recibe el nombre, teléfono y correo del contacto, además de la grabación y transcripción de la llamada.</li>
-        <li><strong>Google LLC</strong> — para agendar citas en Google Calendar, enviar correos (si el negocio conecta su Gmail) o respaldar contactos en Google Sheets/Drive, cuando el negocio activa esas integraciones.</li>
-        <li><strong>Twilio Inc.</strong> (Estados Unidos) — para enviar y recibir SMS, realizar, desviar y grabar llamadas telefónicas, y, cuando un negocio solicita un número a su nombre, para la validación regulatoria del número; recibe el número de teléfono del contacto, el contenido de los SMS, los datos y la grabación de las llamadas y, en el caso de los negocios que solicitan un número, sus datos de identificación y documentos.</li>
-        <li><strong>Zadarma Ltd.</strong> — como proveedor de telefonía para llamadas de voz.</li>
-        <li><strong>Stripe, Inc.</strong> — para procesar pagos y recargas de saldo.</li>
-        <li><strong>Supabase, Inc.</strong> — como proveedor de base de datos y almacenamiento donde se guarda la información.</li>
-        <li><strong>Hostinger International Ltd.</strong> — como proveedor del servidor donde corre la aplicación (no recibe datos personales de forma independiente, únicamente hospeda el cómputo).</li>
-        <li><strong>Cloudflare, Inc.</strong> — para verificación anti-abuso (captcha) en el formulario de registro.</li>
-      </ul>
+      <div className="-mx-1 overflow-x-auto px-1">
+        <table className="min-w-[600px]">
+          <thead>
+            <tr>
+              <th>Tipo de servicio</th>
+              <th>Para qué lo usamos</th>
+              <th>Qué datos recibe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Mensajería</strong>
+              </td>
+              <td>Enviar y recibir los mensajes de WhatsApp.</td>
+              <td>Número, nombre de perfil y contenido de los mensajes</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Inteligencia artificial</strong>
+              </td>
+              <td>Generar respuestas de texto, transcribir audios de voz, sintetizar voz y generar imágenes o videos, según la configuración de cada cuenta.</td>
+              <td>Contenido de las conversaciones y, cuando el negocio usa esas funciones, audios, imágenes o videos de referencia</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Agentes de voz</strong>
+              </td>
+              <td>Operar las llamadas atendidas por agentes de voz con inteligencia artificial.</td>
+              <td>Nombre, teléfono y correo del contacto; grabación y transcripción de la llamada</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Telefonía y SMS</strong>
+              </td>
+              <td>Enviar y recibir SMS, realizar, desviar y grabar llamadas y, cuando un negocio solicita un número a su nombre, tramitar su validación regulatoria.</td>
+              <td>Teléfono, contenido de los SMS, datos y grabación de las llamadas; en su caso, datos de identificación y documentos del negocio</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Calendario, correo y hojas de cálculo</strong>
+              </td>
+              <td>Agendar citas, enviar correos o respaldar contactos, solo cuando el negocio conecta sus propias cuentas.</td>
+              <td>Los datos de citas, correos o contactos que el negocio decida sincronizar</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Pagos</strong>
+              </td>
+              <td>Procesar pagos y recargas de saldo.</td>
+              <td>Datos del pago; el número completo de la tarjeta no lo vemos ni lo guardamos</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Alojamiento y almacenamiento en la nube</strong>
+              </td>
+              <td>Guardar la información en la base de datos y el almacenamiento de archivos.</td>
+              <td>Toda la información de la plataforma</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Servidores y correo electrónico</strong>
+              </td>
+              <td>Hacer funcionar el sitio y la aplicación, y enviar y recibir correos.</td>
+              <td>Solo la hospedan; no la usan por su cuenta</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Seguridad</strong>
+              </td>
+              <td>Verificar que quien llena un formulario es una persona y no un programa automatizado.</td>
+              <td>Datos técnicos de la visita</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Medición y publicidad</strong>
+              </td>
+              <td>Medir el uso del sitio y la eficacia de nuestros anuncios, solo si aceptas las cookies de medición (sección 9).</td>
+              <td>Identificadores de cookies y páginas vistas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
-        No vendemos tus datos personales ni los compartimos con terceros para fines distintos a los descritos
-        en este aviso.
+        Estos proveedores tratan los datos por nuestra cuenta y según nuestras instrucciones (encargados), con obligación
+        de confidencialidad, por lo que
+        entregárselos no es una transferencia en términos del artículo 2, fracción XX, de la LFPDPPP. También podemos
+        entregar datos a autoridades cuando una ley o una autoridad competente lo exija, en los casos que el artículo 36 de
+        la LFPDPPP permite sin tu consentimiento. No vendemos tus datos personales ni los compartimos con terceros para
+        fines distintos a los descritos en este aviso.
       </p>
 
       <h2>5. Transferencia internacional de datos</h2>
       <p>
         Parte de los datos personales que tratamos se almacenan y procesan fuera de México. Nuestra base de
         datos principal está hospedada en servidores ubicados en <strong>Estados Unidos</strong>, y los
-        terceros listados en la sección 4 operan, en su mayoría, desde Estados Unidos u otros países fuera de
-        México. Al usar nuestros servicios o interactuar con un negocio que los usa, consientes esta
-        transferencia internacional, necesaria para la prestación del servicio, conforme al artículo 36 de la
-        LFPDPPP.
+        proveedores de la sección 4 operan, en su mayoría, desde Estados Unidos u otros países fuera de
+        México. Lo hacen como encargados, con las mismas obligaciones de confidencialidad y seguridad que tenemos
+        nosotros y solo para prestarnos el servicio contratado. Si en el futuro necesitáramos transferir tus datos a un
+        tercero fuera de México para un fin distinto, te lo informaremos y, cuando la ley lo pida, te pediremos tu
+        consentimiento.
       </p>
 
       <h2>6. Medidas de seguridad</h2>
@@ -168,17 +277,27 @@ export default function PrivacidadPage() {
         su caso, nos hayas otorgado.
       </p>
       <p>
-        Para ejercer cualquiera de estos derechos, contáctanos en{" "}
-        <a href="mailto:info@lexyondigital.com.mx">info@lexyondigital.com.mx</a> indicando tu nombre, el medio por
-        el que tuviste contacto con nosotros (por ejemplo, el negocio cuyo WhatsApp usaste) y el derecho que
+        Para ejercer cualquiera de estos derechos, escribe a{" "}
+        <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a> indicando tu nombre, un medio
+        para responderte, una copia de tu identificación (o la de tu representante y el documento que lo acredite), el
+        medio por el que tuviste contacto con nosotros (por ejemplo, el negocio cuyo WhatsApp usaste) y el derecho que
         deseas ejercer. Si tu solicitud corresponde a datos tratados por LexyonDigital por cuenta de un
         negocio cliente, podemos canalizarla a dicho negocio como responsable primario de esos datos.
+      </p>
+      <p>
+        Te responderemos en un máximo de 20 días hábiles y, si procede, haremos efectiva tu solicitud dentro de los 15
+        días hábiles siguientes; cada plazo puede ampliarse una sola vez por un periodo igual cuando el caso lo justifique
+        (artículo 31 de la LFPDPPP). Si no recibes respuesta o no estás de acuerdo con ella, puedes acudir a la
+        Secretaría Anticorrupción y Buen Gobierno dentro de los 15 días siguientes a la respuesta (artículo 40 de la
+        LFPDPPP).
       </p>
 
       <h2>9. Uso de cookies</h2>
       <p>
-        El sitio lexyondigital.com.mx no utiliza cookies de rastreo o analítica propias. Consulta el detalle
-        completo en nuestra <a href="/cookies">Política de Cookies</a>.
+        El sitio lexyondigital.com.mx usa cookies técnicas necesarias para funcionar. Las cookies de medición y
+        publicidad de terceros solo se activan si pulsas &quot;Aceptar&quot; en el aviso de
+        cookies; tu decisión se recuerda 12 meses y puedes cambiarla en &quot;Preferencias de cookies&quot;, al pie de
+        cada página. Consulta el detalle completo en nuestra <Link href="/cookies">Política de Cookies</Link>.
       </p>
 
       <h2>10. Cambios a este aviso</h2>
@@ -190,7 +309,7 @@ export default function PrivacidadPage() {
 
       <h2>11. Contacto</h2>
       <p>
-        Para cualquier duda sobre este aviso: <a href="mailto:info@lexyondigital.com.mx">info@lexyondigital.com.mx</a>.
+        Para cualquier duda sobre este aviso: <a href="mailto:privacidad@lexyondigital.com.mx">privacidad@lexyondigital.com.mx</a>.
       </p>
     </LegalLayout>
   );
