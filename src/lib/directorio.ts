@@ -103,10 +103,26 @@ export type PerfilPublico = {
   // Foto aprobada por el equipo (cuadrada, 600 px, WebP, sin metadatos).
   foto_url: string | null;
   publicado_en: string | null;
+  // "directorio" | "despacho" | "despacho_ia": lo mantiene al día el webhook
+  // de Stripe en la plataforma. Las redes sociales solo se muestran fuera
+  // del plan Directorio (gratis) -- ver redesVisibles.
+  plan: "directorio" | "despacho" | "despacho_ia";
+  redes_sociales: Record<string, string | null> | null;
 };
 
 const COLUMNAS =
-  "id, tipo, slug, nombre, despacho, titulo, descripcion, especialidades, estado, ciudad, modalidad, anios_experiencia, sitio_web, cedula_verificada, destacado, foto_url, publicado_en";
+  "id, tipo, slug, nombre, despacho, titulo, descripcion, especialidades, estado, ciudad, modalidad, anios_experiencia, sitio_web, cedula_verificada, destacado, foto_url, publicado_en, plan, redes_sociales";
+
+// Visibles en el perfil solo mientras la cuenta siga en un plan Despacho:
+// si baja al plan Directorio, los iconos se ocultan solos sin borrar lo que
+// ya había capturado (el campo se gatea al guardar, en
+// lexyondigital-saas/src/lib/mi-directorio.ts).
+export function redesVisibles(p: Pick<PerfilPublico, "plan" | "redes_sociales">): { clave: string; url: string }[] {
+  if (p.plan === "directorio") return [];
+  return Object.entries(p.redes_sociales ?? {})
+    .filter((entrada): entrada is [string, string] => Boolean(entrada[1]))
+    .map(([clave, url]) => ({ clave, url }));
+}
 
 function cliente() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

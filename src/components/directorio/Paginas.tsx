@@ -13,12 +13,14 @@ import {
   MODALIDADES,
   nombreVisible,
   perfilPorSlug,
+  redesVisibles,
   type Especialidad,
   type PerfilPublico,
   type TipoDirectorio,
 } from "@/lib/directorio";
 import { SolicitudForm } from "@/components/directorio/SolicitudForm";
 import { RegistroDirectorioForm } from "@/components/directorio/RegistroDirectorioForm";
+import { RedesSociales } from "@/components/directorio/RedesSociales";
 
 // Páginas del directorio, compartidas por /abogados y /contadores (las
 // rutas solo eligen el tipo).
@@ -146,8 +148,8 @@ export async function PaginaListado({ tipo, searchParams }: { tipo: TipoDirector
       <h1 className="text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-5xl">{c.tituloListado}</h1>
       <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--color-texto-mute)] sm:text-lg">{c.descripcion}</p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href={`${c.ruta}/registro`} className={BOTON_SECUNDARIO}>
-          ¿Eres {c.singular}? Regístrate gratis
+        <Link href={`${c.ruta}/precios#profesionales`} className={BOTON_SECUNDARIO}>
+          ¿Eres {c.singular}? Aparece en el directorio
         </Link>
       </div>
 
@@ -234,8 +236,8 @@ export async function PaginaListado({ tipo, searchParams }: { tipo: TipoDirector
             Crea tu perfil, revisamos tu cédula y las solicitudes de clientes te llegan a tu correo.
           </p>
         </div>
-        <Link href={`${c.ruta}/registro`} className={`${BOTON_ACCION} mt-4 shrink-0 sm:mt-0`} style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)" }}>
-          Registrarme gratis
+        <Link href={`${c.ruta}/precios#profesionales`} className={`${BOTON_ACCION} mt-4 shrink-0 sm:mt-0`} style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)" }}>
+          Ver planes y registrarme
         </Link>
       </div>
 
@@ -271,6 +273,7 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
   const nombres = new Map(especialidades.map((e: Especialidad) => [e.clave, e.nombre]));
   const url = `${URL_SITIO}${c.ruta}/${p.slug}`;
   const nombre = nombreVisible(p);
+  const redes = redesVisibles(p);
 
   return (
     <article className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
@@ -286,7 +289,7 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
             address: { "@type": "PostalAddress", addressLocality: p.ciudad, addressRegion: p.estado, addressCountry: "MX" },
             areaServed: p.modalidad === "presencial" ? p.estado : "MX",
             knowsAbout: p.especialidades.map((e) => nombres.get(e) ?? e),
-            sameAs: p.sitio_web ? [p.sitio_web] : undefined,
+            sameAs: [p.sitio_web, ...redes.map((r) => r.url)].filter(Boolean).length ? [p.sitio_web, ...redes.map((r) => r.url)].filter(Boolean) : undefined,
             image: p.foto_url ?? undefined,
           },
           {
@@ -326,6 +329,7 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
                 {p.ciudad}, {p.estado}
                 {p.anios_experiencia != null && p.anios_experiencia > 0 ? ` · ${p.anios_experiencia} años de experiencia` : ""}
               </p>
+              <RedesSociales redes={redes} className="mt-3 flex gap-2" />
             </div>
           </div>
 
@@ -386,8 +390,16 @@ const BENEFICIOS = [
   { titulo: "Tu panel gratis", texto: "Ves tus solicitudes, editas tu perfil y llevas hasta 50 contactos en un CRM sencillo. También te llegan a tu correo." },
 ];
 
-export async function PaginaRegistro({ tipo }: { tipo: TipoDirectorio }) {
+// Planes que se pueden elegir desde Precios (?plan= en el link): nace la
+// cuenta con su prueba de 7 días ya activa (ver registrarPerfil en
+// lexyondigital-saas). Cualquier otro valor se ignora.
+const NOMBRE_PLAN: Record<string, string> = { esencial: "Esencial", despacho: "Despacho Pro", despacho_ia: "Despacho IA" };
+
+export async function PaginaRegistro({ tipo, searchParams }: { tipo: TipoDirectorio; searchParams: ParamsBusqueda }) {
   const c = CONFIG_DIRECTORIO[tipo];
+  const sp = await searchParams;
+  const planParam = typeof sp.plan === "string" ? sp.plan : "";
+  const planElegido = NOMBRE_PLAN[planParam] ? planParam : null;
   const especialidades = await especialidadesDe(tipo);
   return (
     <section className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
@@ -403,27 +415,38 @@ export async function PaginaRegistro({ tipo }: { tipo: TipoDirectorio }) {
       <p className="mt-4 text-base leading-relaxed text-[var(--color-texto-mute)] sm:text-lg">
         Personas y negocios de todo México buscan {c.plural} por estado y especialidad. Regístrate, revisamos tus datos y publicamos tu perfil.
       </p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        {BENEFICIOS.map((b) => (
-          <div key={b.titulo} className={TARJETA}>
-            <h2 className="font-semibold text-[var(--color-texto)]">{b.titulo}</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">{b.texto}</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-10">
-        <RegistroDirectorioForm tipo={tipo} especialidades={especialidades} />
-      </div>
-      <div className={`${TARJETA} mt-10`}>
-        <h2 className="font-semibold text-[var(--color-texto)]">Planes Despacho ya disponibles</h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">
-          Para que las solicitudes del directorio entren a un CRM con WhatsApp y agenda de citas (Despacho Pro, $449 al mes con IVA) y para
-          tener además un asistente con IA que responde a tus clientes las 24 horas (Despacho IA, $899 al mes con IVA).
+      {planElegido ? (
+        <p className="mt-4 rounded-lg bg-[var(--color-marca)]/10 px-4 py-2.5 text-sm font-medium text-[var(--color-marca)]">
+          Vas a registrarte con la prueba de 7 días del plan {NOMBRE_PLAN[planElegido]}, sin tarjeta.{" "}
+          <Link href={`${c.ruta}/precios#profesionales`} className="underline">
+            Cambiar plan
+          </Link>
         </p>
-        <Link href={`${c.ruta}/precios`} className="mt-3 inline-block text-sm font-semibold text-[var(--color-marca)] hover:underline">
-          Ver precios y planes →
-        </Link>
+      ) : (
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {BENEFICIOS.map((b) => (
+            <div key={b.titulo} className={TARJETA}>
+              <h2 className="font-semibold text-[var(--color-texto)]">{b.titulo}</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">{b.texto}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="mt-10">
+        <RegistroDirectorioForm tipo={tipo} especialidades={especialidades} planElegido={planElegido} />
       </div>
+      {!planElegido && (
+        <div className={`${TARJETA} mt-10`}>
+          <h2 className="font-semibold text-[var(--color-texto)]">Planes Despacho ya disponibles</h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">
+            Para que las solicitudes del directorio entren a un CRM con WhatsApp y agenda de citas (Despacho Pro, $449 al mes con IVA) y para
+            tener además un asistente con IA que responde a tus clientes las 24 horas (Despacho IA, $899 al mes con IVA).
+          </p>
+          <Link href={`${c.ruta}/precios`} className="mt-3 inline-block text-sm font-semibold text-[var(--color-marca)] hover:underline">
+            Ver precios y planes →
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

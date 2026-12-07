@@ -2,10 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
+import { pesos, PAQUETES } from "@/lib/planes";
 
 // /abogados/precios y /contadores/precios: qué cuesta buscar (nada) y los
-// planes para el profesional. Todos llevan al registro: el perfil es gratis
-// y los planes Despacho se contratan después desde Mi plan en la plataforma.
+// planes para el profesional. El perfil siempre es gratis; elegir un plan de
+// pago manda al registro con ese plan pegado en el link (?plan=), que activa
+// su prueba de 7 días desde que nace la cuenta (ver registrarPerfil en
+// lexyondigital-saas). Se contrata de verdad después, desde Mi plan.
 
 const TARJETA = "rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6";
 const BOTON_ACCION = "inline-block rounded-full px-6 py-3 text-center text-sm font-semibold transition-opacity hover:opacity-90";
@@ -65,22 +68,22 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
   const faq = preguntas(tipo);
 
   const legal = tipo === "legal";
+  // Esencial es el mismo plan que se vende en /precios (la plataforma):
+  // mismo precio y mismas funciones, para no mostrar dos descripciones
+  // distintas del mismo plan en el sitio. Despacho Pro y Despacho IA son
+  // propios del directorio, sin equivalente ahí.
+  const esencial = PAQUETES.find((p) => p.clave === "esencial")!;
   const planes = [
     {
-      nombre: "Esencial",
-      precio: "$289",
-      anual: "$3,295 al año",
+      clave: "esencial",
+      nombre: esencial.nombre,
+      precio: pesos(esencial.mensual),
+      anual: `${pesos(esencial.anual)} al año`,
       texto: "Para atender por WhatsApp y agendar consultas sin perder ningún mensaje.",
-      items: [
-        "Todo lo del plan Directorio",
-        "WhatsApp conectado al CRM",
-        "Asistente con IA (300 respuestas al mes)",
-        "Agenda de citas con reservas desde tu página",
-        "Pipeline de ventas",
-        "1 usuario y 300 contactos",
-      ],
+      items: ["Todo lo del plan Directorio", ...esencial.resumen],
     },
     {
+      clave: "despacho",
       nombre: "Despacho Pro",
       precio: "$449",
       anual: "$5,119 al año",
@@ -97,6 +100,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       ],
     },
     {
+      clave: "despacho_ia",
       nombre: "Despacho IA",
       precio: "$899",
       anual: "$10,249 al año",
@@ -195,10 +199,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
             <p className="mt-1 text-sm text-[var(--color-texto-mute)]">o {pl.anual}</p>
             <Lista items={pl.items} />
             <div className="mt-auto pt-6">
-              <Link href={`${c.ruta}/registro`} className={`${BOTON_SECUNDARIO} w-full`}>
-                Empezar gratis
+              <Link href={`${c.ruta}/registro?plan=${pl.clave}`} className={`${BOTON_SECUNDARIO} w-full`}>
+                Probar 7 días gratis
               </Link>
-              <p className="mt-2 text-center text-xs text-[var(--color-texto-mute)]">Te registras gratis y lo contratas desde Mi plan.</p>
+              <p className="mt-2 text-center text-xs text-[var(--color-texto-mute)]">Sin tarjeta. Lo contratas desde Mi plan antes de que termine la prueba.</p>
             </div>
           </div>
         ))}
