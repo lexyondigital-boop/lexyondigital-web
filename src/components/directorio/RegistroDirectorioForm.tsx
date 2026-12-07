@@ -6,7 +6,7 @@ import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
 import { evento } from "@/lib/medicion";
 import { CONFIG_DIRECTORIO, ESTADOS_MEXICO, MODALIDADES, URL_API_DIRECTORIO, type Especialidad, type TipoDirectorio } from "@/lib/directorio";
 
-const NOMBRE_PLAN: Record<string, string> = { esencial: "Esencial", despacho: "Despacho Pro", despacho_ia: "Despacho IA" };
+const NOMBRE_PLAN: Record<string, string> = { esencial: "Esencial", despacho: "Despacho Pro", despacho_ia: "Despacho IA", profesional: "Profesional", empresarial: "Empresarial" };
 
 const INPUT =
   "w-full rounded-lg border border-[var(--color-borde)] bg-[var(--color-bg-elevada)] px-3 py-2.5 text-sm text-[var(--color-texto)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-marca)]";
@@ -144,7 +144,7 @@ export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { 
       <div className="grid gap-4 sm:grid-cols-[8rem_1fr]">
         <label className="block">
           <span className={ETIQUETA}>Título</span>
-          <input value={datos.titulo} onChange={cambiar("titulo")} maxLength={60} placeholder={tipo === "legal" ? "Lic., Mtro." : "C.P., Mtra."} className={INPUT} />
+          <input value={datos.titulo} onChange={cambiar("titulo")} maxLength={60} placeholder={tipo === "legal" ? "Lic., Mtro." : tipo === "salud" ? "Dra., Psic., L.N." : "C.P., Mtra."} className={INPUT} />
         </label>
         <label className="block">
           <span className={ETIQUETA}>Nombre completo</span>
@@ -153,12 +153,12 @@ export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { 
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className={ETIQUETA}>Despacho (opcional)</span>
+          <span className={ETIQUETA}>{tipo === "salud" ? "Consultorio o clínica (opcional)" : "Despacho (opcional)"}</span>
           <input value={datos.despacho} onChange={cambiar("despacho")} maxLength={120} className={INPUT} autoComplete="organization" />
         </label>
         <label className="block">
-          <span className={ETIQUETA}>Cédula profesional</span>
-          <input value={datos.cedula} onChange={cambiar("cedula")} inputMode="numeric" maxLength={9} placeholder="6 a 9 dígitos" className={INPUT} />
+          <span className={ETIQUETA}>{tipo === "salud" ? "Cédula profesional (obligatoria)" : "Cédula profesional"}</span>
+          <input value={datos.cedula} onChange={cambiar("cedula")} required={tipo === "salud"} inputMode="numeric" maxLength={9} placeholder="6 a 9 dígitos" className={INPUT} />
           <span className="mt-1 block text-xs text-[var(--color-texto-mute)]">La revisamos en el Registro Nacional de Profesionistas. No se muestra en tu perfil.</span>
         </label>
         <label className="block">
@@ -221,7 +221,7 @@ export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { 
           onChange={cambiar("descripcion")}
           maxLength={1500}
           rows={5}
-          placeholder={`Qué tipo de casos atiendes, a quién ayudas y cómo trabajas. Sin enlaces ni HTML.`}
+          placeholder={tipo === "salud" ? "A quién atiendes, qué consultas das y cómo trabajas. Sin enlaces ni HTML." : "Qué tipo de casos atiendes, a quién ayudas y cómo trabajas. Sin enlaces ni HTML."}
           className={INPUT}
         />
       </label>
@@ -239,7 +239,7 @@ export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { 
         </label>
         <label className="block sm:col-span-2">
           <span className={ETIQUETA}>Sitio web (opcional)</span>
-          <input value={datos.sitio_web} onChange={cambiar("sitio_web")} maxLength={200} placeholder="www.tudespacho.mx" className={INPUT} autoComplete="url" />
+          <input value={datos.sitio_web} onChange={cambiar("sitio_web")} maxLength={200} placeholder={tipo === "salud" ? "www.tuconsultorio.mx" : "www.tudespacho.mx"} className={INPUT} autoComplete="url" />
         </label>
       </div>
 

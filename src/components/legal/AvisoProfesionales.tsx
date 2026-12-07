@@ -24,7 +24,7 @@ import {
 import { ENFOQUE } from "@/components/legal/enfoque";
 
 // Aviso de privacidad profesionales de cada sub-marca:
-// /abogados/privacidad/profesionales y /contadores/privacidad/profesionales.
+// /abogados, /contadores y /salud /privacidad/profesionales.
 
 export function metadataAvisoProfesionales(tipo: TipoDirectorio): Metadata {
   const c = CONFIG_DIRECTORIO[tipo];
@@ -65,11 +65,12 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
   const c = CONFIG_DIRECTORIO[tipo];
   const s = SUBMARCAS[tipo];
   const e = ENFOQUE[tipo];
+  const salud = tipo === "salud";
 
   const anexo: [string, string, string, string][] = [
     [
       "Registro en el directorio",
-      "Nombre, título, despacho, número de cédula, estado, ciudad, especialidades, modalidad, años de experiencia, descripción, sitio web, teléfono, correo y contraseña (cifrada)",
+      `Nombre, título, ${c.negocio}, número de cédula, estado, ciudad, especialidades, modalidad, años de experiencia, descripción, sitio web, teléfono, correo y contraseña (cifrada)`,
       "Tú",
       "Mientras tu perfil esté activo. Al darte de baja se retira del público de inmediato y lo conservamos bloqueado 5 años para atender aclaraciones o reclamaciones; después se borra",
     ],
@@ -94,10 +95,20 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       "Tú",
       "5 años, por obligación fiscal (Código Fiscal de la Federación)",
     ],
+    ...(salud
+      ? ([
+          [
+            "Expediente clínico (como encargado)",
+            "Datos de identificación y de salud de tus pacientes, notas, recetas, consentimientos y firmas; bitácora de accesos",
+            "Tú y tu equipo",
+            "Mientras tu cuenta esté activa. Tú debes conservarlo al menos 5 años desde el último acto (NOM-004): descárgalo o imprímelo antes de cancelar, porque al eliminarse la cuenta se borra",
+          ],
+        ] as [string, string, string, string][])
+      : []),
     ["Atención y soporte", "Mensajes de correo o WhatsApp y su contenido", "Tú", "Mientras sea necesario para atender tu caso y dar seguimiento"],
     [
       "Prospección",
-      "Nombre, profesión, despacho, ciudad y datos de contacto del despacho",
+      `Nombre, profesión, ${c.negocio}, ciudad y datos de contacto del ${c.negocio}`,
       "Fuentes públicas",
       "2 años desde el último contacto, o antes si nos pides no contactarte (solo conservamos lo mínimo para no volver a hacerlo)",
     ],
@@ -136,6 +147,47 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
         responsable de ellos (sección {n("usos")}.4).
       </p>
       <p>{e.datosDeClientes}</p>
+      {salud && (
+        <>
+          <h3 id="expediente-clinico">Expediente clínico</h3>
+          <p>
+            Los planes de {c.marca} incluyen un expediente clínico para registrar a tus pacientes: ficha de identificación, historia
+            clínica, notas de evolución, interconsulta, referencia y alta, recetas y, desde el plan Profesional, cartas de consentimiento
+            informado. Esos datos son <strong>datos personales sensibles</strong> de tus pacientes. Tú eres el responsable de ellos y del
+            expediente clínico conforme a la LFPDPPP y a la NOM-004-SSA3-2012; LexyonDigital solo los guarda y procesa como encargado
+            para darte el servicio.
+          </p>
+          <ul>
+            <li>
+              Los guardamos en servidores con acceso restringido: solo la plataforma los lee, después de revisar que la persona que entra
+              tiene permiso en tu cuenta. El personal de LexyonDigital no los consulta, salvo que nos lo pidas para darte soporte o que
+              una autoridad competente lo ordene.
+            </li>
+            <li>
+              Cada nota guarda el nombre y la cédula de quien la firma, la fecha y una huella digital del contenido. Las notas no se
+              pueden modificar ni borrar: las correcciones se agregan como nota de aclaración.
+            </li>
+            <li>
+              Registramos quién ve, crea, cambia, imprime o agrega notas a cada expediente. En el plan Empresarial puedes consultar esa
+              bitácora.
+            </li>
+            <li>
+              No usamos los datos de tus pacientes para entrenar modelos de inteligencia artificial, para publicidad ni para ningún fin
+              propio, y no los compartimos con nadie fuera de los proveedores de alojamiento necesarios para guardarlos.
+            </li>
+            <li>
+              La firma de las notas es una firma electrónica simple. Si una norma o una institución te pide firma electrónica avanzada,
+              imprime la nota y fírmala de forma autógrafa.
+            </li>
+          </ul>
+          <p>
+            Como responsable te corresponde informar a tus pacientes con tu propio aviso de privacidad, obtener su consentimiento expreso
+            para tratar sus datos de salud, conservar el expediente al menos 5 años desde el último acto y atender sus solicitudes de
+            acceso. Antes de cancelar tu plan, descarga o imprime los expedientes que debas conservar: cuando la cuenta se elimina (30 días
+            después de cancelar), se borran.
+          </p>
+        </>
+      )}
 
       <T id="obtencion" />
       <h3>Directamente de ti</h3>
@@ -153,8 +205,8 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       </p>
       <h3>Para invitarte a registrarte (prospección)</h3>
       <p>
-        Si todavía no estás en el directorio, podemos obtener tu nombre, profesión, despacho, ciudad y los datos de contacto que tú o tu
-        despacho publican (por ejemplo, {e.prospeccion}) para invitarte a registrarte. En ese primer contacto te diremos de dónde
+        Si todavía no estás en el directorio, podemos obtener tu nombre, profesión, {c.negocio}, ciudad y los datos de contacto que tú o tu{" "}
+        {c.negocio} publican (por ejemplo, {e.prospeccion}) para invitarte a registrarte. En ese primer contacto te diremos de dónde
         obtuvimos tus datos y te daremos a conocer este aviso (artículo 17 de la LFPDPPP). Si nos dices que no te interesa, no volveremos
         a contactarte.
       </p>
@@ -191,7 +243,7 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
         <tbody>
           <tr>
             <td>
-              Nombre, título, despacho, ciudad y estado, especialidades, modalidad de atención, años de experiencia, descripción, sitio
+              Nombre, título, {c.negocio}, ciudad y estado, especialidades, modalidad de atención, años de experiencia, descripción, sitio
               web, la etiqueta &quot;Cédula verificada&quot; y, si la autorizas, tu fotografía
             </td>
             <td>Número de cédula, teléfono, correo, dirección IP y contraseña</td>
@@ -286,8 +338,14 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       </p>
 
       <h3>{n("usos")}.12 Datos sensibles</h3>
+      {salud && (
+        <p>
+          Las solicitudes que te envían las personas desde el directorio pueden mencionar algo de su salud. Quien escribe nos da su
+          consentimiento expreso para hacértelas llegar; al recibirlas, trátalas con la confidencialidad que exige tu profesión.
+        </p>
+      )}
       <p>
-        <strong>No te pedimos datos sensibles</strong> (salud, religión, opiniones políticas, preferencia sexual, origen étnico, entre
+        <strong>No te pedimos datos sensibles tuyos</strong> (salud, religión, opiniones políticas, preferencia sexual, origen étnico, entre
         otros). Te pedimos no incluirlos en tu perfil. Si alguna vez fueran necesarios, te pediríamos tu consentimiento expreso y por
         escrito (artículo 8 de la LFPDPPP).
       </p>

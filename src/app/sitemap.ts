@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { SERVICIOS } from "@/lib/servicios";
 import { SOLUCIONES } from "@/lib/soluciones";
 import { URL_SITIO } from "@/lib/sitio";
-import { CONFIG_DIRECTORIO, perfilesPublicados } from "@/lib/directorio";
+import { CONFIG_DIRECTORIO, TIPOS_DIRECTORIO, perfilesPublicados } from "@/lib/directorio";
 
 // Se regenera cada hora: un post o taller recién publicado entra solo, sin
 // redeploy.
@@ -28,6 +28,8 @@ const PAGINAS_FIJAS: { ruta: string; prioridad: number; frecuencia: MetadataRout
   { ruta: "/abogados/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/contadores/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/contadores/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/salud/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/salud/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/terminos", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/cookies", prioridad: 0.2, frecuencia: "yearly" },
 ];
@@ -59,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   // Directorio: registro y precios siempre; el listado solo cuando ya tiene perfiles
   // (vacío lleva noindex).
-  const directorio = (["legal", "contable"] as const).flatMap((tipo) => {
+  const directorio = TIPOS_DIRECTORIO.flatMap((tipo) => {
     const c = CONFIG_DIRECTORIO[tipo];
     const suyos = perfiles.filter((p) => p.tipo === tipo);
     return [

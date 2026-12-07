@@ -63,7 +63,7 @@ export const PAQUETES: Paquete[] = [
     para: "Para la empresa que automatiza, hace campañas y trabaja en campo.",
     resumen: [
       "10 usuarios y 2 números de WhatsApp",
-      "Agente de IA 24/7: 6,000 respuestas al mes",
+      "Agente de IA 24/7: 5,000 respuestas al mes",
       "Modelos de IA de alta calidad (Claude) para el agente",
       "Calendario con 20 profesionales",
       "CRM con 2,500 contactos",
@@ -103,7 +103,7 @@ export const COMPARATIVA: Grupo[] = [
   {
     titulo: "Agente de inteligencia artificial",
     filas: [
-      { concepto: "Respuestas del agente al mes", valores: ["300", "500", "6,000"] },
+      { concepto: "Respuestas del agente al mes", valores: ["300", "500", "5,000"] },
       { concepto: "Modelo de IA incluido", valores: ["Económico", "Económico", "Económico y alta calidad (Claude)"] },
       { concepto: "Modelo avanzado (Qwen Plus)", valores: ["Complemento", "Complemento", "Incluido"] },
       { concepto: "Base de conocimiento (PDF y sitio web)", valores: ["1 fuente", "3 fuentes", "10 fuentes"] },

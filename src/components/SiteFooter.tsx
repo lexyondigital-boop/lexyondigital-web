@@ -45,6 +45,11 @@ export function SiteFooter() {
                 Directorio de contadores
               </Link>
             </li>
+            <li>
+              <Link href="/salud" className="hover:text-[var(--color-texto)]">
+                Directorio de salud
+              </Link>
+            </li>
             <li>contacto@lexyondigital.com.mx</li>
             <li>
               <a href={`tel:${TELEFONO_E164}`} className="hover:text-[var(--color-texto)]">

@@ -2,7 +2,8 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Tema = "negro" | "tornasol-oscuro" | "tornasol-claro";
+// "salud-claro" es solo de LexyonSalud (tema fijo de /salud, sin selector).
+export type Tema = "negro" | "tornasol-oscuro" | "tornasol-claro" | "salud-claro";
 
 const STORAGE_KEY = "lexyon-theme";
 // Ciruela es el tema con el que se abre la web la primera vez (sin elección guardada).
