@@ -56,8 +56,8 @@ function preguntas(tipo: TipoDirectorio) {
     ...(tipo === "salud"
       ? [
           {
-            p: "¿El expediente clínico cumple la NOM-004?",
-            r: "Sigue su estructura: ficha de identificación, historia clínica, notas de evolución, interconsulta, referencia y alta, recetas con tus datos y cédula, y consentimiento informado (desde Profesional). Las notas no se pueden modificar: las correcciones van en una nota de aclaración. Tú eres responsable del expediente y de conservarlo al menos 5 años.",
+            p: "¿El expediente clínico está certificado?",
+            r: "Todavía no. Está organizado según la estructura de la NOM-004-SSA3-2012: ficha de identificación, historia clínica, notas de evolución, interconsulta, referencia y alta, recetas con tus datos y cédula, y consentimiento informado (desde Profesional). Las notas no se pueden modificar: las correcciones van en una nota de aclaración. Aún no cuenta con certificación como sistema de expediente clínico electrónico (NOM-024-SSA3-2012) ni con firma electrónica avanzada: las notas se firman con firma electrónica simple. Tú eres responsable del expediente y de conservarlo al menos 5 años.",
           },
         ]
       : []),
@@ -95,7 +95,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       texto: "Para el consultorio que atiende y agenda por WhatsApp y lleva sus expedientes en orden.",
       items: [
         "Todo lo del plan Directorio",
-        "Expediente clínico NOM-004: historia clínica, notas de evolución y recetas",
+        "Expediente clínico según la NOM-004: historia clínica, notas de evolución y recetas",
         "Notas firmadas que no se pueden modificar y resguardo de 5 años",
         "Agenda de citas con recordatorios",
         "Asistente con IA en WhatsApp (300 respuestas al mes)",

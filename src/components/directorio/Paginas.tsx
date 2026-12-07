@@ -442,7 +442,7 @@ export async function PaginaRegistro({ tipo, searchParams }: { tipo: TipoDirecto
             <>
               <h2 className="font-semibold text-[var(--color-texto)]">Expediente clínico y agenda en un solo lugar</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">
-                Desde Esencial ($289 al mes con IVA): expediente clínico conforme a la NOM-004 con historia clínica, notas y recetas, agenda de
+                Desde Esencial ($289 al mes con IVA): expediente clínico organizado según la NOM-004 (sin certificación NOM-024 por ahora) con historia clínica, notas y recetas, agenda de
                 citas con recordatorios y un asistente con IA que atiende tu WhatsApp. Profesional suma consentimiento informado; Empresarial,
                 bitácora de accesos.
               </p>

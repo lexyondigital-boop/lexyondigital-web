@@ -300,6 +300,11 @@ export default function TerminosPage() {
           medida). Es una herramienta de registro: no diagnostica, no prescribe ni sustituye tu criterio profesional.
         </li>
         <li>
+          LexyonDigital no cuenta por ahora con certificación del sistema como expediente clínico electrónico conforme a
+          la NOM-024-SSA3-2012. Si tu institución o tu práctica la exigen, verifica que esta herramienta sea suficiente
+          para tu caso.
+        </li>
+        <li>
           Tú eres responsable del contenido del expediente, de su veracidad, de la confidencialidad de la información de
           tus pacientes, de obtener su consentimiento y de conservar el expediente al menos 5 años desde el último acto,
           como lo pide la norma. LexyonDigital lo guarda como encargado del tratamiento (ver el{" "}
