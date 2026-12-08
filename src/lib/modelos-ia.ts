@@ -15,7 +15,7 @@ export type ModeloIa = {
   unidad: string;
 };
 
-export const ETIQUETA_NIVEL: Record<NivelModelo, string> = { economico: "Económico", medio: "Medio", alto: "Alto" };
+export const ETIQUETA_NIVEL: Record<NivelModelo, string> = { economico: "Estándar", medio: "Avanzado", alto: "Premium" };
 export const ETIQUETA_CALIDAD: Record<number, string> = { 2: "Básica", 3: "Buena", 4: "Muy buena", 5: "Excelente" };
 
 export const MODELOS_IA: ModeloIa[] = [
@@ -188,7 +188,7 @@ export const MODELOS_IA: ModeloIa[] = [
     "tipo": "imagen",
     "modelo": "Wan 2.6 Imagen",
     "proveedor": "Alibaba (Qwen / Wan)",
-    "uso": "Económico, fotos realistas e ilustraciones",
+    "uso": "Rápido, fotos realistas e ilustraciones",
     "nivel": "economico",
     "calidad": 3,
     "precio": 0.051,

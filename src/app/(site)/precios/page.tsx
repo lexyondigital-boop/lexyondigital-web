@@ -150,7 +150,7 @@ export default function PreciosPage() {
             ))}
           </ul>
           <p className="mt-2 text-xs text-[var(--color-texto-mute)]">
-            Con los créditos de LexyonDigital el agente usa un modelo económico; Empresarial y el complemento Modelo avanzado
+            Con los créditos de LexyonDigital el agente usa la IA Estándar; Empresarial y el complemento Modelo avanzado
             activan Qwen Plus o Terra (cada respuesta cuenta por 4 en tu bolsa). Con tu propia API puedes usar cualquier modelo.
           </p>
         </div>
@@ -198,7 +198,7 @@ export default function PreciosPage() {
           llaves y cada uso se descuenta de tu saldo con estos precios (costo del proveedor + 70 %, IVA incluido).{" "}
           <strong>Con tus propias APIs</strong> conectas tus llaves de cada proveedor y le pagas directo; lo que no
           conectes se cobra de tu saldo. Cada plan incluye una bolsa mensual de respuestas del agente: un modelo
-          económico gasta 1 respuesta de la bolsa, uno medio 4 y uno alto 10.
+          Estándar gasta 1 respuesta de la bolsa, uno Avanzado 4 y uno Premium 10.
         </p>
         {(["texto", "imagen", "video"] as const).map((tipo) => (
           <div key={tipo} className="mt-6">
