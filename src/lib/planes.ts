@@ -64,7 +64,7 @@ export const PAQUETES: Paquete[] = [
     resumen: [
       "10 usuarios y 2 números de WhatsApp",
       "Agente de IA 24/7: 5,000 respuestas al mes",
-      "Modelos de IA de alta calidad (Claude) para el agente",
+      "Modelo avanzado de IA para el agente (Qwen Plus o Terra)",
       "Calendario con 20 profesionales",
       "CRM con 2,500 contactos",
       "50 automatizaciones activas y webhooks",
@@ -104,8 +104,8 @@ export const COMPARATIVA: Grupo[] = [
     titulo: "Agente de inteligencia artificial",
     filas: [
       { concepto: "Respuestas del agente al mes", valores: ["300", "500", "5,000"] },
-      { concepto: "Modelo de IA incluido", valores: ["Económico", "Económico", "Económico y alta calidad (Claude)"] },
-      { concepto: "Modelo avanzado (Qwen Plus)", valores: ["Complemento", "Complemento", "Incluido"] },
+      { concepto: "Modelo de IA incluido", valores: ["Económico", "Económico", "Económico y avanzado"] },
+      { concepto: "Modelo avanzado (Qwen Plus o Terra)", valores: ["Complemento", "Complemento", "Incluido"] },
       { concepto: "Base de conocimiento (PDF y sitio web)", valores: ["1 fuente", "3 fuentes", "10 fuentes"] },
       { concepto: "Agenda, reagenda y cancela citas", valores: [true, true, true] },
     ],
@@ -159,8 +159,8 @@ export const EXTRAS: { concepto: string; precio: string }[] = [
   { concepto: "Usuario adicional", precio: "$149 al mes" },
   { concepto: "1,000 contactos adicionales", precio: "$114 al mes" },
   { concepto: "Número de WhatsApp adicional", precio: "$230 al mes" },
-  { concepto: "1,000 respuestas adicionales del agente de IA", precio: "$91 al mes" },
-  { concepto: "Modelo avanzado del agente (Qwen Plus): respuestas más completas", precio: "$100 al mes" },
+  { concepto: "1,000 respuestas adicionales del agente de IA", precio: "$199 al mes" },
+  { concepto: "Modelo avanzado del agente (Qwen Plus o Terra): respuestas más completas", precio: "$100 al mes" },
 ];
 
 // Lo que tiene costo variable se paga con saldo prepago en dólares: el
