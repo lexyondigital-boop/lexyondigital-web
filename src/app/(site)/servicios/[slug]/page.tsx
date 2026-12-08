@@ -6,7 +6,7 @@ import { metadataPagina } from "@/lib/metadata-pagina";
 import { NOMBRE_SITIO, URL_SITIO, URL_WHATSAPP } from "@/lib/sitio";
 
 // Servicios con página propia en (landing)/servicios.
-const CON_LANDING = ["automatizacion-agentes-ia", "capacitacion-marketing-digital"];
+const CON_LANDING = ["automatizacion-agentes-ia", "capacitacion-marketing-digital", "paginas-web-seo"];
 
 export function generateStaticParams() {
   return SERVICIOS.filter((s) => !CON_LANDING.includes(s.slug)).map((s) => ({ slug: s.slug }));

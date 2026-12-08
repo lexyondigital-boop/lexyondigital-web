@@ -12,13 +12,15 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="7 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="8 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong> (&quot;LexyonDigital&quot;, &quot;nosotros&quot;),
-        accesible en app.lexyondigital.com.mx. Al registrarte o usar la plataforma, aceptas estos términos.
-        Si no estás de acuerdo, no debes usar el servicio.
+        accesible en app.lexyondigital.com.mx, y los servicios de diseño de páginas web que ofrecemos en
+        www.lexyondigital.com.mx (sección 4.1). Al registrarte, contratar o usar nuestros servicios, aceptas estos
+        términos. Si no estás de acuerdo, no debes usarlos. Nuestros datos de contacto, domicilio y RFC están en la
+        sección 17.
       </p>
 
       <h2>2. Descripción del servicio</h2>
@@ -95,10 +97,16 @@ export default function TerminosPage() {
       </p>
       <p>
         La suscripción se paga por adelantado, mensual o anualmente según la modalidad elegida, y se renueva
-        al término de cada periodo mientras no la canceles. No hay plazo forzoso: puedes cambiar de plan o
-        cancelar en cualquier momento, y el cambio aplica a partir del siguiente periodo de facturación, salvo
-        que acordemos otra cosa. Los periodos ya pagados no son reembolsables, salvo que la ley aplicable
-        disponga lo contrario.
+        automáticamente al término de cada periodo con el mismo método de pago mientras no la canceles. La fecha
+        de renovación y el monto se ven en todo momento en Mi plan. Los planes de la plataforma no tienen plazo
+        forzoso (el plan Todo en uno de páginas web sí tiene plazo; ver sección 4.1): puedes cambiar de plan o
+        cancelar en cualquier momento desde Mi plan o escribiendo a{" "}
+        <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>, sin penalización, y
+        el cambio aplica a partir del siguiente periodo de facturación. Al cancelar conservas el acceso hasta el
+        fin del periodo pagado. Los periodos ya pagados no se reembolsan por cancelar a mitad de periodo; si el
+        servicio no se presta o se interrumpe por causas que nos sean imputables, te reembolsamos o bonificamos
+        la parte proporcional, además de la bonificación que corresponda conforme a la Ley Federal de
+        Protección al Consumidor.
       </p>
       <p>
         Al alcanzar un límite de tu plan, lo que ya tienes sigue funcionando, pero no podrás crear más
@@ -110,9 +118,80 @@ export default function TerminosPage() {
       <p>
         El servicio de implementación (conexión con Meta, configuración del agente, plantillas y flujos) es
         opcional, se cobra en un solo pago y no forma parte de la suscripción mensual. Podemos modificar los
-        precios con al menos 30 días de aviso previo; el nuevo precio aplica a partir del siguiente periodo de
-        facturación.
+        precios con al menos 30 días naturales de aviso previo por correo electrónico y dentro de la plataforma; el
+        nuevo precio aplica a partir del siguiente periodo de facturación y nunca a periodos ya pagados. Si no
+        estás de acuerdo, puedes cancelar antes de que aplique, sin penalización. Te entregamos factura (CFDI)
+        de cada pago cuando nos proporcionas tus datos fiscales.
       </p>
+
+      <h3 id="paginas-web">4.1 Páginas web</h3>
+      <p>
+        Diseñamos páginas web en tres tamaños: <strong>Landing</strong> (una sección, 2 rondas de cambios),{" "}
+        <strong>Sitio Negocio</strong> (hasta 5 secciones, 3 rondas de cambios, blog y SEO básico) y{" "}
+        <strong>Sitio Pro</strong> (hasta 10 secciones, 3 rondas de cambios, agenda, catálogo y pagos en línea).
+        Todos incluyen 3 propuestas de diseño para elegir, adaptación a celular, botón de WhatsApp, formulario de
+        contacto, y dominio y hosting durante el primer año. Lo que incluye cada tamaño y sus precios vigentes están
+        en la <Link href="/servicios/paginas-web-seo">página de páginas web</Link>, que forma parte de estos
+        términos. Todos los precios están en pesos mexicanos e incluyen IVA.
+      </p>
+      <ul>
+        <li>
+          <strong>Todo en uno.</strong> La página más el plan Esencial de la plataforma (agente de IA con 300
+          respuestas al mes, agenda, pipeline y contactos), sin pago inicial. Se contrata por un plazo de{" "}
+          <strong>12 meses</strong>, pagando el año en una sola exhibición o en 12 mensualidades con cargo
+          automático a tu tarjeta. Si lo terminas antes de los 12 meses, pagas solo la diferencia entre lo que ya
+          pagaste y el precio de contado de la página del mismo tamaño en Pago único, y la página es tuya; si ya
+          pagaste esa cantidad o más, no pagas nada adicional. Al cumplir los 12 meses pagados, la página es tuya y
+          puedes seguir con la plataforma mes a mes o cancelarla.
+        </li>
+        <li>
+          <strong>Pago único.</strong> Pagas la página una vez: de contado, en 12 pagos mensuales con cargo
+          automático a tu tarjeta, o a 3 o 6 meses con tarjeta de crédito de bancos participantes. Los pagos a 3 y 6
+          meses tienen un precio total mayor que el de contado, que se muestra antes de pagar; no son una promoción
+          de meses sin intereses. La página es tuya cuando se liquida el precio total. Desde el segundo año, el
+          dominio y el hosting se renuevan por $1,190 al año; te avisamos por correo al menos 30 días antes.
+        </li>
+      </ul>
+      <p>
+        <strong>Proceso y entrega.</strong> Al contratar te pedimos la información de tu negocio (textos, logotipo,
+        fotografías, servicios y datos de contacto). Con ella te presentamos 3 propuestas, eliges una y haces tus
+        cambios dentro de las rondas incluidas; cada ronda reúne en una sola lista los cambios que nos pides. Te
+        informamos por escrito el plazo estimado de entrega al recibir tu información completa. Si pasan 30 días
+        naturales sin que nos entregues la información o tus comentarios, pausamos el proyecto hasta que lo hagas,
+        sin que eso cambie el precio ni los plazos de pago. Los cambios fuera de las rondas incluidas cuestan $290
+        cada uno (o los paquetes publicados).
+      </p>
+      <p>
+        <strong>Lo que no incluye.</strong> No garantizamos un lugar específico en los resultados de Google ni un
+        número de visitas o ventas: el SEO básico prepara la página para que Google la entienda, pero el
+        posicionamiento depende de factores que no controlamos. No incluye la redacción de textos largos,
+        fotografías de bancos de imágenes de pago, anuncios ni el costo de pasarelas de pago de terceros.
+      </p>
+      <p>
+        <strong>Tu contenido.</strong> Eres responsable de tener los derechos sobre los textos, imágenes, marcas y
+        datos que nos entregas y de que tu página cumpla con las leyes que aplican a tu negocio (por ejemplo, tener
+        tu propio aviso de privacidad). El dominio se registra a tu nombre. Mientras la página no sea tuya, la
+        hospedamos y administramos nosotros; cuando sea tuya, te entregamos sus archivos y los accesos del dominio
+        si los pides.
+      </p>
+      <p>
+        <strong>Garantía.</strong> Durante los 90 días naturales siguientes a la publicación corregimos sin costo
+        las fallas de funcionamiento que nos sean imputables (por ejemplo, enlaces o formularios que no funcionan, o
+        secciones que no se ven bien en celular). La garantía no cubre cambios de contenido ni de diseño, ni fallas
+        causadas por cambios hechos por ti o por terceros.
+      </p>
+      <p>
+        <strong>Derecho de revocación.</strong> Puedes revocar la contratación de una página web dentro de los 5
+        días hábiles siguientes a la contratación, sin responsabilidad alguna, escribiendo a{" "}
+        <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>. Te devolvemos el total
+        pagado al mismo medio de pago dentro de los 5 días hábiles siguientes a tu aviso.
+      </p>
+      <p>
+        <strong>Pagos mensuales no cubiertos.</strong> Si un cargo mensual no pasa, te avisamos y lo reintentamos.
+        Si pasan 30 días naturales sin pago, podemos suspender la publicación de la página y el plan de la
+        plataforma hasta que regularices tu pago; la información no se borra durante los siguientes 30 días.
+      </p>
+
 
       <h2>5. Mensajes de WhatsApp: cargos de Meta</h2>
       <p>
@@ -144,8 +223,9 @@ export default function TerminosPage() {
         funciones se bloquean hasta que recargues.
       </p>
       <p>
-        Las recargas de saldo <strong>no son reembolsables</strong>, salvo que la ley aplicable disponga lo
-        contrario. Un administrador de tu cuenta elige, dentro de la plataforma, cómo usar la inteligencia
+        Las recargas de saldo <strong>no son reembolsables</strong> en efectivo, salvo que la ley aplicable
+        disponga lo contrario o que el saldo no se pueda usar por causas que nos sean imputables; el saldo no
+        vence mientras tu cuenta esté activa. Un administrador de tu cuenta elige, dentro de la plataforma, cómo usar la inteligencia
         artificial: <strong>con los créditos de LexyonDigital</strong> (usamos nuestras credenciales y cada uso se
         descuenta de tu saldo según la tarifa del modelo, publicada en la <a href="/precios">página de precios</a>;
         al elegir esta opción aceptas estos términos y esas tarifas) o <strong>con sus propias credenciales</strong>{" "}
@@ -410,8 +490,10 @@ export default function TerminosPage() {
       <p>
         En la máxima medida permitida por la ley aplicable, LexyonDigital no será responsable por daños
         indirectos, incidentales o consecuentes derivados del uso o la imposibilidad de uso de la plataforma,
-        incluyendo pérdida de datos, de ingresos o de oportunidades de negocio, salvo en los casos en que la
-        ley no permita limitar dicha responsabilidad.
+        incluyendo pérdida de ingresos o de oportunidades de negocio, salvo en los casos en que la ley no
+        permita limitar dicha responsabilidad. Esta sección no limita nuestra responsabilidad por dolo o
+        negligencia que nos sean imputables, ni los derechos que te otorga la Ley Federal de Protección al
+        Consumidor.
       </p>
 
       <h2>14. Cancelación y eliminación de datos</h2>
@@ -429,21 +511,29 @@ export default function TerminosPage() {
 
       <h2>15. Ley aplicable y jurisdicción</h2>
       <p>
-        Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia,
-        las partes se someten a los tribunales competentes de la ciudad de Mérida, Yucatán, renunciando a
-        cualquier otro fuero que pudiera corresponderles.
+        Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Antes de cualquier trámite, te
+        pedimos escribirnos a <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>:
+        respondemos tu queja en un máximo de 5 días hábiles. Si eres consumidor, puedes acudir en cualquier
+        momento a la Procuraduría Federal del Consumidor (Profeco), que es competente en la vía administrativa
+        para resolver cualquier controversia. En la vía judicial, las partes se someten a los tribunales
+        competentes de Mérida, Yucatán, sin perjuicio de los derechos que la ley otorga al consumidor.
       </p>
 
       <h2>16. Modificaciones a estos términos</h2>
       <p>
-        Podemos actualizar estos Términos y Condiciones. Publicaremos los cambios en esta misma página con
-        la fecha de última actualización; el uso continuado de la plataforma después de un cambio implica tu
-        aceptación de los nuevos términos.
+        Podemos actualizar estos Términos y Condiciones. Publicaremos los cambios en esta misma página con la
+        fecha de última actualización y, si el cambio afecta tus derechos, tus obligaciones o el precio, te
+        avisaremos por correo y dentro de la plataforma con al menos 30 días naturales de anticipación. Si no estás
+        de acuerdo, puedes cancelar antes de que el cambio aplique, sin penalización. Los cambios no se aplican a
+        periodos ni servicios ya pagados.
       </p>
 
       <h2>17. Contacto</h2>
       <p>
-        Para cualquier duda sobre estos términos: <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>.
+        <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC CON260325H62, con domicilio en Calle 127 número 624,
+        Fraccionamiento Los Héroes, Mérida, Yucatán, C.P. 97306. Dudas, aclaraciones, quejas y cancelaciones:{" "}
+        <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a> o por WhatsApp al +52 1 922
+        155 9728.
       </p>
     </LegalLayout>
   );
