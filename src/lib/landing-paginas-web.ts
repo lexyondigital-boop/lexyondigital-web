@@ -80,7 +80,7 @@ export const PLANES_PAGO_UNICO: PlanPagina[] = [
 // equipo solo revisa y publica). Sin plataforma y sin dominio, para que no
 // compita con Landing y Sitio Negocio. Comisión fija: $100 y $200. Ver la hoja de
 // precios (pestaña Páginas web) y la sección 4.1 de los Términos.
-const EXPRESS_COMUN = ["1 propuesta de diseño", "1 ronda de cambios", "Botón de WhatsApp y formulario de contacto", "Adaptado a celular", "Hosting el primer año", "La página es tuya"];
+const EXPRESS_COMUN = ["2 propuestas de diseño para elegir", "1 ronda de cambios", "Botón de WhatsApp y formulario de contacto", "Adaptado a celular", "Hosting el primer año", "La página es tuya"];
 const EXPRESS_NO_INCLUYE = "No incluye dominio, diseño a la medida ni agente de IA";
 
 export const PLANES_EXPRESS: PlanPagina[] = [
