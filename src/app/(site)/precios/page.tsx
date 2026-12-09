@@ -88,11 +88,11 @@ export default function PreciosPage() {
       <aside className={`${TARJETA} mt-8 border-l-4 p-5`} style={{ borderLeftColor: "var(--color-aviso)" }}>
         <h2 className="font-semibold text-[var(--color-texto)]">Los mensajes de WhatsApp los cobra Meta por separado</h2>
         <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
-          Ningún plan incluye el costo de los mensajes de plantilla de WhatsApp, que son los que tú envías primero:
-          campañas, recordatorios y avisos. Meta los cobra directamente a la tarjeta que registras en tu cuenta de
-          WhatsApp Business, con su tarifa vigente para México (como referencia, alrededor de USD 0.04 por mensaje de
-          marketing y USD 0.01 por mensaje de utilidad). Contestarle a un cliente dentro de las 24 horas desde su último
-          mensaje no tiene costo de Meta. LexyonDigital no cobra ni factura estos cargos.
+          Ningún plan incluye el costo de los mensajes de WhatsApp. Meta los cobra directamente a la tarjeta que
+          registras en tu cuenta de WhatsApp Business, con su tarifa vigente para México. Como referencia a diciembre
+          de 2026, antes de impuestos: las respuestas a quien te escribe (incluidas las del agente de IA) son gratis
+          hasta 1,000 al mes por número y después cuestan $0.16 cada una; los recordatorios y avisos, $0.16; las
+          campañas y promociones, $0.73. LexyonDigital no cobra ni factura estos cargos.
         </p>
       </aside>
 
@@ -280,7 +280,7 @@ export default function PreciosPage() {
           <div>
             <dt className="font-semibold text-[var(--color-texto)]">¿Por qué Meta cobra aparte los mensajes?</dt>
             <dd className="mt-1 text-[var(--color-texto-mute)]">
-              Meta (la empresa dueña de WhatsApp) cobra cada mensaje de plantilla según su tarifa. Pagarlo directo
+              Meta (la empresa dueña de WhatsApp) cobra los mensajes según su tarifa. Pagarlo directo
               con tu tarjeta te da la tarifa oficial sin recargos de intermediarios, y la puedes revisar en tu cuenta
               de WhatsApp Business.
             </dd>

@@ -93,13 +93,15 @@ export default function TerminosPage() {
         módulos incluidos), así como los precios de los extras y complementos y las tarifas del saldo
         prepago, son los
         publicados en nuestra <a href="/precios">página de precios</a>, que forma parte de estos términos. Si
-        contrataste condiciones especiales por escrito con LexyonDigital, prevalecen esas condiciones.
+        contrataste condiciones especiales por escrito con LexyonDigital, prevalecen esas condiciones. Ningún vendedor,
+        comisionista o distribuidor puede ofrecerte precios, descuentos o condiciones distintas a las publicadas o a
+        las que LexyonDigital te confirme por escrito.
       </p>
       <p>
         La suscripción se paga por adelantado, mensual o anualmente según la modalidad elegida, y se renueva
         automáticamente al término de cada periodo con el mismo método de pago mientras no la canceles. La fecha
         de renovación y el monto se ven en todo momento en Mi plan. Los planes de la plataforma no tienen plazo
-        forzoso (el plan Todo en uno de páginas web sí tiene plazo; ver sección 4.1): puedes cambiar de plan o
+        forzoso (los planes Todo en uno de páginas web y Landing Express en 12 pagos sí tienen plazo; ver sección 4.1): puedes cambiar de plan o
         cancelar en cualquier momento desde Mi plan o escribiendo a{" "}
         <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>, sin penalización, y
         el cambio aplica a partir del siguiente periodo de facturación. Al cancelar conservas el acceso hasta el
@@ -126,61 +128,72 @@ export default function TerminosPage() {
 
       <h3 id="paginas-web">4.1 Páginas web</h3>
       <p>
-        Diseñamos páginas web en tres tamaños: <strong>Landing</strong> (una sección, 2 rondas de cambios),{" "}
-        <strong>Sitio Negocio</strong> (hasta 5 secciones, 3 rondas de cambios, blog y SEO básico) y{" "}
-        <strong>Sitio Pro</strong> (hasta 10 secciones, 3 rondas de cambios, agenda, catálogo y pagos en línea).
-        Estos tres incluyen 3 propuestas de diseño para elegir, adaptación a celular, botón de WhatsApp, formulario
-        de contacto, y dominio y hosting durante el primer año. También ofrecemos las páginas{" "}
-        <strong>Express</strong>, descritas abajo. Lo que incluye cada tamaño y sus precios vigentes están
-        en la <Link href="/servicios/paginas-web-seo">página de páginas web</Link>, que forma parte de estos
-        términos. Todos los precios están en pesos mexicanos e incluyen IVA.
+        Ofrecemos tres planes de páginas web y proyectos a la medida. Todos incluyen adaptación a celular, botón de
+        WhatsApp, formulario de contacto, y dominio y hosting durante el primer año. Lo que incluye cada plan y sus
+        precios vigentes están en la <Link href="/servicios/paginas-web-seo">página de páginas web</Link>, que forma
+        parte de estos términos. Todos los precios están en pesos mexicanos e incluyen IVA.
       </p>
       <ul>
         <li>
-          <strong>Todo en uno.</strong> La página más el plan Esencial de la plataforma (agente de IA con 300
-          respuestas al mes, agenda, pipeline y contactos), sin pago inicial. Se contrata por un plazo de{" "}
-          <strong>12 meses</strong>, pagando el año en una sola exhibición o en 12 mensualidades con cargo
-          automático a tu tarjeta. Si lo terminas antes de los 12 meses, pagas solo la diferencia entre lo que ya
-          pagaste y el precio de contado de la página del mismo tamaño en Pago único, y la página es tuya; si ya
-          pagaste esa cantidad o más, no pagas nada adicional. Al cumplir los 12 meses pagados, la página es tuya y
-          puedes seguir con la plataforma mes a mes o cancelarla.
+          <strong>Landing Express</strong> ($1,599 de contado, o 12 pagos mensuales de $199 con cargo automático a tu
+          tarjeta, total $2,388). Página de una sección hecha a partir de una plantilla de tu giro que nuestro equipo
+          adapta con inteligencia artificial, sin diseño a la medida: incluye 2 propuestas de diseño para elegir y 2
+          rondas de cambios. No incluye blog, SEO, agente de IA ni la plataforma; puedes sumar el plan Esencial cuando
+          quieras. Los 12 pagos tienen un precio total mayor que el de contado; no son meses sin intereses. La página
+          es tuya cuando terminas de pagar $1,599 de contado o los 12 pagos; si pagas en mensualidades y quieres
+          liquidar antes, pagas lo que falte para llegar a $1,599 (si ya pagaste esa cantidad o más, no pagas nada
+          adicional). Desde el segundo año, el dominio y el hosting se renuevan por $790 al año.
         </li>
         <li>
-          <strong>Pago único.</strong> Pagas la página una vez: de contado, en 12 pagos mensuales con cargo
-          automático a tu tarjeta, o a 3 o 6 meses con tarjeta de crédito de bancos participantes. Los pagos a 3 y 6
-          meses tienen un precio total mayor que el de contado, que se muestra antes de pagar; no son una promoción
-          de meses sin intereses. La página es tuya cuando se liquida el precio total. Desde el segundo año, el
-          dominio y el hosting se renuevan por $1,190 al año; te avisamos por correo al menos 30 días antes.
+          <strong>Landing Todo en uno</strong> ($5,799 al año en un solo pago, o $499 al mes durante 12 meses, total
+          $5,988) y <strong>Sitio Negocio Todo en uno</strong> ($8,990 al año en un solo pago, o $779 al mes durante 12
+          meses, total $9,348). La página la hace un diseñador, con 3 propuestas de diseño para elegir: Landing es de
+          una sección con 2 rondas de cambios, y Sitio Negocio de hasta 5 secciones con 3 rondas de cambios, blog y SEO
+          básico. Ambos incluyen, durante los 12 meses, el plan Esencial de la plataforma (agente de IA en WhatsApp con
+          300 respuestas al mes, agenda, pipeline y 300 contactos). Se contratan por un plazo forzoso de{" "}
+          <strong>12 meses</strong>. Si terminas antes, pagas solo la diferencia entre lo que ya pagaste y el precio
+          anual de tu plan, y la página es tuya; si ya pagaste esa cantidad o más, no pagas nada adicional. Al cumplir
+          los 12 meses pagados la página es tuya y eliges: seguir con dominio, hosting y el plan Esencial por $289 al
+          mes, sin plazo forzoso; mantener solo el dominio y el hosting por $790 al año; o llevarte la página, y te
+          entregamos sus archivos y los accesos del dominio.
         </li>
         <li>
-          <strong>Express.</strong> <strong>Landing Express</strong> (una sección, $899) y{" "}
-          <strong>Sitio Express</strong> (hasta 5 secciones, $1,499), de contado. Se hacen a partir de una plantilla
-          de tu giro adaptada con inteligencia artificial, sin diseño a la medida: incluyen 2 propuestas de diseño
-          para elegir, 1 ronda de cambios, adaptación a celular, botón de WhatsApp, formulario de contacto y
-          hosting durante el primer año. No incluyen dominio, blog, SEO ni la plataforma; puedes conectar un
-          dominio tuyo o contratarlo aparte. Las entregamos en 3 días hábiles (Landing Express) o 5 días hábiles
-          (Sitio Express) después de recibir tu información completa. La página es tuya desde que la pagas. Desde
-          el segundo año el hosting se renueva por $490 al año; te avisamos por correo al menos 30 días antes, y si
-          no lo renuevas dejamos de publicarla y te entregamos sus archivos si los pides. Si dentro de los 12
-          meses siguientes contratas una Landing o un Sitio Negocio, te tomamos a cuenta lo que pagaste por la
-          página Express.
+          <strong>Proyectos a la medida</strong> (Sitio Pro de más de 5 secciones, tiendas en línea, catálogos,
+          agenda o pagos en línea, entre otros). Se cotizan por escrito antes de contratar; la cotización indica
+          precio total, lo que incluye, rondas de cambios, plazo de entrega y condiciones de renovación, y forma parte
+          de estos términos.
         </li>
       </ul>
       <p>
+        Cualquier renovación de dominio, hosting o plataforma te la avisamos por correo al menos 30 días naturales
+        antes de cobrarla, con su precio; si no la quieres, puedes cancelarla antes sin costo. Si no renuevas el
+        dominio y el hosting, dejamos de publicar la página y te entregamos sus archivos si los pides.
+      </p>
+      <p>
+        <strong>Promoción por tiempo limitado.</strong> En los planes Landing Express, Landing Todo en uno y Sitio
+        Negocio Todo en uno contratados hasta el 31 de enero de 2027, conectamos sin costo tu dominio (el incluido o
+        uno que ya tengas) y configuramos Google Analytics en tu página. Necesitamos acceso a tu dominio y a una
+        cuenta de Google a tu nombre. La promoción no es canjeable por dinero ni por descuentos y no aplica a
+        proyectos a la medida, salvo que la cotización lo diga.
+      </p>
+      <p>
         <strong>Proceso y entrega.</strong> Al contratar te pedimos la información de tu negocio (textos, logotipo,
-        fotografías, servicios y datos de contacto). Con ella te presentamos las propuestas incluidas en tu plan, eliges una y haces tus
-        cambios dentro de las rondas incluidas; cada ronda reúne en una sola lista los cambios que nos pides. Te
-        informamos por escrito el plazo estimado de entrega al recibir tu información completa (en las páginas
-        Express, el plazo es el indicado arriba). Si pasan 30 días
-        naturales sin que nos entregues la información o tus comentarios, pausamos el proyecto hasta que lo hagas,
-        sin que eso cambie el precio ni los plazos de pago. Los cambios fuera de las rondas incluidas cuestan $290
-        cada uno (o los paquetes publicados).
+        fotografías, servicios y datos de contacto). Con ella te presentamos las propuestas incluidas en tu plan,
+        eliges una y haces tus cambios dentro de las rondas incluidas; cada ronda reúne en una sola lista los cambios
+        que nos pides. Entregamos la página publicada en un plazo <strong>máximo de 10 días hábiles</strong> contados
+        desde que recibimos tu información completa; el tiempo que tardes en elegir una propuesta o en mandarnos tus
+        cambios no cuenta dentro de ese plazo. Si no cumplimos el plazo por causas que nos sean imputables, puedes
+        cancelar y te devolvemos lo que hayas pagado. Si pasan 30
+        días naturales sin que nos entregues la información o tus comentarios, pausamos el proyecto hasta que lo
+        hagas, sin que eso cambie el precio ni los plazos de pago. Los cambios fuera de las rondas incluidas cuestan
+        $290 cada uno (o los paquetes publicados).
       </p>
       <p>
         <strong>Lo que no incluye.</strong> No garantizamos un lugar específico en los resultados de Google ni un
         número de visitas o ventas: el SEO básico prepara la página para que Google la entienda, pero el
         posicionamiento depende de factores que no controlamos. No incluye la redacción de textos largos,
-        fotografías de bancos de imágenes de pago, anuncios ni el costo de pasarelas de pago de terceros.
+        fotografías de bancos de imágenes de pago, anuncios, el costo de pasarelas de pago de terceros ni los mensajes
+        de WhatsApp, que cobra Meta (sección 5).
       </p>
       <p>
         <strong>Tu contenido.</strong> Eres responsable de tener los derechos sobre los textos, imágenes, marcas y
@@ -202,20 +215,23 @@ export default function TerminosPage() {
         pagado al mismo medio de pago dentro de los 5 días hábiles siguientes a tu aviso.
       </p>
       <p>
-        <strong>Pagos mensuales no cubiertos.</strong> Si un cargo mensual no pasa, te avisamos y lo reintentamos.
-        Si pasan 30 días naturales sin pago, podemos suspender la publicación de la página y el plan de la
-        plataforma hasta que regularices tu pago; la información no se borra durante los siguientes 30 días.
+        <strong>Pagos mensuales no cubiertos.</strong> En los planes con mensualidades (Landing Express en 12 pagos y
+        Todo en uno mes a mes), si un cargo no pasa te avisamos y lo reintentamos. Si pasan 30 días naturales sin
+        pago, podemos suspender la publicación de la página y el plan de la plataforma hasta que regularices tu pago;
+        la información no se borra durante los siguientes 30 días.
       </p>
 
 
       <h2>5. Mensajes de WhatsApp: cargos de Meta</h2>
       <p>
-        <strong>El costo de los mensajes de WhatsApp no está incluido en ningún plan.</strong> Meta Platforms
-        cobra los mensajes de plantilla (los que la empresa envía primero, como campañas, recordatorios o
-        avisos) conforme a su tarifa vigente, directamente al método de pago que registres en tu cuenta de
-        WhatsApp Business. Esa relación de pago es entre tú y Meta: LexyonDigital no cobra, factura ni
-        reembolsa esos cargos, no controla sus tarifas y no es responsable de sus cambios. Las tarifas que
-        mostramos en nuestro sitio son solo de referencia.
+        <strong>El costo de los mensajes de WhatsApp no está incluido en ningún plan ni en ninguna página web.</strong>{" "}
+        Meta Platforms cobra, conforme a su tarifa vigente y directamente al método de pago que registres en tu
+        cuenta de WhatsApp Business, los mensajes que envía tu número: los mensajes de plantilla (los que la empresa
+        envía primero, como campañas, promociones, recordatorios o avisos) y, a partir del volumen gratuito que Meta
+        fije cada mes por número, también las respuestas a quien te escribe, incluidas las del agente de inteligencia
+        artificial. Esa relación de pago es entre tú y Meta: LexyonDigital no cobra, factura ni reembolsa esos
+        cargos, no controla sus tarifas y no es responsable de sus cambios. Las tarifas que mostramos en nuestro
+        sitio son solo de referencia.
       </p>
       <p>
         Eres responsable de mantener un método de pago válido ante Meta. Si Meta suspende el envío de mensajes

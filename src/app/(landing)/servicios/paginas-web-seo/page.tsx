@@ -2,37 +2,38 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BotonFijo } from "@/components/landing/BotonFijo";
-import { PLANES_EXPRESS, PLANES_PAGO_UNICO, PLANES_TODO_EN_UNO, enlaceWhatsappPagina, type PlanPagina } from "@/lib/landing-paginas-web";
+import { COTIZAR, PLANES_PAGINAS, PROMO_TEXTO, PROMO_TITULO, enlaceWhatsappCotizar, enlaceWhatsappPagina, type PlanPagina } from "@/lib/landing-paginas-web";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { SERVICIOS } from "@/lib/servicios";
 import { NOMBRE_SITIO, URL_SITIO } from "@/lib/sitio";
 
 // Landing de venta de páginas web: misma URL que tenía la ficha del servicio,
 // sin menú ni pie. Al ser un segmento fijo, gana sobre (site)/servicios/[slug].
-// Tres secciones: portada (aquí irá un video), los planes (Todo en uno, pago
-// único y Express) y el diferenciador.
+// Tres secciones: portada (aquí irá un video), los planes (Landing Express,
+// Landing Todo en uno, Sitio Negocio Todo en uno y Cotizar) y el diferenciador.
 // Todos los botones abren el WhatsApp de LexyonDigital (lo atiende el agente).
 const RUTA = "/servicios/paginas-web-seo";
 const SERVICIO = SERVICIOS.find((s) => s.slug === "paginas-web-seo")!;
 const TITULO = "Páginas web con agente de IA en WhatsApp | LexyonDigital";
-const DESCRIPCION = "Tu página web hecha por diseñadores, con 3 propuestas para elegir, dominio y hosting, y un agente de IA que atiende tu WhatsApp. Desde $899 IVA incluido.";
+const DESCRIPCION = "Tu página web lista en máximo 10 días hábiles, con propuestas de diseño para elegir, dominio y hosting, y un agente de IA que atiende tu WhatsApp. Desde $1,599 IVA incluido.";
 
 export const metadata: Metadata = metadataPagina({ titulo: TITULO, descripcion: DESCRIPCION, ruta: RUTA });
 
 const DIFERENCIAS: { tema: string; constructor: string; nosotros: string }[] = [
   { tema: "Quién la hace", constructor: "Tú, con una plantilla, en tus ratos libres", nosotros: "Un diseñador, y tú solo eliges y apruebas" },
-  { tema: "Diseño", constructor: "La misma plantilla que usan miles de negocios", nosotros: "3 propuestas hechas para tu negocio" },
+  { tema: "Diseño", constructor: "La misma plantilla que usan miles de negocios", nosotros: "2 o 3 propuestas para tu negocio, según el plan" },
+  { tema: "Tiempo", constructor: "Lista cuando termines de armarla", nosotros: "Lista en máximo 10 días hábiles" },
   { tema: "Cuando alguien te escribe", constructor: "Contestas tú, cuando puedes", nosotros: "Un agente de IA contesta en WhatsApp al momento, de día y de noche (Todo en uno)" },
   { tema: "Clientes", constructor: "Los mensajes se pierden entre chats", nosotros: "Cada persona queda en tu CRM con su seguimiento (Todo en uno)" },
-  { tema: "Google", constructor: "Lo configuras tú, si sabes cómo", nosotros: "SEO básico listo en Sitio Negocio y Sitio Pro" },
+  { tema: "Google", constructor: "Lo configuras tú, si sabes cómo", nosotros: "Blog y SEO básico listos en Sitio Negocio" },
   { tema: "Ayuda", constructor: "Centro de ayuda y tickets", nosotros: "Personas en México, por WhatsApp" },
 ];
 
 function datosEstructurados() {
   const url = `${URL_SITIO}${RUTA}`;
-  const ofertas = [...PLANES_TODO_EN_UNO, ...PLANES_PAGO_UNICO, ...PLANES_EXPRESS].map((p) => ({
+  const ofertas = PLANES_PAGINAS.map((p) => ({
     "@type": "Offer",
-    name: p.modalidad === "express" ? p.nombre : `${p.nombre} · ${p.modalidad === "todo_en_uno" ? "Todo en uno" : "Pago único"}`,
+    name: p.nombre,
     price: p.precioPrincipal.replace(/[$,]/g, ""),
     priceCurrency: "MXN",
     url,
@@ -66,7 +67,7 @@ function datosEstructurados() {
 function TarjetaPlan({ plan }: { plan: PlanPagina }) {
   return (
     <div className={plan.destacado ? "plan top1" : "plan"}>
-      {plan.destacado && <span className="pop">Recomendado</span>}
+      <span className="pop">{plan.destacado ? `Recomendado · ${plan.etiqueta}` : plan.etiqueta}</span>
       <h3>{plan.nombre}</h3>
       <div>
         <div className="p">{plan.precioPrincipal}</div>
@@ -78,6 +79,7 @@ function TarjetaPlan({ plan }: { plan: PlanPagina }) {
       <ul>
         {plan.incluye.map((i) => <li key={i}>{i}</li>)}
       </ul>
+      {plan.noIncluye && <p className="pw-no">{plan.noIncluye}</p>}
       <a className="btn" data-ubicacion={`cta_${plan.clave}`} href={enlaceWhatsappPagina(plan)} target="_blank" rel="noreferrer">
         Quiero más información
       </a>
@@ -99,11 +101,11 @@ export default function LandingPaginasWeb() {
     <h1>Tu página web vende por ti, incluso mientras duermes</h1>
     <p className="lead">
       Cada día, alguien busca lo que vendes y termina comprándole a otro porque no te encontró o nadie le contestó.
-      Nosotros diseñamos tu página, te damos 3 propuestas para que elijas la que más te guste y conectamos un agente de IA
-      que responde tu WhatsApp al momento. Tú solo apruebas.
+      Nosotros hacemos tu página, te damos propuestas para que elijas la que más te guste, la entregamos en máximo 10 días
+      hábiles y conectamos un agente de IA que responde tu WhatsApp al momento. Tú solo apruebas.
     </p>
     <ul className="pw-chips">
-      <li>3 propuestas de diseño</li>
+      <li>Lista en máximo 10 días hábiles</li>
       <li>Dominio y hosting el primer año</li>
       <li>Agente de IA en WhatsApp</li>
     </ul>
@@ -116,29 +118,38 @@ export default function LandingPaginasWeb() {
   <h2>Elige cómo quieres tu página</h2>
   <p className="lead pw-sub">Precios en pesos mexicanos con IVA incluido.</p>
 
-  <div className="pw-grupo">
-    <h3 className="pw-titulo">Todo en uno <span>Página + agente de IA, sin pago inicial</span></h3>
-    <p className="pw-explica">Tu página con la plataforma Esencial incluida: el agente de IA contesta tu WhatsApp, agenda citas y guarda a cada cliente. Se contrata por 12 meses.</p>
-    <div className="pl">{PLANES_TODO_EN_UNO.map((p) => <TarjetaPlan key={p.clave} plan={p} />)}</div>
+  <div className="pw-promo" role="note">
+    <b>{PROMO_TITULO}</b>
+    <span>{PROMO_TEXTO}</span>
   </div>
 
   <div className="pw-grupo">
-    <h3 className="pw-titulo">Pago único <span>La página es tuya</span></h3>
-    <p className="pw-explica">Pagas la página una vez. El primer año incluye dominio y hosting; desde el segundo, la renovación cuesta $1,190 al año. El agente de IA lo puedes sumar cuando quieras desde $289 al mes.</p>
-    <div className="pl">{PLANES_PAGO_UNICO.map((p) => <TarjetaPlan key={p.clave} plan={p} />)}</div>
+    <div className="pl">{PLANES_PAGINAS.map((p) => <TarjetaPlan key={p.clave} plan={p} />)}</div>
   </div>
 
-  <div className="pw-grupo">
-    <h3 className="pw-titulo">Express <span>Tu página lista en días, al mejor precio</span></h3>
-    <p className="pw-explica">Partimos de una plantilla de tu giro y la adaptamos con IA a tu negocio, sin diseño a la medida. Tú nos mandas textos, logo y fotos; nosotros la revisamos y la publicamos. El dominio va aparte y el agente de IA lo puedes sumar cuando quieras desde $289 al mes.</p>
-    <div className="pl pw-dos">{PLANES_EXPRESS.map((p) => <TarjetaPlan key={p.clave} plan={p} />)}</div>
+  <div className="pw-cotizar">
+    <div>
+      <h3>{COTIZAR.titulo}</h3>
+      <p>{COTIZAR.texto}</p>
+    </div>
+    <a className="btn" data-ubicacion="cta_cotizar" href={enlaceWhatsappCotizar()} target="_blank" rel="noreferrer">Cotizar por WhatsApp</a>
+  </div>
+
+  <div className="pw-meta">
+    <b>Los mensajes de WhatsApp los cobra Meta, no LexyonDigital.</b>
+    <span>
+      Meta cobra directo a tu tarjeta, según su tarifa vigente, los mensajes que envía tu número. Referencia en México a
+      diciembre de 2026, antes de impuestos: las respuestas a quien te escribe son gratis hasta 1,000 al mes por número y
+      después cuestan $0.16 cada una; los recordatorios $0.16 y las promociones $0.73 cada uno. Meta puede cambiar estas
+      tarifas.
+    </span>
   </div>
 
   <p className="nota">
-    Los pagos a 3 y 6 meses son con tarjeta de crédito de bancos participantes y su precio total es mayor que el de contado: no son
-    meses sin intereses. El plan Todo en uno mes a mes se contrata por 12 meses. Cambios adicionales: $290 cada uno. Las páginas Express
-    se pagan de contado; si en los siguientes 12 meses quieres Landing o Sitio Negocio, te tomamos a cuenta lo que pagaste. Condiciones
-    completas en los <Link href="/terminos#paginas-web">Términos y Condiciones</Link>.
+    Los 12 pagos de $199 de Landing Express suman $2,388, más que de contado ($1,599): no son meses sin intereses. Los planes
+    Todo en uno se contratan por 12 meses, en un pago anual o en 12 mensualidades. El plazo de entrega corre desde que
+    recibimos tu contenido completo. Cambios adicionales: $290 cada uno. Condiciones completas en los{" "}
+    <Link href="/terminos#paginas-web">Términos y Condiciones</Link>.
   </p>
 </div></section>
 
