@@ -295,7 +295,7 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       <h3>{n("usos")}.5 Cuenta en la plataforma</h3>
       <p>
         Al registrarte creamos tu cuenta en la plataforma LexyonDigital con el plan Directorio (gratis), que incluye un panel con CRM
-        de hasta 50 contactos y 7 días de prueba de la plataforma completa. Usamos tu correo y contraseña para que inicies sesión, y los
+        de hasta 50 contactos y 7 días de prueba del plan Esencial. Usamos tu correo y contraseña para que inicies sesión, y los
         registros de acceso para proteger tu cuenta.
       </p>
 

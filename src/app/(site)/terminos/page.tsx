@@ -38,26 +38,18 @@ export default function TerminosPage() {
       <h2>3. Registro y periodo de prueba</h2>
       <p>
         Puedes registrarte para una prueba gratuita de 7 días sin necesidad de tarjeta de crédito, con las
-        funciones y límites del plan Profesional. Al finalizar el periodo de prueba sin que se convierta en una
+        funciones y límites del plan Esencial, sin importar el plan que elijas al registrarte; los planes
+        superiores no tienen prueba gratuita y se contratan desde la plataforma. Al finalizar el periodo de prueba sin que se convierta en una
         suscripción de pago, el acceso a la cuenta se suspende.
       </p>
       <p>
         La prueba que se activa desde el plan Directorio (sección 8) dura 7 días, no requiere tarjeta y solo puede
-        usarse una vez por cuenta. Depende de la línea de tu perfil:
+        usarse una vez por cuenta. Incluye el plan Esencial (agente de IA en WhatsApp, agenda, pipeline y hasta 100
+        contactos, con 150 respuestas de IA); en la línea de salud suma el expediente clínico.
       </p>
-      <ul>
-        <li>
-          <strong>Abogados:</strong> el plan Esencial (agente de IA en WhatsApp, agenda, pipeline y contactos) más
-          Expedientes, audiencias, términos, contratos y honorarios, con recordatorios por WhatsApp de audiencias y
-          términos.
-        </li>
-        <li>
-          <strong>Contadores:</strong> el plan Esencial más clientes fiscales y calendario del SAT, con recordatorios
-          por WhatsApp de declaraciones e igualas.
-        </li>
-      </ul>
       <p>
-        Ninguna prueba incluye campañas, contenido con IA, anuncios de Meta, agentes de voz ni el plan Despacho IA. La
+        Ninguna prueba incluye campañas, contenido con IA, anuncios de Meta, agentes de voz, Expedientes, Contable ni
+        los planes Despacho Pro y Despacho IA. La
         cuenta muestra en Mi plan lo que incluye su prueba, solo como información. Al terminar sin contratar un plan de
         pago, la cuenta regresa al plan Directorio gratuito, sin cobro y sin perder su perfil en el directorio. El
         WhatsApp conectado sigue conectado, pero el agente deja de responder hasta que contrates un plan que incluya

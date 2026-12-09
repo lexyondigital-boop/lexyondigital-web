@@ -418,7 +418,7 @@ export async function PaginaRegistro({ tipo, searchParams }: { tipo: TipoDirecto
       </p>
       {planElegido ? (
         <p className="mt-4 rounded-lg bg-[var(--color-marca)]/10 px-4 py-2.5 text-sm font-medium text-[var(--color-marca)]">
-          Vas a registrarte con la prueba de 7 días del plan {NOMBRE_PLAN[planElegido]}, sin tarjeta.{" "}
+          Vas a registrarte con la prueba gratis de 7 días del plan Esencial, sin tarjeta. Al terminar contratas {NOMBRE_PLAN[planElegido]} desde Mi plan.{" "}
           <Link href={`${c.ruta}/precios#profesionales`} className="underline">
             Cambiar plan
           </Link>

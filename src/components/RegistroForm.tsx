@@ -141,7 +141,7 @@ export function RegistroForm({ planInicial, nichoInicial = "" }: { planInicial?:
       <fieldset className="mb-6">
         <legend className="mb-1 text-sm font-medium text-[var(--color-texto)]">¿Qué plan te interesa?</legend>
         <p className="mb-3 text-xs text-[var(--color-texto-mute)]">
-          La prueba de 7 días es gratis y sin tarjeta. Al terminar contratas este plan (o cambias a otro) desde la plataforma.
+          La prueba de 7 días es del plan Esencial, gratis y sin tarjeta. Al terminar contratas el plan que elijas aquí (o cambias a otro) desde la plataforma.
         </p>
         <div className="mb-3 flex rounded-lg border border-[var(--color-borde)] p-0.5 text-xs" role="group" aria-label="Periodo de pago">
           {(["mensual", "anual"] as const).map((p) => (

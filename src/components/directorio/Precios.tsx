@@ -269,9 +269,13 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
             <Lista items={pl.items} />
             <div className="mt-auto pt-6">
               <Link href={`${c.ruta}/registro?plan=${pl.clave}`} className={`${BOTON_SECUNDARIO} w-full`}>
-                Probar 7 días gratis
+                {pl.clave === "esencial" ? "Probar 7 días gratis" : `Empezar con ${pl.nombre}`}
               </Link>
-              <p className="mt-2 text-center text-xs text-[var(--color-texto-mute)]">Sin tarjeta. Lo contratas desde Mi plan antes de que termine la prueba.</p>
+              <p className="mt-2 text-center text-xs text-[var(--color-texto-mute)]">
+                {pl.clave === "esencial"
+                  ? "Sin tarjeta. Lo contratas desde Mi plan antes de que termine la prueba."
+                  : `Empiezas con 7 días gratis de Esencial y contratas ${pl.nombre} desde Mi plan.`}
+              </p>
             </div>
           </div>
         ))}

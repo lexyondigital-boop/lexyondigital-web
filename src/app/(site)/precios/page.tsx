@@ -32,8 +32,8 @@ export default function PreciosPage() {
           Un agente de IA para tu WhatsApp desde el primer plan
         </h1>
         <p className="mt-4 text-[var(--color-texto-mute)]">
-          Precio por cuenta, no por usuario. Sin plazo forzoso. Prueba gratis de {DIAS_PRUEBA} días con todo lo del plan
-          Profesional, sin tarjeta de crédito.
+          Precio por cuenta, no por usuario. Sin plazo forzoso. Prueba gratis de {DIAS_PRUEBA} días del plan
+          Esencial, sin tarjeta de crédito; al terminar contratas el plan que elijas.
         </p>
         <div className="mt-6">
           <BannerPrueba compacto />
@@ -79,8 +79,13 @@ export default function PreciosPage() {
                   : { border: "1px solid var(--color-borde-alto)", color: "var(--color-texto)" }
               }
             >
-              Probar gratis {DIAS_PRUEBA} días
+              {p.clave === "esencial" ? `Probar gratis ${DIAS_PRUEBA} días` : `Empezar con ${p.nombre}`}
             </Link>
+            {p.clave !== "esencial" && (
+              <p className="mt-2 text-center text-xs text-[var(--color-texto-mute)]">
+                Empiezas con {DIAS_PRUEBA} días gratis de Esencial y lo contratas desde la plataforma.
+              </p>
+            )}
           </article>
         ))}
       </section>

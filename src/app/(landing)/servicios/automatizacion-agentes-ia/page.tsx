@@ -177,7 +177,7 @@ export default function LandingAgentesIA() {
     <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4M8.500 14.700l2.300 2.300 4.200-4.300" /></svg><h3>Conexión con Google Calendar</h3><p>Las citas caen en el calendario que ya usas.</p></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8" /><path d="M12 7v6.500M9.200 11l2.800 2.800 2.800-2.800M9.500 17.500h5" /></svg><h3>App para Android, gratis</h3><p>Te enviamos el enlace para descargarla y atiendes desde el celular.</p></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="2.800" y="5" width="18.400" height="14" rx="3" /><path d="M2.800 9.800h18.400M6.500 15h4" /></svg><h3>Le pagas directo a Meta</h3><p>Los cargos de WhatsApp van con su tarifa oficial, sin recargos nuestros.</p></div>
-    <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.500" y="9" width="17" height="11.500" rx="2" /><path d="M3.500 13h17M12 9v11.500M12 9c-5 0-5.500-5.500-2.500-5.500C11.300 3.500 12 9 12 9zM12 9c5 0 5.500-5.500 2.500-5.500C12.700 3.500 12 9 12 9z" /></svg><h3>7 días con el plan Profesional</h3><p>La prueba incluye todo lo de ese plan, sin tarjeta.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.500" y="9" width="17" height="11.500" rx="2" /><path d="M3.500 13h17M12 9v11.500M12 9c-5 0-5.500-5.500-2.500-5.500C11.300 3.500 12 9 12 9zM12 9c5 0 5.500-5.500 2.500-5.500C12.700 3.500 12 9 12 9z" /></svg><h3>7 días gratis con el plan Esencial</h3><p>Pruebas el agente, la agenda y el CRM sin tarjeta.</p></div>
   </div>
   <Link className="btn" data-ubicacion="cta_recibes" href="/registro">Empezar prueba gratis</Link>
 </div></section>
@@ -195,7 +195,7 @@ export default function LandingAgentesIA() {
           {RESUMEN_PLAN[p.clave].map((r) => <li key={r}>{r}</li>)}
           <li className="gr">Sin costo de implementación</li>
         </ul>
-        <Link className="btn" data-ubicacion={`cta_${p.clave}`} href={`/registro?plan=${p.clave}`}>Probar {p.nombre} gratis</Link>
+        <Link className="btn" data-ubicacion={`cta_${p.clave}`} href={`/registro?plan=${p.clave}`}>{p.clave === "esencial" ? "Probar Esencial gratis" : `Empezar con ${p.nombre}`}</Link>
       </div>
     ))}
   </div>

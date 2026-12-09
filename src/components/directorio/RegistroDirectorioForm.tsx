@@ -115,8 +115,8 @@ export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { 
           <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
             {planElegido ? (
               <>
-                También activamos tu <strong className="text-[var(--color-texto)]">prueba de 7 días de {NOMBRE_PLAN[planElegido] ?? "tu plan"}</strong>: revisa tu correo para
-                crear tu contraseña. Contrátalo cuando quieras desde Mi plan antes de que termine.
+                También activamos tu <strong className="text-[var(--color-texto)]">prueba gratis de 7 días del plan Esencial</strong>: revisa tu correo para
+                crear tu contraseña. Contrata {NOMBRE_PLAN[planElegido] ?? "tu plan"} cuando quieras desde Mi plan.
               </>
             ) : (
               <>
