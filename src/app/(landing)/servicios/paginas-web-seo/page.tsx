@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BotonFijo } from "@/components/landing/BotonFijo";
-import { PLANES_PAGO_UNICO, PLANES_TODO_EN_UNO, enlaceWhatsappPagina, type PlanPagina } from "@/lib/landing-paginas-web";
+import { PLANES_EXPRESS, PLANES_PAGO_UNICO, PLANES_TODO_EN_UNO, enlaceWhatsappPagina, type PlanPagina } from "@/lib/landing-paginas-web";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { SERVICIOS } from "@/lib/servicios";
 import { NOMBRE_SITIO, URL_SITIO } from "@/lib/sitio";
 
 // Landing de venta de páginas web: misma URL que tenía la ficha del servicio,
 // sin menú ni pie. Al ser un segmento fijo, gana sobre (site)/servicios/[slug].
-// Tres secciones: portada (aquí irá un video), los 6 planes y el diferenciador.
+// Tres secciones: portada (aquí irá un video), los planes (Todo en uno, pago
+// único y Express) y el diferenciador.
 // Todos los botones abren el WhatsApp de LexyonDigital (lo atiende el agente).
 const RUTA = "/servicios/paginas-web-seo";
 const SERVICIO = SERVICIOS.find((s) => s.slug === "paginas-web-seo")!;
 const TITULO = "Páginas web con agente de IA en WhatsApp | LexyonDigital";
-const DESCRIPCION = "Tu página web hecha por diseñadores, con 3 propuestas para elegir, dominio y hosting, y un agente de IA que atiende tu WhatsApp. Desde $4,990 IVA incluido.";
+const DESCRIPCION = "Tu página web hecha por diseñadores, con 3 propuestas para elegir, dominio y hosting, y un agente de IA que atiende tu WhatsApp. Desde $899 IVA incluido.";
 
 export const metadata: Metadata = metadataPagina({ titulo: TITULO, descripcion: DESCRIPCION, ruta: RUTA });
 
@@ -29,9 +30,9 @@ const DIFERENCIAS: { tema: string; constructor: string; nosotros: string }[] = [
 
 function datosEstructurados() {
   const url = `${URL_SITIO}${RUTA}`;
-  const ofertas = [...PLANES_TODO_EN_UNO, ...PLANES_PAGO_UNICO].map((p) => ({
+  const ofertas = [...PLANES_TODO_EN_UNO, ...PLANES_PAGO_UNICO, ...PLANES_EXPRESS].map((p) => ({
     "@type": "Offer",
-    name: `${p.nombre} · ${p.modalidad === "todo_en_uno" ? "Todo en uno" : "Pago único"}`,
+    name: p.modalidad === "express" ? p.nombre : `${p.nombre} · ${p.modalidad === "todo_en_uno" ? "Todo en uno" : "Pago único"}`,
     price: p.precioPrincipal.replace(/[$,]/g, ""),
     priceCurrency: "MXN",
     url,
@@ -127,9 +128,16 @@ export default function LandingPaginasWeb() {
     <div className="pl">{PLANES_PAGO_UNICO.map((p) => <TarjetaPlan key={p.clave} plan={p} />)}</div>
   </div>
 
+  <div className="pw-grupo">
+    <h3 className="pw-titulo">Express <span>Tu página lista en días, al mejor precio</span></h3>
+    <p className="pw-explica">Partimos de una plantilla de tu giro, la adaptamos con IA y un diseñador la ajusta. Tú nos mandas textos, logo y fotos. El dominio va aparte y el agente de IA lo puedes sumar cuando quieras desde $289 al mes.</p>
+    <div className="pl pw-dos">{PLANES_EXPRESS.map((p) => <TarjetaPlan key={p.clave} plan={p} />)}</div>
+  </div>
+
   <p className="nota">
     Los pagos a 3 y 6 meses son con tarjeta de crédito de bancos participantes y su precio total es mayor que el de contado: no son
-    meses sin intereses. El plan Todo en uno mes a mes se contrata por 12 meses. Cambios adicionales: $290 cada uno. Condiciones
+    meses sin intereses. El plan Todo en uno mes a mes se contrata por 12 meses. Cambios adicionales: $290 cada uno. Las páginas Express
+    se pagan de contado; si después quieres Landing o Sitio Negocio, te tomamos a cuenta lo que pagaste. Condiciones
     completas en los <Link href="/terminos#paginas-web">Términos y Condiciones</Link>.
   </p>
 </div></section>

@@ -13,7 +13,7 @@ export type Tamano = "landing" | "negocio" | "pro";
 export type PlanPagina = {
   clave: string;
   tamano: Tamano;
-  modalidad: "todo_en_uno" | "pago_unico";
+  modalidad: "todo_en_uno" | "pago_unico" | "express";
   nombre: string;
   destacado?: boolean;
   precioPrincipal: string;
@@ -76,12 +76,45 @@ export const PLANES_PAGO_UNICO: PlanPagina[] = [
   incluye: [...BASE[p.tamano as Tamano].incluye, ...COMUN, "La página es tuya", "Renovación de dominio y hosting: $1,190 al año desde el segundo año"],
 }));
 
+// Página Express: plantilla por giro adaptada con IA y ajustada por un
+// diseñador (máximo 45 min la landing y 1 h el sitio). Sin plataforma y sin
+// dominio, para que no compita con Landing y Sitio Negocio. Ver la hoja de
+// precios (pestaña Páginas web) y la sección 4.1 de los Términos.
+const EXPRESS_COMUN = ["1 propuesta de diseño", "1 ronda de cambios", "Botón de WhatsApp y formulario de contacto", "Adaptado a celular", "Hosting el primer año", "La página es tuya"];
+const EXPRESS_NO_INCLUYE = "No incluye dominio, diseño a la medida ni agente de IA";
+
+export const PLANES_EXPRESS: PlanPagina[] = [
+  {
+    clave: "landing_express",
+    tamano: "landing",
+    modalidad: "express",
+    nombre: "Landing Express",
+    precioPrincipal: "$899",
+    detallePrecio: "de contado, una sola vez",
+    otrasFormas: ["Lista en 3 días hábiles después de recibir tu contenido"],
+    incluye: ["Página de una sola sección", "Plantilla de tu giro, adaptada con IA", ...EXPRESS_COMUN, "Renovación del hosting: $490 al año desde el segundo año", EXPRESS_NO_INCLUYE],
+  },
+  {
+    clave: "sitio_express",
+    tamano: "negocio",
+    modalidad: "express",
+    nombre: "Sitio Express",
+    precioPrincipal: "$1,499",
+    detallePrecio: "de contado, una sola vez",
+    otrasFormas: ["Listo en 5 días hábiles después de recibir tu contenido"],
+    incluye: ["Sitio de hasta 5 secciones", "Plantilla de tu giro, adaptada con IA", ...EXPRESS_COMUN, "Renovación del hosting: $490 al año desde el segundo año", EXPRESS_NO_INCLUYE],
+  },
+];
+
+const ETIQUETA_MODALIDAD: Record<PlanPagina["modalidad"], string> = { todo_en_uno: "Todo en uno", pago_unico: "pago único", express: "Express" };
+
 // Botones «Quiero más información»: abren el WhatsApp de LexyonDigital con un
 // mensaje que menciona «LexyonDigital» (así el agente sabe la línea) y el plan.
 export function enlaceWhatsappPagina(plan?: PlanPagina): string {
-  const modalidad = plan ? (plan.modalidad === "todo_en_uno" ? "Todo en uno" : "pago único") : null;
   const texto = plan
-    ? `Hola LexyonDigital, quiero más información de la página web ${plan.nombre} (${modalidad}).`
+    ? plan.modalidad === "express"
+      ? `Hola LexyonDigital, quiero más información de la página web ${plan.nombre}.`
+      : `Hola LexyonDigital, quiero más información de la página web ${plan.nombre} (${ETIQUETA_MODALIDAD[plan.modalidad]}).`
     : "Hola LexyonDigital, quiero más información de sus páginas web.";
   return `${URL_WHATSAPP}?text=${encodeURIComponent(texto)}`;
 }
