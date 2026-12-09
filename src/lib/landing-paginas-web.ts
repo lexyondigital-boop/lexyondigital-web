@@ -14,6 +14,8 @@ import { URL_WHATSAPP } from "@/lib/sitio";
 
 export type PlanPagina = {
   clave: string;
+  // Color de la tarjeta (mismos tonos que los brochures de Canva).
+  color: "ambar" | "rosa" | "turquesa";
   nombre: string;
   etiqueta: string;
   destacado?: boolean;
@@ -40,6 +42,7 @@ const PLATAFORMA = [
 export const PLANES_PAGINAS: PlanPagina[] = [
   {
     clave: "landing_express",
+    color: "ambar",
     nombre: "Landing Express",
     etiqueta: "Pago único",
     precioPrincipal: "$1,599",
@@ -60,6 +63,7 @@ export const PLANES_PAGINAS: PlanPagina[] = [
   },
   {
     clave: "landing_todo_en_uno",
+    color: "rosa",
     nombre: "Landing Todo en uno",
     etiqueta: "Página + agente de IA",
     destacado: true,
@@ -80,6 +84,7 @@ export const PLANES_PAGINAS: PlanPagina[] = [
   },
   {
     clave: "sitio_negocio_todo_en_uno",
+    color: "turquesa",
     nombre: "Sitio Negocio Todo en uno",
     etiqueta: "Sitio + agente de IA",
     precioPrincipal: "$8,990",
@@ -101,7 +106,6 @@ export const PLANES_PAGINAS: PlanPagina[] = [
 ];
 
 export const COTIZAR = {
-  titulo: "¿Necesitas algo más grande?",
   texto: "Sitio Pro de más de 5 secciones, tienda en línea, catálogo, agenda o pagos en línea, o un proyecto a la medida. Cuéntanos qué necesitas y te mandamos una cotización por escrito.",
 };
 

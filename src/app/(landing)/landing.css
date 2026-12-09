@@ -90,3 +90,25 @@ h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.02em;font-weight:680}
 .pw-grupo .plan .pw-no{color:var(--suave);font-size:.875rem;border-top:1px solid var(--borde);padding-top:.8rem}
 .pw-cotizar{margin-top:2.4rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;padding:1.8rem 2rem;border-radius:26px;background:var(--ciruela);box-shadow:inset 0 0 0 1.5px var(--morado)}.pw-cotizar h3{font-size:1.5rem;letter-spacing:-.02em}.pw-cotizar p{color:var(--suave);margin-top:.4rem;max-width:62ch}
 .pw-meta{margin-top:1.6rem;display:grid;gap:.35rem;padding:1.1rem 1.4rem;border-radius:18px;border:1px solid var(--borde);background:rgba(246,238,250,.04)}.pw-meta span{color:var(--suave);font-size:.9375rem}
+/* Planes de páginas web con los tonos de los brochures de Canva: fondo
+   ciruela casi negro con retícula, tarjetas con esquina y barra inferior de
+   color (ámbar, rosa, turquesa), acentos rosa y botones lima. */
+.pw-planes{--pw-fondo:#120b18;--pw-tarjeta:#1e1424;--pw-rosa:#ea5891;--pw-turquesa:#3cc8d0;--pw-ambar:#f5b921;--pw-violeta:#9b6bff;background-color:var(--pw-fondo);background-image:linear-gradient(rgba(234,88,145,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(234,88,145,.05) 1px,transparent 1px);background-size:56px 56px}
+.pw-rosa-txt{color:var(--pw-rosa)}
+.pw-planes .plan{--c:var(--pw-rosa);position:relative;background:var(--pw-tarjeta);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(234,88,145,.28),inset 0 -8px 0 var(--c);padding-bottom:2.4rem}
+.pw-planes .plan.pw-ambar{--c:var(--pw-ambar)}.pw-planes .plan.pw-rosa{--c:var(--pw-rosa)}.pw-planes .plan.pw-turquesa{--c:var(--pw-turquesa)}
+.pw-planes .plan::before{content:"";position:absolute;top:0;right:0;width:38px;height:38px;border-top-right-radius:16px;background:linear-gradient(225deg,var(--c) 50%,transparent 50%)}
+.pw-planes .plan.top1{background:#271a2f;box-shadow:inset 0 0 0 2px var(--c),inset 0 -8px 0 var(--c)}
+.pw-planes .plan h3{color:var(--c);font-size:1.7rem;letter-spacing:-.02em}
+.pw-planes .plan .pop{color:var(--c);text-transform:uppercase;letter-spacing:.06em;font-size:.8125rem}
+.pw-planes .plan.top1 .pop{align-self:flex-start;background:var(--c);color:#120b18;border-radius:6px;padding:.2rem .6rem}
+.pw-planes .plan .p{color:var(--c)}
+.pw-planes .pw-grupo .plan .pw-formas{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.pw-planes .plan ul:not(.pw-formas) li{position:relative;padding-left:1.1rem}.pw-planes .plan ul:not(.pw-formas) li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.pw-planes .pw-grupo .plan .pw-no{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.pw-planes .plan .btn,.pw-planes .plan:not(.top1) .btn{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--c)}
+.pw-planes .plan:not(.top1) .btn:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.pw-planes .plan.top1 .btn{background:var(--lima);color:#120b18;box-shadow:none}
+.pw-planes .pw-promo{background:linear-gradient(90deg,rgba(234,88,145,.16),rgba(155,107,255,.1));box-shadow:inset 0 0 0 1.5px var(--pw-rosa)}.pw-planes .pw-promo b{color:var(--pw-rosa)}
+.pw-planes .pw-cotizar{background:var(--pw-tarjeta);box-shadow:inset 0 0 0 1.5px var(--pw-violeta)}.pw-planes .pw-cotizar h3 span{color:var(--pw-violeta)}
+.pw-planes .pw-meta{background:rgba(30,20,36,.7);border-color:rgba(234,88,145,.28)}

@@ -66,7 +66,7 @@ function datosEstructurados() {
 
 function TarjetaPlan({ plan }: { plan: PlanPagina }) {
   return (
-    <div className={plan.destacado ? "plan top1" : "plan"}>
+    <div className={`plan pw-${plan.color}${plan.destacado ? " top1" : ""}`}>
       <span className="pop">{plan.destacado ? `Recomendado · ${plan.etiqueta}` : plan.etiqueta}</span>
       <h3>{plan.nombre}</h3>
       <div>
@@ -114,8 +114,8 @@ export default function LandingPaginasWeb() {
   </div>
 </section>
 
-<section className="sec planes" id="planes"><div className="w">
-  <h2>Elige cómo quieres tu página</h2>
+<section className="sec planes pw-planes" id="planes"><div className="w">
+  <h2>Elige cómo quieres <span className="pw-rosa-txt">tu página</span></h2>
   <p className="lead pw-sub">Precios en pesos mexicanos con IVA incluido.</p>
 
   <div className="pw-promo" role="note">
@@ -129,7 +129,7 @@ export default function LandingPaginasWeb() {
 
   <div className="pw-cotizar">
     <div>
-      <h3>{COTIZAR.titulo}</h3>
+      <h3>¿Necesitas algo <span>más grande</span>?</h3>
       <p>{COTIZAR.texto}</p>
     </div>
     <a className="btn" data-ubicacion="cta_cotizar" href={enlaceWhatsappCotizar()} target="_blank" rel="noreferrer">Cotizar por WhatsApp</a>
