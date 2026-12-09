@@ -158,7 +158,6 @@ export const COMPARATIVA: Grupo[] = [
 export const EXTRAS: { concepto: string; precio: string }[] = [
   { concepto: "Usuario adicional", precio: "$149 al mes" },
   { concepto: "1,000 contactos adicionales", precio: "$114 al mes" },
-  { concepto: "Número de WhatsApp adicional", precio: "$230 al mes" },
   { concepto: "1,000 respuestas adicionales del agente de IA", precio: "$299 al mes" },
   { concepto: "Modelo avanzado del agente (Qwen Plus o Terra): respuestas más completas", precio: "$100 al mes" },
 ];
