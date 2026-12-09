@@ -130,7 +130,7 @@ export default function LandingPaginasWeb() {
 
   <div className="pw-grupo">
     <h3 className="pw-titulo">Express <span>Tu página lista en días, al mejor precio</span></h3>
-    <p className="pw-explica">Partimos de una plantilla de tu giro, la adaptamos con IA y un diseñador la ajusta. Tú nos mandas textos, logo y fotos. El dominio va aparte y el agente de IA lo puedes sumar cuando quieras desde $289 al mes.</p>
+    <p className="pw-explica">Partimos de una plantilla de tu giro y la adaptamos con IA a tu negocio, sin diseño a la medida. Tú nos mandas textos, logo y fotos; nosotros la revisamos y la publicamos. El dominio va aparte y el agente de IA lo puedes sumar cuando quieras desde $289 al mes.</p>
     <div className="pl pw-dos">{PLANES_EXPRESS.map((p) => <TarjetaPlan key={p.clave} plan={p} />)}</div>
   </div>
 

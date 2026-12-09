@@ -76,9 +76,9 @@ export const PLANES_PAGO_UNICO: PlanPagina[] = [
   incluye: [...BASE[p.tamano as Tamano].incluye, ...COMUN, "La página es tuya", "Renovación de dominio y hosting: $1,190 al año desde el segundo año"],
 }));
 
-// Página Express: plantilla por giro adaptada con IA y ajustada por un
-// diseñador (máximo 45 min la landing y 1 h el sitio). Sin plataforma y sin
-// dominio, para que no compita con Landing y Sitio Negocio. Ver la hoja de
+// Página Express: plantilla por giro adaptada con IA, sin diseñador (el
+// equipo solo revisa y publica). Sin plataforma y sin dominio, para que no
+// compita con Landing y Sitio Negocio. Comisión fija: $100 y $200. Ver la hoja de
 // precios (pestaña Páginas web) y la sección 4.1 de los Términos.
 const EXPRESS_COMUN = ["1 propuesta de diseño", "1 ronda de cambios", "Botón de WhatsApp y formulario de contacto", "Adaptado a celular", "Hosting el primer año", "La página es tuya"];
 const EXPRESS_NO_INCLUYE = "No incluye dominio, diseño a la medida ni agente de IA";
@@ -92,7 +92,7 @@ export const PLANES_EXPRESS: PlanPagina[] = [
     precioPrincipal: "$899",
     detallePrecio: "de contado, una sola vez",
     otrasFormas: ["Lista en 3 días hábiles después de recibir tu contenido"],
-    incluye: ["Página de una sola sección", "Plantilla de tu giro, adaptada con IA", ...EXPRESS_COMUN, "Renovación del hosting: $490 al año desde el segundo año", EXPRESS_NO_INCLUYE],
+    incluye: ["Página de una sola sección", "Plantilla de tu giro, adaptada con IA (sin diseñador)", ...EXPRESS_COMUN, "Renovación del hosting: $490 al año desde el segundo año", EXPRESS_NO_INCLUYE],
   },
   {
     clave: "sitio_express",
@@ -102,7 +102,7 @@ export const PLANES_EXPRESS: PlanPagina[] = [
     precioPrincipal: "$1,499",
     detallePrecio: "de contado, una sola vez",
     otrasFormas: ["Listo en 5 días hábiles después de recibir tu contenido"],
-    incluye: ["Sitio de hasta 5 secciones", "Plantilla de tu giro, adaptada con IA", ...EXPRESS_COMUN, "Renovación del hosting: $490 al año desde el segundo año", EXPRESS_NO_INCLUYE],
+    incluye: ["Sitio de hasta 5 secciones", "Plantilla de tu giro, adaptada con IA (sin diseñador)", ...EXPRESS_COMUN, "Renovación del hosting: $490 al año desde el segundo año", EXPRESS_NO_INCLUYE],
   },
 ];
 
