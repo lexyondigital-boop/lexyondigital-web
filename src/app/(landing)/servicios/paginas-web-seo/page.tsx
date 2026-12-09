@@ -137,7 +137,7 @@ export default function LandingPaginasWeb() {
   <p className="nota">
     Los pagos a 3 y 6 meses son con tarjeta de crédito de bancos participantes y su precio total es mayor que el de contado: no son
     meses sin intereses. El plan Todo en uno mes a mes se contrata por 12 meses. Cambios adicionales: $290 cada uno. Las páginas Express
-    se pagan de contado; si después quieres Landing o Sitio Negocio, te tomamos a cuenta lo que pagaste. Condiciones
+    se pagan de contado; si en los siguientes 12 meses quieres Landing o Sitio Negocio, te tomamos a cuenta lo que pagaste. Condiciones
     completas en los <Link href="/terminos#paginas-web">Términos y Condiciones</Link>.
   </p>
 </div></section>

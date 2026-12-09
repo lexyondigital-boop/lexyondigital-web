@@ -12,7 +12,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="8 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="9 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -129,8 +129,9 @@ export default function TerminosPage() {
         Diseñamos páginas web en tres tamaños: <strong>Landing</strong> (una sección, 2 rondas de cambios),{" "}
         <strong>Sitio Negocio</strong> (hasta 5 secciones, 3 rondas de cambios, blog y SEO básico) y{" "}
         <strong>Sitio Pro</strong> (hasta 10 secciones, 3 rondas de cambios, agenda, catálogo y pagos en línea).
-        Todos incluyen 3 propuestas de diseño para elegir, adaptación a celular, botón de WhatsApp, formulario de
-        contacto, y dominio y hosting durante el primer año. Lo que incluye cada tamaño y sus precios vigentes están
+        Estos tres incluyen 3 propuestas de diseño para elegir, adaptación a celular, botón de WhatsApp, formulario
+        de contacto, y dominio y hosting durante el primer año. También ofrecemos las páginas{" "}
+        <strong>Express</strong>, descritas abajo. Lo que incluye cada tamaño y sus precios vigentes están
         en la <Link href="/servicios/paginas-web-seo">página de páginas web</Link>, que forma parte de estos
         términos. Todos los precios están en pesos mexicanos e incluyen IVA.
       </p>
@@ -151,12 +152,26 @@ export default function TerminosPage() {
           de meses sin intereses. La página es tuya cuando se liquida el precio total. Desde el segundo año, el
           dominio y el hosting se renuevan por $1,190 al año; te avisamos por correo al menos 30 días antes.
         </li>
+        <li>
+          <strong>Express.</strong> <strong>Landing Express</strong> (una sección, $899) y{" "}
+          <strong>Sitio Express</strong> (hasta 5 secciones, $1,499), de contado. Se hacen a partir de una plantilla
+          de tu giro adaptada con inteligencia artificial, sin diseño a la medida: incluyen 2 propuestas de diseño
+          para elegir, 1 ronda de cambios, adaptación a celular, botón de WhatsApp, formulario de contacto y
+          hosting durante el primer año. No incluyen dominio, blog, SEO ni la plataforma; puedes conectar un
+          dominio tuyo o contratarlo aparte. Las entregamos en 3 días hábiles (Landing Express) o 5 días hábiles
+          (Sitio Express) después de recibir tu información completa. La página es tuya desde que la pagas. Desde
+          el segundo año el hosting se renueva por $490 al año; te avisamos por correo al menos 30 días antes, y si
+          no lo renuevas dejamos de publicarla y te entregamos sus archivos si los pides. Si dentro de los 12
+          meses siguientes contratas una Landing o un Sitio Negocio, te tomamos a cuenta lo que pagaste por la
+          página Express.
+        </li>
       </ul>
       <p>
         <strong>Proceso y entrega.</strong> Al contratar te pedimos la información de tu negocio (textos, logotipo,
-        fotografías, servicios y datos de contacto). Con ella te presentamos 3 propuestas, eliges una y haces tus
+        fotografías, servicios y datos de contacto). Con ella te presentamos las propuestas incluidas en tu plan, eliges una y haces tus
         cambios dentro de las rondas incluidas; cada ronda reúne en una sola lista los cambios que nos pides. Te
-        informamos por escrito el plazo estimado de entrega al recibir tu información completa. Si pasan 30 días
+        informamos por escrito el plazo estimado de entrega al recibir tu información completa (en las páginas
+        Express, el plazo es el indicado arriba). Si pasan 30 días
         naturales sin que nos entregues la información o tus comentarios, pausamos el proyecto hasta que lo hagas,
         sin que eso cambie el precio ni los plazos de pago. Los cambios fuera de las rondas incluidas cuestan $290
         cada uno (o los paquetes publicados).
@@ -170,7 +185,7 @@ export default function TerminosPage() {
       <p>
         <strong>Tu contenido.</strong> Eres responsable de tener los derechos sobre los textos, imágenes, marcas y
         datos que nos entregas y de que tu página cumpla con las leyes que aplican a tu negocio (por ejemplo, tener
-        tu propio aviso de privacidad). El dominio se registra a tu nombre. Mientras la página no sea tuya, la
+        tu propio aviso de privacidad). El dominio, cuando está incluido, se registra a tu nombre. Mientras la página no sea tuya, la
         hospedamos y administramos nosotros; cuando sea tuya, te entregamos sus archivos y los accesos del dominio
         si los pides.
       </p>
