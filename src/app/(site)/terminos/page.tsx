@@ -131,10 +131,10 @@ export default function TerminosPage() {
           $2,388, o $1,599 de contado). Página de una sección hecha a partir de una plantilla de tu giro que nuestro equipo
           adapta con inteligencia artificial, sin diseño a la medida: incluye 2 propuestas de diseño para elegir y 2
           rondas de cambios. No incluye blog, SEO, agente de IA ni la plataforma; puedes sumar el plan Esencial cuando
-          quieras. Los 12 pagos tienen un precio total mayor que el de contado; no son meses sin intereses. La página
-          es tuya cuando terminas de pagar $1,599 de contado o los 12 pagos; si pagas en mensualidades y quieres
-          liquidar antes, pagas lo que falte para llegar a $1,599 (si ya pagaste esa cantidad o más, no pagas nada
-          adicional). Desde el segundo año, el dominio y el hosting se renuevan por $790 al año.
+          quieras. Los 12 pagos tienen un precio total mayor que el de contado; no son meses sin intereses. Si pagas
+          en mensualidades y quieres liquidar antes, pagas lo que falte para llegar a $1,599 (si ya pagaste esa
+          cantidad o más, no pagas nada adicional). Desde el segundo año, el dominio y el hosting se renuevan por $790
+          al año.
         </li>
         <li>
           <strong>Landing Todo en uno</strong> ($499 al mes durante 12 meses, total $5,988, o $5,799 al año en un solo
@@ -143,11 +143,11 @@ export default function TerminosPage() {
           una sección con 2 rondas de cambios, y Sitio Negocio de hasta 5 secciones con 3 rondas de cambios, blog y SEO
           básico. Ambos incluyen, durante los 12 meses, el plan Esencial de la plataforma (agente de IA en WhatsApp con
           300 respuestas al mes, agenda, pipeline y 300 contactos). Se contratan por un plazo forzoso de{" "}
-          <strong>12 meses</strong>. Si terminas antes, pagas solo la diferencia entre lo que ya pagaste y el precio
-          anual de tu plan, y la página es tuya; si ya pagaste esa cantidad o más, no pagas nada adicional. Al cumplir
-          los 12 meses pagados la página es tuya y eliges: seguir con dominio, hosting y el plan Esencial por $289 al
-          mes, sin plazo forzoso; mantener solo el dominio y el hosting por $790 al año; o llevarte la página, y te
-          entregamos sus archivos y los accesos del dominio.
+          <strong>12 meses</strong>. Si quieres terminar antes, pagas solo la diferencia entre lo que ya pagaste y el
+          precio anual de tu plan (si ya pagaste esa cantidad o más, no pagas nada adicional), y tu página y el plan
+          siguen activos hasta completar los 12 meses. Al cumplir los 12 meses eliges: seguir con dominio, hosting y
+          el plan Esencial por $289 al mes, sin plazo forzoso, o mantener solo el dominio y el hosting por $790 al
+          año.
         </li>
         <li>
           <strong>Proyectos a la medida</strong> (Sitio Pro de más de 5 secciones, tiendas en línea, catálogos,
@@ -158,8 +158,10 @@ export default function TerminosPage() {
       </ul>
       <p>
         Cualquier renovación de dominio, hosting o plataforma te la avisamos por correo al menos 30 días naturales
-        antes de cobrarla, con su precio; si no la quieres, puedes cancelarla antes sin costo. Si no renuevas el
-        dominio y el hosting, dejamos de publicar la página y te entregamos sus archivos si los pides.
+        antes de cobrarla, con su precio; si no la quieres, puedes cancelarla antes sin costo. Si no renuevas,
+        dejamos de publicar la página. El dominio está a tu nombre: si lo pides antes de que venza, te damos sus
+        accesos o lo transferimos sin costo al proveedor que elijas para que lo renueves por tu cuenta. Si nos lo
+        pides, también te regresamos el contenido que nos entregaste (textos, logotipo y fotografías).
       </p>
       <p>
         <strong>Promoción por tiempo limitado.</strong> En los planes Landing Express, Landing Todo en uno y Sitio
@@ -190,9 +192,10 @@ export default function TerminosPage() {
       <p>
         <strong>Tu contenido.</strong> Eres responsable de tener los derechos sobre los textos, imágenes, marcas y
         datos que nos entregas y de que tu página cumpla con las leyes que aplican a tu negocio (por ejemplo, tener
-        tu propio aviso de privacidad). El dominio, cuando está incluido, se registra a tu nombre. Mientras la página no sea tuya, la
-        hospedamos y administramos nosotros; cuando sea tuya, te entregamos sus archivos y los accesos del dominio
-        si los pides.
+        tu propio aviso de privacidad). El dominio, cuando está incluido, se registra a tu nombre y es tuyo, igual
+        que el contenido que nos entregas. El diseño, el código y las plantillas de la página son de LexyonDigital:
+        tienes el uso de tu página mientras esté vigente tu plan o su renovación, la hospedamos y administramos
+        nosotros, y no entregamos sus archivos ni la trasladamos a otro proveedor.
       </p>
       <p>
         <strong>Garantía.</strong> Durante los 90 días naturales siguientes a la publicación corregimos sin costo
@@ -498,7 +501,9 @@ export default function TerminosPage() {
         que generes a través de la plataforma (texto, imágenes, video) con tus propios insumos es tuyo,
         sujeto a los términos de licencia del proveedor de inteligencia artificial subyacente que lo generó.
         Los datos de tu negocio y de tus contactos siguen siendo tuyos; LexyonDigital los trata únicamente
-        para prestarte el servicio, conforme a nuestro <a href="/privacidad">Aviso de Privacidad</a>.
+        para prestarte el servicio, conforme a nuestro <a href="/privacidad">Aviso de Privacidad</a>. En las
+        páginas web, el diseño, el código y las plantillas son de LexyonDigital y los usas mientras esté vigente
+        tu plan o su renovación; el dominio y el contenido que nos entregas son tuyos (sección 4.1).
       </p>
 
       <h2>12. Disponibilidad del servicio y proveedores externos</h2>
