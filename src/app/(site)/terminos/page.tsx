@@ -12,7 +12,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="9 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="10 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -427,9 +427,9 @@ export default function TerminosPage() {
       <p>
         Los planes Despacho (Despacho Pro y Despacho IA) incluyen herramientas para despachos jurídicos (expedientes, actuaciones, audiencias y
         términos con alertas, documentos, plantillas de contratos y honorarios) y contables (clientes fiscales,
-        obligaciones, calendario con acuses e igualas). Despacho IA agrega un agente que responde a tus clientes por
-        WhatsApp cómo van sus asuntos, recordatorios automáticos por WhatsApp y resúmenes de expedientes con
-        inteligencia artificial.
+        obligaciones, calendario con acuses e igualas), con recordatorios automáticos por WhatsApp a tus clientes
+        (audiencias y términos, o declaraciones e igualas). Despacho IA agrega un agente que responde a tus clientes
+        por WhatsApp cómo van sus asuntos y resúmenes de expedientes con inteligencia artificial.
       </p>
       <h3>9.1 Son herramientas de apoyo</h3>
       <p>
