@@ -8,9 +8,10 @@ import { URL_WHATSAPP } from "@/lib/sitio";
 // Landing Todo en uno y Sitio Negocio Todo en uno (página + plan Esencial).
 // Sitio Pro, tiendas y proyectos a la medida se cotizan por WhatsApp.
 //
-// Regla Profeco: el precio TOTAL va siempre a la vista; el «equivale a» es
-// secundario. Los 12 pagos cuestan más que de contado, así que no se anuncian
-// como «meses sin intereses».
+// Se anuncian por mensualidad (como la competencia), pero con la regla
+// Profeco: el precio TOTAL de los 12 pagos va justo debajo y la opción de un
+// solo pago también se ve. Los 12 pagos cuestan más que de contado, así que no
+// se anuncian como «meses sin intereses».
 
 export type PlanPagina = {
   clave: string;
@@ -19,8 +20,12 @@ export type PlanPagina = {
   nombre: string;
   etiqueta: string;
   destacado?: boolean;
+  // Mensualidad, en grande, con «al mes» al lado.
   precioPrincipal: string;
+  // Total de los 12 pagos (siempre a la vista).
   detallePrecio: string;
+  // Precio en un solo pago, para los datos estructurados.
+  precioUnPago: number;
   otrasFormas: string[];
   incluye: string[];
   noIncluye?: string;
@@ -44,10 +49,11 @@ export const PLANES_PAGINAS: PlanPagina[] = [
     clave: "landing_express",
     color: "ambar",
     nombre: "Landing Express",
-    etiqueta: "Pago único",
-    precioPrincipal: "$1,599",
-    detallePrecio: "de contado, una sola vez",
-    otrasFormas: ["O 12 pagos de $199 (total $2,388)", ENTREGA],
+    etiqueta: "Solo página",
+    precioPrincipal: "$199",
+    detallePrecio: "durante 12 meses · total $2,388",
+    precioUnPago: 1599,
+    otrasFormas: ["O $1,599 de contado: ahorras $789", ENTREGA],
     incluye: [
       "Página de una sola sección, enfocada en vender",
       "Plantilla de tu giro adaptada con IA por nuestro equipo",
@@ -67,9 +73,10 @@ export const PLANES_PAGINAS: PlanPagina[] = [
     nombre: "Landing Todo en uno",
     etiqueta: "Página + agente de IA",
     destacado: true,
-    precioPrincipal: "$5,799",
-    detallePrecio: "al año, en un solo pago (equivale a $483 al mes)",
-    otrasFormas: ["O $499 al mes durante 12 meses (total $5,988)", ENTREGA],
+    precioPrincipal: "$499",
+    detallePrecio: "durante 12 meses · total $5,988",
+    precioUnPago: 5799,
+    otrasFormas: ["O $5,799 en un solo pago anual: ahorras $189", ENTREGA],
     incluye: [
       "Página de una sola sección, enfocada en vender",
       "Hecha por un diseñador: 3 propuestas para elegir",
@@ -87,9 +94,10 @@ export const PLANES_PAGINAS: PlanPagina[] = [
     color: "turquesa",
     nombre: "Sitio Negocio Todo en uno",
     etiqueta: "Sitio + agente de IA",
-    precioPrincipal: "$8,990",
-    detallePrecio: "al año, en un solo pago (equivale a $749 al mes)",
-    otrasFormas: ["O $779 al mes durante 12 meses (total $9,348)", ENTREGA],
+    precioPrincipal: "$779",
+    detallePrecio: "durante 12 meses · total $9,348",
+    precioUnPago: 8990,
+    otrasFormas: ["O $8,990 en un solo pago anual: ahorras $358", ENTREGA],
     incluye: [
       "Sitio de hasta 5 secciones",
       "Hecho por un diseñador: 3 propuestas para elegir",

@@ -127,8 +127,8 @@ export default function TerminosPage() {
       </p>
       <ul>
         <li>
-          <strong>Landing Express</strong> ($1,599 de contado, o 12 pagos mensuales de $199 con cargo automático a tu
-          tarjeta, total $2,388). Página de una sección hecha a partir de una plantilla de tu giro que nuestro equipo
+          <strong>Landing Express</strong> (12 pagos mensuales de $199 con cargo automático a tu tarjeta, total
+          $2,388, o $1,599 de contado). Página de una sección hecha a partir de una plantilla de tu giro que nuestro equipo
           adapta con inteligencia artificial, sin diseño a la medida: incluye 2 propuestas de diseño para elegir y 2
           rondas de cambios. No incluye blog, SEO, agente de IA ni la plataforma; puedes sumar el plan Esencial cuando
           quieras. Los 12 pagos tienen un precio total mayor que el de contado; no son meses sin intereses. La página
@@ -137,9 +137,9 @@ export default function TerminosPage() {
           adicional). Desde el segundo año, el dominio y el hosting se renuevan por $790 al año.
         </li>
         <li>
-          <strong>Landing Todo en uno</strong> ($5,799 al año en un solo pago, o $499 al mes durante 12 meses, total
-          $5,988) y <strong>Sitio Negocio Todo en uno</strong> ($8,990 al año en un solo pago, o $779 al mes durante 12
-          meses, total $9,348). La página la hace un diseñador, con 3 propuestas de diseño para elegir: Landing es de
+          <strong>Landing Todo en uno</strong> ($499 al mes durante 12 meses, total $5,988, o $5,799 al año en un solo
+          pago) y <strong>Sitio Negocio Todo en uno</strong> ($779 al mes durante 12 meses, total $9,348, o $8,990 al
+          año en un solo pago). La página la hace un diseñador, con 3 propuestas de diseño para elegir: Landing es de
           una sección con 2 rondas de cambios, y Sitio Negocio de hasta 5 secciones con 3 rondas de cambios, blog y SEO
           básico. Ambos incluyen, durante los 12 meses, el plan Esencial de la plataforma (agente de IA en WhatsApp con
           300 respuestas al mes, agenda, pipeline y 300 contactos). Se contratan por un plazo forzoso de{" "}

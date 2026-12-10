@@ -15,7 +15,7 @@ import { NOMBRE_SITIO, URL_SITIO } from "@/lib/sitio";
 const RUTA = "/servicios/paginas-web-seo";
 const SERVICIO = SERVICIOS.find((s) => s.slug === "paginas-web-seo")!;
 const TITULO = "Páginas web con agente de IA en WhatsApp | LexyonDigital";
-const DESCRIPCION = "Tu página web lista en máximo 10 días hábiles, con propuestas de diseño para elegir, dominio y hosting, y un agente de IA que atiende tu WhatsApp. Desde $1,599 IVA incluido.";
+const DESCRIPCION = "Tu página web lista en máximo 10 días hábiles, con propuestas de diseño para elegir, dominio y hosting, y un agente de IA que atiende tu WhatsApp. Desde $199 al mes durante 12 meses (total $2,388) o $1,599 de contado, IVA incluido.";
 
 export const metadata: Metadata = metadataPagina({ titulo: TITULO, descripcion: DESCRIPCION, ruta: RUTA });
 
@@ -34,7 +34,7 @@ function datosEstructurados() {
   const ofertas = PLANES_PAGINAS.map((p) => ({
     "@type": "Offer",
     name: p.nombre,
-    price: p.precioPrincipal.replace(/[$,]/g, ""),
+    price: String(p.precioUnPago),
     priceCurrency: "MXN",
     url,
   }));
@@ -70,7 +70,7 @@ function TarjetaPlan({ plan }: { plan: PlanPagina }) {
       <span className="pop">{plan.destacado ? `Recomendado · ${plan.etiqueta}` : plan.etiqueta}</span>
       <h3>{plan.nombre}</h3>
       <div>
-        <div className="p">{plan.precioPrincipal}</div>
+        <div className="p">{plan.precioPrincipal}<small> al mes</small></div>
         <p className="pw-detalle">{plan.detallePrecio}</p>
       </div>
       <ul className="pw-formas">
@@ -116,7 +116,7 @@ export default function LandingPaginasWeb() {
 
 <section className="sec planes pw-planes" id="planes"><div className="w">
   <h2>Elige cómo quieres <span className="pw-rosa-txt">tu página</span></h2>
-  <p className="lead pw-sub">Precios en pesos mexicanos con IVA incluido.</p>
+  <p className="lead pw-sub">Paga mes a mes o en un solo pago. Precios en pesos mexicanos con IVA incluido.</p>
 
   <div className="pw-promo" role="note">
     <b>{PROMO_TITULO}</b>
