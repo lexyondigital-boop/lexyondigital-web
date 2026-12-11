@@ -39,9 +39,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // URL de una versión anterior del sitio que Google todavía tiene
-      // registrada (Search Console): se manda al servicio equivalente para
+      // registrada (Search Console): se manda al directorio equivalente para
       // no perder ese enlace.
-      { source: "/servicios-legales", destination: "/servicios/asesoria-legal", permanent: true },
+      { source: "/servicios-legales", destination: "/abogados", permanent: true },
+      // LexyonDigital no presta servicios legales ni contables propios: las
+      // páginas de esos servicios se quitaron y sus direcciones llevan al
+      // directorio de cada línea (11 de diciembre de 2026).
+      { source: "/servicios/asesoria-legal", destination: "/abogados", permanent: true },
+      { source: "/servicios/contabilidad", destination: "/contadores", permanent: true },
       { source: "/politica-de-privacidad", destination: "/privacidad", permanent: true },
       { source: "/calculadora-facebook-ads", destination: "/calculadora-ads", permanent: true },
       { source: "/product/:id*", destination: "/tienda", permanent: true },

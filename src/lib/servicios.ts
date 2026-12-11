@@ -1,7 +1,10 @@
 // Páginas de servicio. Cada una apunta a UNA búsqueda principal (palabra
 // clave) y a sus variantes; el mapa completo está en el manual de SEO
-// (Paso 7). Regla: solo afirmaciones que el negocio sostiene hoy -- sin
-// precios ni plazos inventados para legal y contable.
+// (Paso 7). Regla: solo afirmaciones que el negocio sostiene hoy.
+// LexyonDigital no presta servicios legales ni contables propios: esas
+// líneas son los directorios (/abogados, /contadores), y las direcciones
+// viejas /servicios/asesoria-legal y /servicios/contabilidad redirigen ahí
+// (next.config.ts).
 export type Servicio = {
   slug: string;
   nombre: string;
@@ -25,12 +28,10 @@ export type Servicio = {
     boton: string;
     destino: "registro" | "whatsapp";
     // Mensaje inicial de WhatsApp. Lleva la frase de la línea de negocio
-    // («LexyonDigital Legal», «LexyonDigital Contable» o «LexyonDigital»)
-    // para que el agente sepa de qué línea viene el cliente.
+    // («LexyonDigital») para que el agente sepa de qué línea viene el cliente.
     mensajeWhatsapp?: string;
     // Botón secundario a la agenda en línea (/agenda). Solo en los servicios
-    // que atiende el profesional de esa agenda; legal y contable siguen por
-    // WhatsApp con sus especialistas.
+    // que atiende el profesional de esa agenda.
     agenda?: string;
   };
   relacionados: string[]; // slugs
@@ -330,146 +331,5 @@ export const SERVICIOS: Servicio[] = [
       mensajeWhatsapp: "Hola LexyonDigital, quiero información de la capacitación en Meta Ads.",
     },
     relacionados: ["paginas-web-seo", "automatizacion-agentes-ia"],
-  },
-  {
-    slug: "asesoria-legal",
-    nombre: "Asesoría Legal",
-    resumen:
-      "Protege tu marca y tu operación con respaldo legal hecho para emprendedores y pymes: contratos, términos y condiciones, cumplimiento normativo y registro de marca.",
-    descripcion:
-      "Respaldo legal pensado para la realidad de un emprendedor o una pyme: contratos claros, términos y condiciones para tu sitio o app, cumplimiento normativo y registro de marca.",
-    color: "marca",
-    palabraClave: "registro de marca y asesoría legal para pymes",
-    tituloSeo: "Registro de marca y asesoría legal | LexyonDigital",
-    descripcionSeo:
-      "Asesoría legal para emprendedores y pymes en México: registro de marca ante el IMPI, contratos, términos y condiciones, aviso de privacidad y cumplimiento.",
-    h1: "Asesoría legal para pymes: registro de marca, contratos y cumplimiento",
-    intro:
-      "Una marca sin registrar, un contrato de palabra o un sitio web sin aviso de privacidad son riesgos que muchas pymes descubren cuando ya es tarde. Te damos respaldo legal claro y a la medida de tu negocio, sin la complejidad ni los tiempos de un despacho tradicional.",
-    beneficios: [
-      {
-        titulo: "Protege tu marca",
-        texto: "Te acompañamos en la búsqueda y el registro de tu marca ante el IMPI para que nadie más pueda usarla.",
-      },
-      {
-        titulo: "Contratos claros",
-        texto: "Contratos de prestación de servicios, compraventa, confidencialidad y más, redactados para tu operación.",
-      },
-      {
-        titulo: "Tu sitio y tus datos en regla",
-        texto: "Términos y condiciones, aviso de privacidad y políticas para tu página web, tienda o app.",
-      },
-      {
-        titulo: "Lenguaje sencillo",
-        texto: "Te explicamos cada documento y cada paso sin tecnicismos, para que sepas qué firmas y por qué.",
-      },
-    ],
-    incluye: [
-      "Búsqueda de antecedentes y registro de marca ante el IMPI",
-      "Contratos civiles y mercantiles",
-      "Términos y condiciones para sitio web, tienda en línea o app",
-      "Aviso de privacidad conforme a la ley de protección de datos",
-      "Revisión de documentos antes de firmar",
-      "Cumplimiento normativo para tu giro",
-    ],
-    pasos: [
-      { titulo: "Cuéntanos tu caso", texto: "Nos escribes por WhatsApp y entendemos qué necesitas." },
-      { titulo: "Propuesta", texto: "Te decimos el alcance, los documentos y el costo antes de empezar." },
-      { titulo: "Entrega y seguimiento", texto: "Preparamos los documentos o el trámite y te acompañamos hasta concluir." },
-    ],
-    paraQuien: [
-      "Emprendedores que lanzan una marca",
-      "Pymes que trabajan con contratos de palabra",
-      "Negocios con página web, tienda en línea o app",
-      "Profesionales independientes que prestan servicios",
-    ],
-    preguntas: [
-      {
-        pregunta: "¿Por qué registrar mi marca?",
-        respuesta:
-          "El registro ante el IMPI te da el derecho exclusivo de usar tu marca en México para los productos o servicios registrados, y te permite actuar contra quien la copie. Sin registro, otra persona podría registrarla primero.",
-      },
-      {
-        pregunta: "¿Qué necesita mi página web legalmente?",
-        respuesta:
-          "Como mínimo, un aviso de privacidad si recabas datos personales (formularios, registros, cookies) y términos y condiciones si vendes o prestas servicios en línea.",
-      },
-      {
-        pregunta: "¿Atienden en todo México?",
-        respuesta: "Sí, la asesoría es en línea para todo el país.",
-      },
-    ],
-    cta: {
-      titulo: "Protege tu negocio",
-      texto: "Cuéntanos qué necesitas y te enviamos una propuesta sin compromiso.",
-      boton: "Hablar con un asesor legal",
-      destino: "whatsapp",
-      mensajeWhatsapp: "Hola, me interesa LexyonDigital Legal: necesito asesoría legal para mi negocio.",
-    },
-    relacionados: ["contabilidad", "automatizacion-agentes-ia"],
-  },
-  {
-    slug: "contabilidad",
-    nombre: "Contabilidad",
-    resumen:
-      "Lleva tu contabilidad y tus obligaciones fiscales al día sin dolores de cabeza: facturación, declaraciones, régimen fiscal y reportes financieros claros.",
-    descripcion:
-      "Contabilidad y cumplimiento fiscal llevados de principio a fin: facturación, declaraciones, régimen fiscal y reportes financieros claros y a tiempo.",
-    color: "marca",
-    palabraClave: "contabilidad para pymes",
-    tituloSeo: "Contabilidad para pymes y emprendedores | LexyonDigital",
-    descripcionSeo:
-      "Servicio contable para pymes y emprendedores en México: facturación, declaraciones ante el SAT, elección de régimen fiscal y reportes financieros claros.",
-    h1: "Contabilidad para pymes y emprendedores, al día con el SAT",
-    intro:
-      "Multas, recargos y declaraciones fuera de tiempo le quitan a tu negocio dinero y tranquilidad. Llevamos tu contabilidad y tus obligaciones fiscales de principio a fin, con reportes claros para que sepas cómo va tu negocio y tomes decisiones con números reales.",
-    beneficios: [
-      { titulo: "Obligaciones al día", texto: "Declaraciones mensuales y anuales presentadas en tiempo ante el SAT." },
-      {
-        titulo: "El régimen correcto",
-        texto: "Revisamos tu actividad para que estés en el régimen fiscal que más te conviene, como RESICO cuando aplica.",
-      },
-      { titulo: "Facturación sin errores", texto: "Te apoyamos con tus CFDI para que factures y deduzcas correctamente." },
-      { titulo: "Números claros", texto: "Reportes financieros entendibles para saber cuánto ganas y en qué se va el dinero." },
-    ],
-    incluye: [
-      "Contabilidad mensual",
-      "Declaraciones mensuales y anual ante el SAT",
-      "Asesoría en régimen fiscal (incluido RESICO)",
-      "Apoyo con facturación electrónica (CFDI)",
-      "Reportes financieros",
-      "Atención a requerimientos y dudas fiscales",
-    ],
-    pasos: [
-      { titulo: "Diagnóstico fiscal", texto: "Revisamos tu situación ante el SAT y lo que hay pendiente." },
-      { titulo: "Puesta al día", texto: "Ordenamos lo atrasado y definimos el calendario de obligaciones." },
-      { titulo: "Contabilidad mensual", texto: "Llevamos tu contabilidad y te enviamos reportes claros cada mes." },
-    ],
-    paraQuien: [
-      "Personas físicas con actividad empresarial",
-      "Profesionales independientes",
-      "Pequeñas y medianas empresas",
-      "Emprendedores que empiezan a facturar",
-    ],
-    preguntas: [
-      {
-        pregunta: "¿Qué es el RESICO?",
-        respuesta:
-          "El Régimen Simplificado de Confianza es un régimen fiscal con tasas reducidas de ISR para personas físicas y morales que cumplen ciertos límites de ingresos. Revisamos si te conviene según tu actividad.",
-      },
-      {
-        pregunta: "Tengo declaraciones atrasadas, ¿me pueden ayudar?",
-        respuesta: "Sí. Primero hacemos un diagnóstico de lo pendiente y luego te ponemos al día con un plan claro.",
-      },
-      { pregunta: "¿Trabajan en línea?", respuesta: "Sí, atendemos en línea a negocios de todo México." },
-    ],
-    cta: {
-      titulo: "Pon tu contabilidad en orden",
-      texto: "Escríbenos y revisamos tu situación fiscal.",
-      boton: "Hablar con un contador",
-      destino: "whatsapp",
-      mensajeWhatsapp: "Hola, me interesa LexyonDigital Contable: necesito apoyo con la contabilidad de mi negocio.",
-    },
-    relacionados: ["asesoria-legal", "automatizacion-agentes-ia"],
   },
 ];

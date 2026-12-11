@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { SERVICIOS } from "@/lib/servicios";
+import { CONFIG_DIRECTORIO, TIPOS_DIRECTORIO } from "@/lib/directorio";
 import {
   CORREO_CONTACTO,
   REDES_SOCIALES,
@@ -62,6 +63,13 @@ export default function ContactoPage() {
               <li key={s.slug}>
                 <Link href={`/servicios/${s.slug}`} className="text-[var(--color-marca)] hover:underline">
                   {s.nombre}
+                </Link>
+              </li>
+            ))}
+            {TIPOS_DIRECTORIO.map((t) => (
+              <li key={t}>
+                <Link href={CONFIG_DIRECTORIO[t].ruta} className="text-[var(--color-marca)] hover:underline">
+                  {CONFIG_DIRECTORIO[t].tituloListado.replace(/ en México$/, "")}
                 </Link>
               </li>
             ))}

@@ -5,7 +5,7 @@ import { ChatAnimado } from "@/components/hero/ChatAnimado";
 
 const BENEFICIOS = [
   "Agente de IA que atiende WhatsApp 24/7",
-  "Respaldo legal y contable siempre al día",
+  "Directorio de abogados y contadores verificados",
   "Capacitación práctica en Meta Ads",
 ];
 
@@ -74,7 +74,7 @@ const NODOS: Nodo[] = [
   {
     top: "62%",
     left: "62%",
-    label: "Legal y Contable",
+    label: "Directorio de profesionales",
     color: "marca",
     icono: (
       <svg width={ICONO_TAMAÑO} height={ICONO_TAMAÑO} viewBox="0 0 24 24" fill="none">
@@ -118,7 +118,7 @@ export function Hero() {
 
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 text-center sm:pb-20 sm:px-8 sm:pt-24">
         <span className="aparecer inline-block rounded-full border border-[var(--hero-borde)] bg-[var(--hero-chip)] px-3 py-1 text-xs font-medium uppercase tracking-wide text-[var(--hero-mute)] backdrop-blur">
-          Marketing · Legal · Contable · IA
+          IA · Marketing · Directorio de profesionales
         </span>
 
         <h1 className="mx-auto mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
@@ -135,10 +135,11 @@ export function Hero() {
         </h1>
 
         <p className="aparecer mx-auto mt-6 max-w-2xl text-base text-[var(--hero-mute)] [animation-delay:900ms] sm:text-lg">
-          <strong className="font-semibold text-[var(--hero-texto)]">LexyonDigital</strong> une capacitación en marketing, asesoría{" "}
-          <strong className="font-semibold text-[var(--hero-texto)]">legal y contable</strong> y un{" "}
+          <strong className="font-semibold text-[var(--hero-texto)]">LexyonDigital</strong> une un{" "}
           <strong className="font-semibold text-[var(--hero-texto)]">agente de IA</strong> que atiende a tus clientes por WhatsApp — sin que se te
-          escape ni un mensaje.
+          escape ni un mensaje —, capacitación en marketing y un{" "}
+          <strong className="font-semibold text-[var(--hero-texto)]">directorio de abogados, contadores y profesionales de la salud</strong>{" "}
+          verificados.
         </p>
 
         <div className="aparecer mt-9 flex flex-wrap justify-center gap-3 [animation-delay:1050ms]">

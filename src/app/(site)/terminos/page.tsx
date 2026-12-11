@@ -12,7 +12,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="10 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="11 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -29,10 +29,16 @@ export default function TerminosPage() {
         agente de atención por WhatsApp con inteligencia artificial, agentes de voz para llamadas telefónicas,
         gestión de contactos y pipelines de venta (CRM), agenda de citas, envío de campañas de correo
         electrónico, y generación de contenido (imágenes y video) con inteligencia artificial. Para despachos
-        jurídicos y contables incluye además expedientes, contabilidad e igualas (planes Despacho, sección 9); para
-        profesionales de la salud, el expediente clínico (sección 8.5); y el directorio público de abogados,
-        contadores y profesionales de la salud LexyonLegal, LexyonContable y LexyonSalud (sección 8). No todas las
-        funciones están disponibles en todos los planes.
+        jurídicos y contables incluye además herramientas para llevar expedientes, obligaciones fiscales e igualas
+        (planes Despacho, sección 9); para profesionales de la salud, el expediente clínico (sección 8.5); y el
+        directorio público de abogados, contadores y profesionales de la salud LexyonLegal, LexyonContable y
+        LexyonSalud (sección 8). No todas las funciones están disponibles en todos los planes.
+      </p>
+      <p>
+        <strong>LexyonDigital no presta servicios legales, contables, fiscales ni médicos.</strong> En esas áreas solo
+        operamos el directorio, que pone en contacto al público con profesionales independientes (sección 8.3), y
+        ofrecemos herramientas de software para esos profesionales. Ninguna página, mensaje, plantilla o respuesta del
+        agente de inteligencia artificial de LexyonDigital es asesoría profesional.
       </p>
 
       <h2>3. Registro y periodo de prueba</h2>
@@ -101,6 +107,15 @@ export default function TerminosPage() {
         servicio no se presta o se interrumpe por causas que nos sean imputables, te reembolsamos o bonificamos
         la parte proporcional, además de la bonificación que corresponda conforme a la Ley Federal de
         Protección al Consumidor.
+      </p>
+      <p>
+        <strong>Derecho de revocación.</strong> Como contratas a distancia, puedes revocar la contratación de un plan
+        de pago de la plataforma dentro de los 5 días hábiles siguientes a tu primer pago de ese plan, sin
+        responsabilidad alguna, escribiendo a{" "}
+        <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>. Cancelamos el plan y te
+        devolvemos el total pagado al mismo medio de pago dentro de los 5 días hábiles siguientes a tu aviso. Aplica a la
+        primera contratación de cada plan, no a sus renovaciones. Las páginas web tienen su propio derecho de revocación
+        (sección 4.1) y las recargas de saldo, el de la sección 6.
       </p>
       <p>
         Al alcanzar un límite de tu plan, lo que ya tienes sigue funcionando, pero no podrás crear más
@@ -249,9 +264,12 @@ export default function TerminosPage() {
         funciones se bloquean hasta que recargues.
       </p>
       <p>
-        Las recargas de saldo <strong>no son reembolsables</strong> en efectivo, salvo que la ley aplicable
-        disponga lo contrario o que el saldo no se pueda usar por causas que nos sean imputables; el saldo no
-        vence mientras tu cuenta esté activa. Un administrador de tu cuenta elige, dentro de la plataforma, cómo usar la inteligencia
+        Puedes revocar una recarga de saldo dentro de los 5 días hábiles siguientes a hacerla, escribiendo a{" "}
+        <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a>: te devolvemos la parte de esa
+        recarga que no hayas usado, al mismo medio de pago y dentro de los 5 días hábiles siguientes a tu aviso. Pasado
+        ese plazo, las recargas <strong>no son reembolsables</strong> en efectivo, salvo que la ley aplicable disponga
+        lo contrario o que el saldo no se pueda usar por causas que nos sean imputables; el saldo no vence mientras tu
+        cuenta esté activa. Un administrador de tu cuenta elige, dentro de la plataforma, cómo usar la inteligencia
         artificial: <strong>con los créditos de LexyonDigital</strong> (usamos nuestras credenciales y cada uso se
         descuenta de tu saldo según la tarifa del modelo, publicada en la <a href="/precios">página de precios</a>;
         al elegir esta opción aceptas estos términos y esas tarifas) o <strong>con sus propias credenciales</strong>{" "}
@@ -324,7 +342,7 @@ export default function TerminosPage() {
         pongan en riesgo nuestro acceso a la Plataforma de WhatsApp Business.
       </p>
 
-      <h3>7.1 Plantillas legales y asesoría</h3>
+      <h3>7.1 Plantillas legales</h3>
       <p>
         La plataforma ofrece plantillas de aviso de privacidad y de términos y condiciones que se llenan con los datos de tu
         negocio y que puedes editar y publicar en una página de LexyonDigital. Estas plantillas son un punto de partida
@@ -332,14 +350,9 @@ export default function TerminosPage() {
         garantiza que cumplan con la legislación aplicable a tu negocio ni que las acepten terceros (por ejemplo, Google u
         otros operadores al registrar tu marca RCS), y no es responsable de los daños, sanciones, reclamaciones o pérdidas
         que se deriven de su uso, de su contenido o de las modificaciones que hagas. Al publicarlas aceptas que eres el
-        único responsable de su contenido y de revisarlo, adaptarlo y, en su caso, validarlo con un especialista.
-      </p>
-      <p>
-        Si contratas la <strong>asesoría legal personalizada</strong> (precio por sesión publicado en la plataforma, con IVA
-        incluido, pagado con tarjeta o con tu saldo prepago), un especialista de LexyonDigital te contactará en un plazo
-        máximo de 24 horas para revisar el documento de que se trate. La asesoría se limita a la sesión contratada y a la
-        información que nos proporciones; no incluye representación legal ni trámites ante autoridades. El pago de la sesión
-        no es reembolsable una vez realizada.
+        único responsable de su contenido y de revisarlo, adaptarlo y, en su caso, validarlo con un especialista. Si
+        quieres que un abogado las revise, puedes buscar uno en el directorio LexyonLegal (sección 8); LexyonDigital no
+        presta ese servicio.
       </p>
 
       <h2 id="directorio">8. Directorio de abogados, contadores y profesionales de la salud (LexyonLegal, LexyonContable y LexyonSalud)</h2>

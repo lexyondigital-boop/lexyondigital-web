@@ -125,15 +125,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </div>
 
       <aside className="mt-12 rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6">
-        <p className="text-sm font-medium text-[var(--color-marca)]">¿Te ayudamos con esto?</p>
+        <p className="text-sm font-medium text-[var(--color-marca)]">{servicio.pregunta}</p>
         <p className="mt-1 text-lg font-semibold text-[var(--color-texto)]">{servicio.nombre}</p>
         <p className="mt-2 text-sm text-[var(--color-texto-mute)]">{servicio.resumen}</p>
         <Link
-          href={`/servicios/${servicio.slug}`}
+          href={servicio.href}
           className="mt-4 inline-block rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
           style={{ background: "var(--color-accion)", color: "var(--color-accion-fg)" }}
         >
-          Conocer el servicio
+          {servicio.boton}
         </Link>
       </aside>
     </article>

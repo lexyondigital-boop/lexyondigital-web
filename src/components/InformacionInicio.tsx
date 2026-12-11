@@ -40,21 +40,22 @@ const PUBLICO = [
   "Pymes y emprendedores que reciben clientes por WhatsApp y no alcanzan a contestar a tiempo.",
   "Negocios de servicios con agenda: consultorios, despachos, estéticas, talleres y servicios a domicilio.",
   "Equipos de ventas y cobranza que necesitan ordenar contactos, seguimientos y asignaciones.",
-  "Dueños de negocio que quieren aprender a anunciarse en Meta y tener su parte legal y contable en orden.",
+  "Dueños de negocio que quieren aprender a anunciarse en Meta.",
+  "Personas y negocios que buscan un abogado, contador o profesional de la salud con cédula revisada.",
 ];
 
 const BENEFICIOS = [
   { titulo: "Ningún mensaje sin respuesta", texto: "El agente de IA atiende de noche, en fines de semana y en horas pico." },
   { titulo: "Menos tareas repetitivas", texto: "Recordatorios, confirmaciones y seguimientos salen solos con las automatizaciones." },
   { titulo: "Todo tu negocio en un lugar", texto: "Clientes, conversaciones, citas y ventas en la misma plataforma, sin hojas sueltas." },
-  { titulo: "Respaldo profesional", texto: "Asesoría legal y contable y capacitación en marketing de parte del mismo equipo." },
+  { titulo: "Profesionales verificados", texto: "En nuestros directorios encuentras abogados, contadores y profesionales de la salud con cédula revisada, gratis y sin comisión." },
 ];
 
 const PREGUNTAS = [
   {
     pregunta: "¿Qué es LexyonDigital?",
     respuesta:
-      "Es una plataforma mexicana que combina un CRM con un agente de inteligencia artificial para WhatsApp, más servicios de capacitación en marketing digital, asesoría legal y contabilidad para negocios.",
+      "Es una plataforma mexicana que combina un CRM con un agente de inteligencia artificial para WhatsApp, más capacitación en marketing digital y un directorio de abogados, contadores y profesionales de la salud. No prestamos servicios legales, contables ni médicos: el directorio te conecta con profesionales independientes.",
   },
   {
     pregunta: "¿Cómo funciona el agente de IA en WhatsApp?",
@@ -63,7 +64,7 @@ const PREGUNTAS = [
   },
   {
     pregunta: "¿Puedo probarlo sin costo?",
-    respuesta: "Sí. Puedes registrarte y usar la plataforma gratis durante 7 días, sin tarjeta de crédito.",
+    respuesta: "Sí. Puedes registrarte y probar gratis el plan Esencial durante 7 días, sin tarjeta de crédito. Los demás planes se contratan directo.",
   },
   {
     pregunta: "¿Mis clientes saben que hablan con una IA?",

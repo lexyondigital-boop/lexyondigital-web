@@ -19,7 +19,7 @@ const URL_PPR = "https://elgueydeloseguross.com.mx/ppr";
 
 const TITULO = "Quiénes somos | LexyonDigital";
 const DESCRIPCION =
-  "Tecnología que trabaja para tu negocio, aunque tú no estés: agentes de IA para WhatsApp, marketing, asesoría legal, contable y de seguros con LexyonDigital.";
+  "Tecnología que trabaja para tu negocio, aunque tú no estés: agentes de IA para WhatsApp, marketing y directorio de abogados, contadores y salud.";
 
 export const metadata: Metadata = metadataPagina({ titulo: TITULO, descripcion: DESCRIPCION, ruta: "/acerca-de" });
 
@@ -173,33 +173,42 @@ export default function AcercaDePage() {
           ))}
 
           <div className={TARJETA}>
-            <h3 className="text-lg font-semibold text-[var(--color-texto)]">Red de especialistas</h3>
+            <h3 className="text-lg font-semibold text-[var(--color-texto)]">Directorio y aliados</h3>
             <p className="mt-2 text-sm leading-relaxed text-[var(--color-texto-mute)]">
-              Trabajamos con aliados de confianza y nosotros coordinamos todo para que no tengas que buscar por tu
-              cuenta:
+              No prestamos servicios legales, contables ni médicos: te conectamos con profesionales independientes,
+              gratis y sin comisión.
             </p>
             <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--color-texto-mute)]">
               <li className="flex gap-2.5">
                 <span className="text-[var(--color-en-vivo)]">✓</span>
                 <span>
-                  <strong className="font-semibold text-[var(--color-texto)]">Legal:</strong> trámites, contratos y
-                  asesoría jurídica.
+                  <strong className="font-semibold text-[var(--color-texto)]">Abogados:</strong> en{" "}
+                  <Link href="/abogados" className="text-[var(--color-marca)] hover:underline">LexyonLegal</Link> buscas
+                  por estado y especialidad y le escribes al que elijas.
                 </span>
               </li>
               <li className="flex gap-2.5">
                 <span className="text-[var(--color-en-vivo)]">✓</span>
                 <span>
-                  <strong className="font-semibold text-[var(--color-texto)]">Contable:</strong> impuestos,
-                  facturación y obligaciones fiscales.
+                  <strong className="font-semibold text-[var(--color-texto)]">Contadores:</strong> en{" "}
+                  <Link href="/contadores" className="text-[var(--color-marca)] hover:underline">LexyonContable</Link>,
+                  para impuestos, facturación y obligaciones fiscales.
                 </span>
               </li>
               <li className="flex gap-2.5">
                 <span className="text-[var(--color-en-vivo)]">✓</span>
                 <span>
-                  <strong className="font-semibold text-[var(--color-texto)]">Seguros y retiro:</strong> con nuestro
-                  aliado El Güey de los Seguros te ayudamos a armar tu Plan Personal de Retiro (PPR), una forma de
-                  hacer crecer tu dinero a largo plazo y recuperar impuestos cada año. Puedes empezar con lo que
-                  gastas en un fin de semana.
+                  <strong className="font-semibold text-[var(--color-texto)]">Salud:</strong> en{" "}
+                  <Link href="/salud" className="text-[var(--color-marca)] hover:underline">LexyonSalud</Link>, médicos,
+                  psicólogos, nutriólogos y más profesionales con cédula revisada.
+                </span>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="text-[var(--color-en-vivo)]">✓</span>
+                <span>
+                  <strong className="font-semibold text-[var(--color-texto)]">Seguros y retiro:</strong> nuestro
+                  aliado El Güey de los Seguros te orienta para armar tu Plan Personal de Retiro (PPR), un ahorro de
+                  largo plazo que puede darte beneficios fiscales según tu situación. Lo contratas directo con él.
                 </span>
               </li>
             </ul>

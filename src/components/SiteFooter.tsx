@@ -22,8 +22,8 @@ export function SiteFooter() {
         <div className="sm:col-span-2">
           <Logo tamaño="sm" />
           <p className="mt-3 max-w-xs text-sm text-[var(--color-texto-mute)]">
-            Marketing digital, respaldo legal y contable, y automatización con inteligencia artificial —
-            todo lo que un negocio necesita para crecer, en un solo lugar.
+            Automatización con inteligencia artificial, marketing digital y un directorio de abogados, contadores y
+            profesionales de la salud — todo lo que un negocio necesita para crecer, en un solo lugar.
           </p>
         </div>
 

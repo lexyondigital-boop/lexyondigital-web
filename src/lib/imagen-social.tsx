@@ -46,7 +46,7 @@ export async function imagenSocial() {
           Agente de IA que atiende WhatsApp 24/7, CRM y agenda de citas
         </div>
         <div style={{ display: "flex", marginTop: 24, fontSize: 30, color: "#c9c2e0" }}>
-          Marketing digital · Asesoría legal · Contabilidad
+          Marketing digital · Directorio de abogados, contadores y salud
         </div>
         <div style={{ display: "flex", marginTop: 40, fontSize: 26, color: "#35d6c4" }}>www.lexyondigital.com.mx</div>
       </div>

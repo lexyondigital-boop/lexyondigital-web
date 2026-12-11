@@ -3,8 +3,8 @@ import { URL_WHATSAPP } from "@/lib/sitio";
 
 // Sub-marcas con su propio look dentro del sitio: tema fijo (sin selector),
 // logo "LexyonLegal" / "LexyonContable", menú y pie de página propios.
-//   Legal:  todo /abogados (y /servicios/asesoria-legal)  -> tema Negro (naranja)
-//   Contable: todo /contadores (y /servicios/contabilidad) -> Blanco tornasol (turquesa)
+//   Legal:  todo /abogados  -> tema Negro (naranja)
+//   Contable: todo /contadores -> Blanco tornasol (turquesa)
 //   Salud: todo /salud -> Blanco tornasol con botones azul cielo (#8BADED)
 export type Submarca = "legal" | "contable" | "salud";
 
@@ -138,8 +138,8 @@ export const SUBMARCAS: Record<Submarca, ConfigSubmarca> = {
 };
 
 const RUTAS: Record<Submarca, string[]> = {
-  legal: ["/servicios/asesoria-legal", "/abogados"],
-  contable: ["/servicios/contabilidad", "/contadores"],
+  legal: ["/abogados"],
+  contable: ["/contadores"],
   salud: ["/salud"],
 };
 

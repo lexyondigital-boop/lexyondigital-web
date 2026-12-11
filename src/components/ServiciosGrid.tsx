@@ -8,19 +8,15 @@ import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
 // sitio externo de nuestro aliado, en pestaña nueva.
 const URL_PPR = "https://elgueydeloseguross.com.mx/ppr";
 
-// Las fichas de Legal y Contable llevan al directorio de su sub-marca
-// (/abogados, /contadores) con la descripción de ese directorio.
-const DIRECTORIO: Record<string, TipoDirectorio> = { "asesoria-legal": "legal", contabilidad: "contable" };
-
-function fichaDe(s: Servicio) {
-  const tipo = DIRECTORIO[s.slug];
-  if (!tipo) return { href: `/servicios/${s.slug}`, nombre: s.nombre, resumen: s.resumen };
-  const c = CONFIG_DIRECTORIO[tipo];
-  return { href: c.ruta, nombre: c.tituloListado.replace(/ en México$/, ""), resumen: c.descripcion };
-}
+// Tarjetas de los directorios (LexyonDigital no presta servicios legales ni
+// contables: en esas líneas solo opera el directorio de su sub-marca).
+const DIRECTORIOS: { tipo: TipoDirectorio; video: string }[] = [
+  { tipo: "legal", video: "abogados" },
+  { tipo: "contable", video: "contadores" },
+];
 
 // Servicios cuya tarjeta es un video corto (archivos en public/videos).
-const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia", "paginas-web-seo": "paginas-web", "capacitacion-marketing-digital": "capacitacion", "asesoria-legal": "abogados", contabilidad: "contadores" };
+const VIDEOS: Record<string, string> = { "automatizacion-agentes-ia": "agentes-ia", "paginas-web-seo": "paginas-web", "capacitacion-marketing-digital": "capacitacion" };
 
 const ICONOS: Record<string, React.ReactNode> = {
   "paginas-web-seo": (
@@ -34,23 +30,6 @@ const ICONOS: Record<string, React.ReactNode> = {
   "capacitacion-marketing-digital": (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
       <path d="M3 10v4l4 1 12 4V5L7 9l-4 1Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-    </svg>
-  ),
-  "asesoria-legal": (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M12 3v18M6 7l-3 6a3 3 0 0 0 6 0l-3-6ZM18 7l-3 6a3 3 0 0 0 6 0l-3-6ZM6 7h12"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  ),
-  contabilidad: (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-      <rect x="4" y="3.5" width="16" height="17" rx="1.8" stroke="currentColor" strokeWidth="1.7" />
-      <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
     </svg>
   ),
   "automatizacion-agentes-ia": (
@@ -78,7 +57,7 @@ export function ServiciosGrid() {
       <div className="mx-auto max-w-xl text-center">
         <h2 className="text-3xl font-bold text-[var(--color-texto)]">Nuestros servicios</h2>
         <p className="mt-3 text-[var(--color-texto-mute)]">
-          Todo lo que necesitas para operar, promocionar y proteger tu negocio, en un solo lugar.
+          Todo lo que necesitas para atender y promocionar tu negocio, y directorios para encontrar al profesional que buscas.
         </p>
       </div>
 
@@ -86,8 +65,8 @@ export function ServiciosGrid() {
         {SERVICIOS.map((s) => VIDEOS[s.slug] ? (
           <TarjetaVideo
             key={s.slug}
-            href={fichaDe(s).href}
-            nombre={fichaDe(s).nombre}
+            href={`/servicios/${s.slug}`}
+            nombre={s.nombre}
             video={`/videos/${VIDEOS[s.slug]}.mp4`}
             mudo={`/videos/${VIDEOS[s.slug]}-mudo.mp4`}
             portada={`/videos/${VIDEOS[s.slug]}.jpg`}
@@ -95,7 +74,7 @@ export function ServiciosGrid() {
         ) : (
           <Link
             key={s.slug}
-            href={fichaDe(s).href}
+            href={`/servicios/${s.slug}`}
             className="group rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6 transition-colors hover:border-[var(--color-borde-alto)]"
           >
             <span
@@ -104,13 +83,24 @@ export function ServiciosGrid() {
             >
               {ICONOS[s.slug]}
             </span>
-            <h3 className="mt-4 text-lg font-semibold text-[var(--color-texto)]">{fichaDe(s).nombre}</h3>
-            <p className="mt-2 text-sm text-[var(--color-texto-mute)]">{fichaDe(s).resumen}</p>
+            <h3 className="mt-4 text-lg font-semibold text-[var(--color-texto)]">{s.nombre}</h3>
+            <p className="mt-2 text-sm text-[var(--color-texto-mute)]">{s.resumen}</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[var(--color-marca)]">
               Saber más
               <span className="transition-transform group-hover:translate-x-0.5">→</span>
             </span>
           </Link>
+        ))}
+
+        {DIRECTORIOS.map((d) => (
+          <TarjetaVideo
+            key={d.tipo}
+            href={CONFIG_DIRECTORIO[d.tipo].ruta}
+            nombre={CONFIG_DIRECTORIO[d.tipo].tituloListado.replace(/ en México$/, "")}
+            video={`/videos/${d.video}.mp4`}
+            mudo={`/videos/${d.video}-mudo.mp4`}
+            portada={`/videos/${d.video}.jpg`}
+          />
         ))}
 
         <TarjetaVideo
