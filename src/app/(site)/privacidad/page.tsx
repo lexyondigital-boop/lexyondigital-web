@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout titulo="Aviso de Privacidad" actualizado="7 de diciembre de 2026">
+    <LegalLayout titulo="Aviso de Privacidad" actualizado="12 de diciembre de 2026">
       <h2>1. Identidad y domicilio del responsable</h2>
       <p>
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
@@ -32,7 +32,7 @@ export default function PrivacidadPage() {
 
       <h2>2. Datos personales que recabamos</h2>
       <p>Según cómo interactúes con nosotros, podemos recabar las siguientes categorías de datos:</p>
-      <h3>2.1 Si eres contacto de uno de nuestros clientes (atención por WhatsApp, llamadas o correo)</h3>
+      <h3>2.1 Si eres contacto de uno de nuestros clientes (atención por WhatsApp, Messenger, Instagram, llamadas o correo)</h3>
       <p>
         Cuando escribes al número de WhatsApp, recibes una llamada o un correo de un negocio que usa
         LexyonDigital para automatizar su atención, podemos recabar: tu nombre o nombre de perfil, número de
@@ -41,6 +41,20 @@ export default function PrivacidadPage() {
         imágenes por WhatsApp, ese archivo de audio o imagen (el audio de voz puede considerarse un dato
         sensible). Si el negocio usa nuestro agente de llamadas con inteligencia artificial, también se
         recaba la grabación y transcripción de la llamada.
+      </p>
+      <p>
+        Si escribes por <strong>Messenger</strong> a la Página de Facebook de un negocio, o por{" "}
+        <strong>mensaje directo de Instagram</strong> a su cuenta profesional, y ese negocio conectó esa Página o
+        cuenta a LexyonDigital, Meta nos entrega: el identificador que Meta te asigna para esa Página o cuenta
+        (no es tu número de teléfono ni tu usuario de Facebook), tu nombre y foto de perfil públicos cuando Meta
+        lo permite, el contenido de tus mensajes y los archivos que envíes (imágenes, audios, videos o documentos),
+        y las publicaciones o historias que compartas o en las que menciones a ese negocio dentro de la
+        conversación. No recibimos tu número de teléfono, tu correo ni tu lista de amigos, salvo que tú los
+        escribas en la conversación. Las respuestas, ya sea del agente de inteligencia artificial o de una persona
+        del equipo del negocio, se envían por medio de Meta desde la misma Página o cuenta a la que escribiste.
+        Tratamos estos datos por cuenta del negocio, para atender la conversación y registrarla en su CRM, igual
+        que los mensajes de WhatsApp. LexyonDigital no los usa para su propia publicidad ni los vende o comparte con
+        terceros fuera de los proveedores de la sección 4.
       </p>
       <p>
         Si el negocio te envía SMS o te llama desde un número telefónico gestionado en LexyonDigital, recabamos tu
@@ -117,7 +131,7 @@ export default function PrivacidadPage() {
       <h2>3. Finalidades del tratamiento</h2>
       <p>Usamos tus datos personales para las siguientes finalidades, necesarias para el servicio que contrataste o para el servicio que el negocio con el que interactúas nos contrató:</p>
       <ul>
-        <li>Operar el agente de inteligencia artificial que responde mensajes de WhatsApp, incluyendo generar respuestas automáticas con base en el contenido de la conversación.</li>
+        <li>Operar el agente de inteligencia artificial que responde mensajes de WhatsApp, Messenger e Instagram, incluyendo generar respuestas automáticas con base en el contenido de la conversación, y permitir que el equipo del negocio vea y conteste esas conversaciones.</li>
         <li>Agendar, reagendar o cancelar citas cuando lo solicites.</li>
         <li>Realizar o recibir llamadas telefónicas, incluyendo llamadas atendidas por un agente de voz con inteligencia artificial.</li>
         <li>Enviar correos electrónicos, SMS o campañas de mensajería autorizadas por el negocio del que eres contacto, y recibir tus respuestas.</li>
@@ -154,8 +168,8 @@ export default function PrivacidadPage() {
               <td>
                 <strong>Mensajería</strong>
               </td>
-              <td>Enviar y recibir los mensajes de WhatsApp.</td>
-              <td>Número, nombre de perfil y contenido de los mensajes</td>
+              <td>Enviar y recibir los mensajes de WhatsApp, Messenger e Instagram (Meta).</td>
+              <td>Número o identificador de Meta, nombre de perfil y contenido de los mensajes y archivos</td>
             </tr>
             <tr>
               <td>
@@ -262,7 +276,9 @@ export default function PrivacidadPage() {
         contacto se elimina del CRM de un negocio, el contenido de sus conversaciones asociadas también se
         elimina en ese momento. Los respaldos (backups) de la base de datos se conservan por un periodo
         adicional conforme a la política de nuestro proveedor de infraestructura, con el único fin de
-        recuperación ante fallas. Si quieres conocer más acerca de cómo solicitar la eliminación de tus datos,
+        recuperación ante fallas. Si un negocio desconecta su Página de Facebook o su cuenta de Instagram, dejamos de
+        recibir mensajes nuevos por ese medio; las conversaciones ya recibidas se conservan en su CRM hasta que el
+        negocio las elimine o se cancele su cuenta. Si quieres conocer más acerca de cómo solicitar la eliminación de tus datos,
         da clic en el siguiente enlace:{" "}
         <a href="https://app.lexyondigital.com.mx/eliminacion-de-datos" target="_blank" rel="noreferrer">
           Instrucciones de eliminación de datos
