@@ -57,6 +57,15 @@ export default function PrivacidadPage() {
         terceros fuera de los proveedores de la sección 4.
       </p>
       <p>
+        Si <strong>comentas una publicación</strong> de esa Página de Facebook o de esa cuenta de Instagram, y el
+        negocio activó la recepción de comentarios, Meta nos entrega tu comentario, tu nombre o usuario público,
+        el identificador de tu perfil y la publicación en la que comentaste. El negocio puede contestarte en
+        público, ocultar el comentario o enviarte un mensaje privado por Messenger o Instagram (Meta permite uno
+        por comentario, dentro de los 7 días siguientes); si lo configuró, ese mensaje se envía en automático
+        cuando tu comentario pide información. Si contestas ese mensaje, la conversación sigue como cualquier
+        mensaje de Messenger o Instagram. Los comentarios en grupos de Facebook no llegan a LexyonDigital.
+      </p>
+      <p>
         Si el negocio te envía SMS o te llama desde un número telefónico gestionado en LexyonDigital, recabamos tu
         número de teléfono, el contenido de los SMS que envías y recibes, la fecha, hora y duración de las
         llamadas y, cuando el negocio lo tiene activado, la <strong>grabación de la llamada</strong>. Al inicio de
@@ -131,7 +140,7 @@ export default function PrivacidadPage() {
       <h2>3. Finalidades del tratamiento</h2>
       <p>Usamos tus datos personales para las siguientes finalidades, necesarias para el servicio que contrataste o para el servicio que el negocio con el que interactúas nos contrató:</p>
       <ul>
-        <li>Operar el agente de inteligencia artificial que responde mensajes de WhatsApp, Messenger e Instagram, incluyendo generar respuestas automáticas con base en el contenido de la conversación, y permitir que el equipo del negocio vea y conteste esas conversaciones.</li>
+        <li>Operar el agente de inteligencia artificial que responde mensajes de WhatsApp, Messenger e Instagram, incluyendo generar respuestas automáticas con base en el contenido de la conversación, y permitir que el equipo del negocio vea y conteste esas conversaciones y los comentarios de sus publicaciones de Facebook e Instagram.</li>
         <li>Agendar, reagendar o cancelar citas cuando lo solicites.</li>
         <li>Realizar o recibir llamadas telefónicas, incluyendo llamadas atendidas por un agente de voz con inteligencia artificial.</li>
         <li>Enviar correos electrónicos, SMS o campañas de mensajería autorizadas por el negocio del que eres contacto, y recibir tus respuestas.</li>
@@ -168,8 +177,8 @@ export default function PrivacidadPage() {
               <td>
                 <strong>Mensajería</strong>
               </td>
-              <td>Enviar y recibir los mensajes de WhatsApp, Messenger e Instagram (Meta).</td>
-              <td>Número o identificador de Meta, nombre de perfil y contenido de los mensajes y archivos</td>
+              <td>Enviar y recibir los mensajes de WhatsApp, Messenger e Instagram, y los comentarios de las publicaciones (Meta).</td>
+              <td>Número o identificador de Meta, nombre de perfil y contenido de los mensajes, comentarios y archivos</td>
             </tr>
             <tr>
               <td>
