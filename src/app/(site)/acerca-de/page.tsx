@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataPagina } from "@/lib/metadata-pagina";
 
+// Vigencia de los talleres y la consultoría sin costo (Profeco: toda
+// promoción con su vigencia a la vista). Al vencer, quitar las etiquetas.
+const VIGENCIA_GRATIS = "31 de enero de 2027";
+
 // Quiénes somos. Reemplaza el placeholder "Próximamente" que tenía esta
 // ruta -- se mantiene /acerca-de (ya enlazada en el header y conocida por
 // Google) en vez de abrir una página nueva.
@@ -54,14 +58,14 @@ const QUE_HACEMOS: {
     titulo: "Talleres personalizados de marketing",
     texto:
       "Sesiones prácticas en línea, diseñadas para tu negocio y no como cursos genéricos. Te enseñamos a crear contenido para redes sociales, entender a tu cliente ideal, hacer campañas en Meta, Instagram y TikTok y convertir seguidores en clientes. Sales de cada taller con un plan que puedes aplicar desde el día siguiente.",
-    etiqueta: "Sin costo por tiempo limitado",
+    etiqueta: `Sin costo por tiempo limitado, hasta el ${VIGENCIA_GRATIS}`,
     boton: { texto: "Agenda tu taller gratis", href: `${ENLACE_AGENDA}?tipo=taller` },
   },
   {
     titulo: "Consultoría personalizada de negocio",
     texto:
       "Un especialista revisa tu negocio contigo en una sesión en línea para encontrar oportunidades de crecimiento: nuevos servicios, canales de venta, procesos que se pueden automatizar y áreas donde estás perdiendo tiempo o dinero. Después te acompañamos con asesoría para que las ideas se conviertan en resultados.",
-    etiqueta: "Sin costo por tiempo limitado",
+    etiqueta: `Sin costo por tiempo limitado, hasta el ${VIGENCIA_GRATIS}`,
     boton: { texto: "Agenda tu consultoría gratis", href: `${ENLACE_AGENDA}?tipo=consultoria` },
   },
   {

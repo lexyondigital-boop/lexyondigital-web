@@ -5,7 +5,7 @@ import { BotonFijo } from "@/components/landing/BotonFijo";
 import { DemoChat } from "@/components/landing/DemoChat";
 import { Giros } from "@/components/landing/Giros";
 import { VideoLanding } from "@/components/landing/VideoLanding";
-import { VIDEO_PROPIO, VIDEO_YOUTUBE } from "@/lib/landing-agentes-ia";
+import { VIDEO_PROPIO, VIDEO_YOUTUBE, VIGENCIA_OFERTA } from "@/lib/landing-agentes-ia";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { PAQUETES, pesos, type Paquete } from "@/lib/planes";
 import { SERVICIOS } from "@/lib/servicios";
@@ -32,7 +32,7 @@ const PREGUNTAS: [string, string][] = [
   ["¿La conexión con WhatsApp es oficial?", "Sí. Somos Proveedor de Tecnología de Meta (Tech Provider) y usamos la API oficial de WhatsApp Business."],
   ["¿Puedo seguir usando WhatsApp en mi celular?", "Sí. Sigues usando tu app de WhatsApp Business con el mismo número."],
   ["¿Cuánto pago por las conversaciones?", "Los cargos de WhatsApp los cobra Meta según su tarifa y los pagas directo con tu tarjeta, sin recargos nuestros. La mensualidad de LexyonDigital es aparte."],
-  ["¿Necesito saber de tecnología?", "No. En la prueba te asesoramos de forma personalizada y, por tiempo limitado, te lo configuramos gratis al contratar tu primer mes."],
+  ["¿Necesito saber de tecnología?", `No. En la prueba te asesoramos de forma personalizada y, por tiempo limitado (hasta el ${VIGENCIA_OFERTA}), te lo configuramos gratis al contratar tu primer mes.`],
   ["¿Quién ve las conversaciones?", "Cada cuenta es independiente y solo tu equipo con permisos ve las conversaciones."],
   ["¿Da diagnósticos o asesoría legal?", "No. Informa y agenda; la atención profesional la das tú."],
   ["¿Puedo cancelar?", "Sí, cuando quieras y sin penalización. Si cancelas, tus datos se eliminan a los 30 días."],
@@ -164,7 +164,7 @@ export default function LandingAgentesIA() {
   <h2>Empieza en tres pasos</h2>
   <ol>
     <li><h3>Conecta tu WhatsApp</h3><p>Vinculas tu número con WhatsApp Business de Meta desde la plataforma.</p></li>
-    <li><h3>Enséñale tu negocio</h3><p>Cargas servicios, horarios y respuestas frecuentes. Te asesoramos en la prueba y, por tiempo limitado, te lo configuramos gratis al contratar.</p></li>
+    <li><h3>Enséñale tu negocio</h3><p>Cargas servicios, horarios y respuestas frecuentes. Te asesoramos en la prueba y, por tiempo limitado (hasta el {VIGENCIA_OFERTA}), te lo configuramos gratis al contratar.</p></li>
     <li><h3>Actívalo y mide</h3><p>Empieza a atender y tú ves cada conversación, cita y contacto.</p></li>
   </ol>
 </div></section>
@@ -199,7 +199,7 @@ export default function LandingAgentesIA() {
       </div>
     ))}
   </div>
-  <p className="nota">7 días gratis, sin tarjeta de crédito. Los cargos de WhatsApp los pagas directo a Meta. Algunos modelos de IA gastan más de una respuesta. La configuración es gratis por tiempo limitado al contratar tu primer mes, en los tres planes; incluye conexión con Meta, agente de IA, plantillas y flujos.</p>
+  <p className="nota">7 días gratis, sin tarjeta de crédito. Los cargos de WhatsApp los pagas directo a Meta. Algunos modelos de IA gastan más de una respuesta. La configuración es gratis por tiempo limitado, al contratar tu primer mes hasta el {VIGENCIA_OFERTA}, en los tres planes; incluye conexión con Meta, agente de IA, plantillas y flujos.</p>
 </div></section>
 
 <section className="sec faq"><div className="w g">
