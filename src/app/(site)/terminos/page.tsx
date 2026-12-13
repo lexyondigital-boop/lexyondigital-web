@@ -12,7 +12,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="11 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="13 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -437,6 +437,34 @@ export default function TerminosPage() {
           Si cancelas tu plan, descarga o imprime los expedientes que debas conservar antes de que se elimine la cuenta
           (30 días después de la cancelación): al eliminarse, los expedientes se borran y no se pueden recuperar.
         </li>
+      </ul>
+
+      <h3 id="resenas">8.6 Calificaciones y comentarios</h3>
+      <p>
+        Cualquier persona puede calificar de 1 a 5 estrellas a un profesional del directorio y dejarle un comentario. Para enviarla da
+        su nombre, apellido, teléfono y correo, que solo usa LexyonDigital para validar la reseña; en el sitio y para el profesional
+        solo se muestra su nombre (ver el aviso de privacidad clientes de cada directorio).
+      </p>
+      <ul>
+        <li>
+          La reseña debe ser sobre una atención que recibiste de ese profesional, verdadera y escrita por ti. Solo se permite una por
+          correo para cada profesional.
+        </li>
+        <li>
+          No publicamos reseñas con insultos, amenazas, lenguaje discriminatorio, datos personales (tuyos o de otras personas), detalles
+          de un asunto o de tu salud, publicidad, enlaces, ni reseñas falsas, pagadas o escritas por el propio profesional o alguien
+          de su despacho o consultorio.
+        </li>
+        <li>
+          El equipo revisa cada reseña antes de publicarla y puede no publicarla o retirarla cuando no cumpla estas reglas o ante
+          una queja fundada. Publicar una reseña no significa que LexyonDigital confirme lo que dice: son opiniones de quien las
+          escribe.
+        </li>
+        <li>
+          Los profesionales no pueden pagar para quitar reseñas ni para mejorar su calificación. Si eres profesional y crees que una
+          reseña no cumple estas reglas, escríbenos y la revisamos.
+        </li>
+        <li>Puedes pedir que borremos tu reseña en cualquier momento.</li>
       </ul>
 
       <h2 id="despacho">9. Planes Despacho Pro y Despacho IA</h2>

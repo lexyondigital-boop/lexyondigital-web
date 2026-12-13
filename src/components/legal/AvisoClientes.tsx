@@ -29,7 +29,7 @@ export function metadataAvisoClientes(tipo: TipoDirectorio): Metadata {
   const c = CONFIG_DIRECTORIO[tipo];
   return metadataPagina({
     titulo: `Aviso de privacidad clientes — ${c.marca}`,
-    descripcion: `Cómo trata ${c.marca} los datos de quienes buscan ${c.singular}: solicitudes a ${c.plural} del directorio, WhatsApp, cookies y derechos ARCO.`,
+    descripcion: `Cómo trata ${c.marca} los datos de quienes buscan ${c.singular}: solicitudes y reseñas a ${c.plural} del directorio, WhatsApp, cookies y derechos ARCO.`,
     ruta: `${c.ruta}/privacidad/clientes`,
   });
 }
@@ -76,6 +76,11 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
       `Los mismos datos, como contacto en el CRM de LexyonDigital (línea ${c.marca})`,
       "Mientras sea necesario para dar seguimiento a tu solicitud o hasta que nos pidas borrarlos",
     ],
+    [
+      `Reseña de un ${c.singular}`,
+      "Nombre, apellido, teléfono, correo, calificación, comentario (opcional) y perfil que calificaste",
+      "Publicada: mientras siga publicada y exista el perfil. Rechazada: se borra a los 90 días. Puedes pedir que la borremos antes",
+    ],
     ["Conversaciones con nosotros", "Número de WhatsApp, nombre de perfil, correo y mensajes", "Mientras sea necesario para atenderte o hasta que nos pidas borrarlas"],
     ["Seguridad de formularios", "Dirección IP cifrada; verificación anti-robots", "IP cifrada: 12 meses"],
     ["Preferencia de cookies", "Si aceptaste o rechazaste (en tu navegador)", "12 meses"],
@@ -86,7 +91,8 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
     <LegalLayout titulo="Aviso de privacidad clientes" actualizado={ACTUALIZADO_AVISOS} volver={{ href: c.ruta, texto: `Volver a ${c.marca}` }}>
       <p>
         Este aviso es para las personas que <strong>buscan un {c.singular}</strong> en <Link href={c.ruta}>{c.marca}</Link>: quienes
-        visitan el directorio de {c.plural}, envían una solicitud a un {c.singular} o nos escriben por WhatsApp o correo. Te explica qué
+        visitan el directorio de {c.plural}, envían una solicitud a un {c.singular}, califican a un {c.singular} o nos escriben por
+        WhatsApp o correo. Te explica qué
         datos tratamos, para qué, con quién los compartimos, cuánto tiempo los guardamos y cómo ejercer tus derechos, conforme a la
         Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).
       </p>
@@ -125,6 +131,10 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
         <li>
           Cuando envías una solicitud a un {c.singular} desde su perfil: tu nombre, teléfono, correo (opcional) y el mensaje que
           escribes.
+        </li>
+        <li>
+          Cuando calificas a un {c.singular}: tu nombre, apellido, teléfono, correo, la calificación (de 1 a 5 estrellas) y el comentario
+          que escribes, si escribes uno.
         </li>
         <li>Cuando nos escribes por WhatsApp: tu número, tu nombre de perfil y tus mensajes.</li>
         <li>Cuando nos escribes por correo: tu correo, tu nombre y lo que nos cuentas.</li>
@@ -172,15 +182,41 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
         {c.plural} del directorio.
       </p>
 
-      <h3>{n("usos")}.5 Lo que no hacemos</h3>
+      <h3 id="resenas" className="scroll-mt-24">
+        {n("usos")}.5 Publicar tu reseña
+      </h3>
+      <p>
+        Cuando calificas a un {c.singular}, usamos tu nombre, apellido, teléfono y correo <strong>solo para validar tu reseña</strong>:
+        confirmar que la escribió una persona real, evitar reseñas falsas o repetidas (una por correo para cada {c.singular}) y, si hace
+        falta, contactarte para aclarar algo de lo que escribiste. El equipo de {c.marca} revisa cada reseña antes de publicarla y puede
+        no publicarla o retirarla si no cumple las reglas de los Términos.
+      </p>
       <ul>
-        <li>No te enviamos publicidad por haber enviado una solicitud.</li>
+        <li>
+          En el perfil público y en el panel del {c.singular} <strong>solo se muestra tu nombre</strong> (sin apellido), tu calificación,
+          tu comentario y el mes en que se publicó.
+        </li>
+        <li>
+          <strong>No le compartimos al {c.singular} tu apellido, teléfono ni correo</strong>, y no los agregamos a ningún CRM ni lista de
+          contactos: solo los ve el equipo de LexyonDigital que revisa las reseñas.
+        </li>
+        <li>
+          {e.sensibles
+            ? "No escribas en tu comentario diagnósticos, tratamientos ni otros datos de tu salud: si los escribes, no publicamos la reseña."
+            : "No escribas en tu comentario detalles de tu asunto ni datos de otras personas: si los escribes, no publicamos la reseña."}
+        </li>
+        <li>Lo hacemos con tu consentimiento, que nos das al marcar la casilla del formulario de la reseña.</li>
+      </ul>
+
+      <h3>{n("usos")}.6 Lo que no hacemos</h3>
+      <ul>
+        <li>No te enviamos publicidad por haber enviado una solicitud o una reseña.</li>
         <li>No compartimos tu solicitud con {c.plural} distintos del que elegiste.</li>
         <li>No creamos perfiles de comportamiento ni tomamos decisiones automatizadas sobre ti.</li>
         <li>No vendemos tus datos.</li>
       </ul>
 
-      <h3>{n("usos")}.6 Qué no escribir en tu mensaje</h3>
+      <h3>{n("usos")}.7 Qué no escribir en tu mensaje</h3>
       {e.sensibles ? (
         <p>
           {e.sensibles} En el mensaje basta con contar brevemente qué necesitas; {e.ejemploMensaje}
@@ -193,7 +229,7 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
       )}
       <p>{e.noEscribir}</p>
 
-      <h3>{n("usos")}.7 Menores de edad</h3>
+      <h3>{n("usos")}.8 Menores de edad</h3>
       <p>
         El directorio está dirigido a personas mayores de 18 años. Si eres menor, pide a tu madre, padre o tutor que haga la solicitud
         por ti.
@@ -217,6 +253,11 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
       <T id="compartimos" />
       <h3>El {c.singular} que elegiste</h3>
       <p>Solo él recibe tu solicitud (sección {n("usos")}.1). A partir de ahí, es responsable de tus datos.</p>
+      <h3>Público del directorio</h3>
+      <p>
+        Si calificas a un {c.singular}, cualquier persona que visite su perfil verá tu nombre (sin apellido), tu calificación y tu
+        comentario. El {c.singular} ve lo mismo; no recibe tus demás datos (sección {n("usos")}.5).
+      </p>
       <h3>Proveedores</h3>
       <Proveedores />
       <h3>Autoridades</h3>
@@ -244,7 +285,8 @@ export function AvisoClientes({ tipo }: { tipo: TipoDirectorio }) {
       <p>
         Conservamos tus datos solo el tiempo necesario para cada finalidad. Al terminar, los bloqueamos (solo podrán usarse para
         atender responsabilidades legales) y después los borramos (artículo 10 de la LFPDPPP). Una tarea automática diaria borra las IP
-        cifradas a los 12 meses y las solicitudes de perfiles dados de baja a los 12 meses de la baja. Los plazos de cada actividad
+        cifradas a los 12 meses y las solicitudes de perfiles dados de baja a los 12 meses de la baja. Las reseñas rechazadas se borran
+        a los 90 días, y las publicadas se borran junto con el perfil del {c.singular} o cuando nos pidas borrarlas. Los plazos de cada actividad
         están en el <a href="#anexo">anexo</a>.
       </p>
       <p>

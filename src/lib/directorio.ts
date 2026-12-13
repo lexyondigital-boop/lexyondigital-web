@@ -142,11 +142,34 @@ export type PerfilPublico = {
   // de Stripe en la plataforma. Las redes sociales solo se muestran fuera
   // del plan Directorio (gratis) -- ver redesVisibles.
   plan: "directorio" | "despacho" | "despacho_ia";
+  // Promedio y total de las reseñas publicadas (los mantiene la plataforma,
+  // migración 20270521000000_directorio_resenas.sql).
+  calificacion_promedio: number | string | null;
+  calificaciones_total: number;
   redes_sociales: Record<string, string | null> | null;
 };
 
 const COLUMNAS =
-  "id, tipo, slug, nombre, despacho, titulo, descripcion, especialidades, estado, ciudad, modalidad, anios_experiencia, sitio_web, cedula_verificada, destacado, foto_url, publicado_en, plan, redes_sociales";
+  "id, tipo, slug, nombre, despacho, titulo, descripcion, especialidades, estado, ciudad, modalidad, anios_experiencia, sitio_web, cedula_verificada, destacado, foto_url, publicado_en, plan, redes_sociales, calificacion_promedio, calificaciones_total";
+
+// Reseña publicada tal como la ve el público: solo el nombre (sin apellido)
+// de quien calificó. Los demás datos (apellido, teléfono y correo) solo los
+// ve el equipo de LexyonDigital en la plataforma.
+export type ResenaPublica = { id: string; nombre: string; estrellas: number; comentario: string | null; publicada_en: string | null };
+
+export async function resenasPublicas(perfilId: string): Promise<ResenaPublica[]> {
+  const sb = cliente();
+  if (!sb) return [];
+  const { data, error } = await sb.rpc("directorio_resenas_publicas", { p_perfil_id: perfilId, p_limite: 50 });
+  if (error) return [];
+  return ((data ?? []) as ResenaPublica[]).map((r) => ({ ...r, nombre: (r.nombre ?? "").trim().split(/\s+/)[0] || "Anónimo" }));
+}
+
+export function promedioDe(p: Pick<PerfilPublico, "calificacion_promedio" | "calificaciones_total">): number | null {
+  if (!p.calificaciones_total || p.calificacion_promedio === null || p.calificacion_promedio === undefined) return null;
+  const n = Number(p.calificacion_promedio);
+  return Number.isFinite(n) ? n : null;
+}
 
 // Visibles en el perfil solo mientras la cuenta siga en un plan Despacho:
 // si baja al plan Directorio, los iconos se ocultan solos sin borrar lo que

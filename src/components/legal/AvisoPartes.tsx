@@ -7,7 +7,7 @@ import Link from "next/link";
 // Posesión de los Particulares publicada en el DOF el 20 de marzo de 2025.
 
 export const CORREO_PRIVACIDAD = "privacidad@lexyondigital.com.mx";
-export const ACTUALIZADO_AVISOS = "7 de diciembre de 2026";
+export const ACTUALIZADO_AVISOS = "13 de diciembre de 2026";
 
 export function CorreoPrivacidad() {
   return <a href={`mailto:${CORREO_PRIVACIDAD}`}>{CORREO_PRIVACIDAD}</a>;

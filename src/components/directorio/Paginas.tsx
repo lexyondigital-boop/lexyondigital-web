@@ -13,12 +13,15 @@ import {
   MODALIDADES,
   nombreVisible,
   perfilPorSlug,
+  promedioDe,
+  resenasPublicas,
   redesVisibles,
   type Especialidad,
   type PerfilPublico,
   type TipoDirectorio,
 } from "@/lib/directorio";
 import { SolicitudForm } from "@/components/directorio/SolicitudForm";
+import { ResenaForm } from "@/components/directorio/ResenaForm";
 import { RegistroDirectorioForm } from "@/components/directorio/RegistroDirectorioForm";
 import { RedesSociales } from "@/components/directorio/RedesSociales";
 
@@ -45,6 +48,22 @@ function jsonLd(datos: unknown) {
 function urlWhatsapp(linea: string): string {
   return `${URL_WHATSAPP}?text=${encodeURIComponent(`Hola, ${linea}. Busco un profesional en el directorio.`)}`;
 }
+
+function Estrellas({ n, className = "" }: { n: number; className?: string }) {
+  const llenas = Math.max(0, Math.min(5, Math.round(n)));
+  return (
+    <span className={`tracking-tight ${className}`} aria-hidden="true">
+      <span className="text-amber-400">{"★".repeat(llenas)}</span>
+      <span className="text-[var(--color-borde)]">{"★".repeat(5 - llenas)}</span>
+    </span>
+  );
+}
+
+function textoCalificaciones(total: number) {
+  return `${total} ${total === 1 ? "calificación" : "calificaciones"}`;
+}
+
+const FECHA_RESENA = new Intl.DateTimeFormat("es-MX", { month: "long", year: "numeric" });
 
 function Aviso({ tipo }: { tipo: TipoDirectorio }) {
   const c = CONFIG_DIRECTORIO[tipo];
@@ -115,6 +134,13 @@ function TarjetaPerfil({ p, nombres }: { p: PerfilPublico; nombres: Map<string, 
             </Link>
           </h2>
           {p.despacho && <p className="text-sm text-[var(--color-texto-mute)]">{p.despacho}</p>}
+          {promedioDe(p) !== null && (
+            <p className="mt-1 flex items-center gap-1.5 text-sm" aria-label={`${promedioDe(p)} de 5 estrellas, ${textoCalificaciones(p.calificaciones_total)}`}>
+              <Estrellas n={promedioDe(p)!} />
+              <span className="font-semibold text-[var(--color-texto)]">{promedioDe(p)!.toFixed(1)}</span>
+              <span className="text-xs text-[var(--color-texto-mute)]">({p.calificaciones_total})</span>
+            </p>
+          )}
         </div>
       </div>
       <p className="mt-1 text-sm text-[var(--color-texto-mute)]">
@@ -270,6 +296,8 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
   const { slug } = await params;
   const [p, especialidades] = await Promise.all([perfilPorSlug(tipo, slug), especialidadesDe(tipo)]);
   if (!p) notFound();
+  const resenas = await resenasPublicas(p.id);
+  const promedio = promedioDe(p);
   const c = CONFIG_DIRECTORIO[tipo];
   const nombres = new Map(especialidades.map((e: Especialidad) => [e.clave, e.nombre]));
   const url = `${URL_SITIO}${c.ruta}/${p.slug}`;
@@ -292,6 +320,10 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
             knowsAbout: p.especialidades.map((e) => nombres.get(e) ?? e),
             sameAs: [p.sitio_web, ...redes.map((r) => r.url)].filter(Boolean).length ? [p.sitio_web, ...redes.map((r) => r.url)].filter(Boolean) : undefined,
             image: p.foto_url ?? undefined,
+            aggregateRating:
+              promedio !== null
+                ? { "@type": "AggregateRating", ratingValue: promedio, reviewCount: p.calificaciones_total, bestRating: 5, worstRating: 1 }
+                : undefined,
           },
           {
             "@type": "BreadcrumbList",
@@ -326,6 +358,13 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
               </div>
               <h1 className="mt-3 text-balance text-3xl font-bold leading-tight text-[var(--color-texto)] sm:text-4xl">{nombre}</h1>
               {p.despacho && <p className="mt-1 text-lg text-[var(--color-texto-mute)]">{p.despacho}</p>}
+              {promedio !== null && (
+                <a href="#resenas" className="mt-2 flex w-fit items-center gap-2 text-sm hover:underline">
+                  <Estrellas n={promedio} className="text-lg" />
+                  <span className="font-semibold text-[var(--color-texto)]">{promedio.toFixed(1)}</span>
+                  <span className="text-[var(--color-texto-mute)]">({textoCalificaciones(p.calificaciones_total)})</span>
+                </a>
+              )}
               <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
                 {p.ciudad}, {p.estado}
                 {p.anios_experiencia != null && p.anios_experiencia > 0 ? ` · ${p.anios_experiencia} años de experiencia` : ""}
@@ -362,6 +401,41 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
               </a>
             </p>
           )}
+
+          <section id="resenas" className="mt-10 scroll-mt-24 border-t border-[var(--color-borde)] pt-8">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--color-texto-mute)]">Calificaciones y comentarios</h2>
+            {promedio !== null ? (
+              <div className="mt-3 flex items-center gap-3">
+                <span className="text-4xl font-bold text-[var(--color-texto)]">{promedio.toFixed(1)}</span>
+                <div>
+                  <Estrellas n={promedio} className="text-xl" />
+                  <p className="text-sm text-[var(--color-texto-mute)]">{textoCalificaciones(p.calificaciones_total)}</p>
+                </div>
+              </div>
+            ) : (
+              <p className="mt-3 text-sm text-[var(--color-texto-mute)]">Aún no tiene calificaciones. Si te atendió, sé la primera persona en calificarle.</p>
+            )}
+            {resenas.length > 0 && (
+              <ul className="mt-5 space-y-4">
+                {resenas.map((r) => (
+                  <li key={r.id} className="rounded-xl border border-[var(--color-borde)] p-4">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <Estrellas n={r.estrellas} />
+                      <span className="sr-only">{r.estrellas} de 5 estrellas</span>
+                      <span className="font-semibold text-[var(--color-texto)]">{r.nombre}</span>
+                      {r.publicada_en && <span className="text-xs text-[var(--color-texto-mute)]">{FECHA_RESENA.format(new Date(r.publicada_en))}</span>}
+                    </div>
+                    {r.comentario && <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-[var(--color-texto)]">{r.comentario}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ResenaForm slug={p.slug} nombre={nombre} tipo={tipo} />
+            <p className="mt-3 text-xs text-[var(--color-texto-mute)]">
+              Las calificaciones son opiniones de personas que dicen haber sido atendidas. {CONFIG_DIRECTORIO[tipo].marca} las revisa antes de
+              publicarlas para evitar insultos, datos personales o reseñas falsas, pero no confirma su contenido.
+            </p>
+          </section>
 
           <Aviso tipo={tipo} />
         </div>

@@ -82,6 +82,12 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       "El cliente",
       "Mientras exista tu perfil y hasta 12 meses después de tu baja",
     ],
+    [
+      "Calificaciones y comentarios",
+      "Calificación, comentario y nombre (sin apellido) de quien te calificó, publicados en tu perfil",
+      "Las personas que te califican",
+      "Mientras la reseña siga publicada y exista tu perfil",
+    ],
     ["Seguridad de formularios", "Dirección IP cifrada; verificación anti-robots", "Automática", "IP cifrada: 12 meses"],
     [
       "Cuenta y panel",
@@ -291,6 +297,12 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
         del cliente.
       </p>
       <p>También guardamos una copia para dar seguimiento a la solicitud, por ejemplo, para atender una queja del cliente.</p>
+      <p id="calificaciones" className="scroll-mt-24">
+        <strong>Calificaciones y comentarios.</strong> Las personas pueden calificarte de 1 a 5 estrellas y dejar un comentario en tu
+        perfil. El equipo revisa cada reseña antes de publicarla. En tu perfil se muestran el promedio, el número de calificaciones y las
+        reseñas publicadas, con el nombre de quien calificó (sin apellido); por privacidad, no te compartimos su apellido, teléfono ni
+        correo. Si crees que una reseña es falsa o no cumple las reglas de los Términos, escríbenos y la revisamos.
+      </p>
 
       <h3>{n("usos")}.5 Cuenta en la plataforma</h3>
       <p>
