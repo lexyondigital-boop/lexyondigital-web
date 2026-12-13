@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout titulo="Aviso de Privacidad" actualizado="12 de diciembre de 2026">
+    <LegalLayout titulo="Aviso de Privacidad" actualizado="13 de diciembre de 2026">
       <h2>1. Identidad y domicilio del responsable</h2>
       <p>
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
@@ -219,7 +219,7 @@ export default function PrivacidadPage() {
               <td>
                 <strong>Alojamiento y almacenamiento en la nube</strong>
               </td>
-              <td>Guardar la información en la base de datos y el almacenamiento de archivos.</td>
+              <td>Guardar la información en la base de datos y el almacenamiento de archivos, y sus copias de seguridad cifradas.</td>
               <td>Toda la información de la plataforma</td>
             </tr>
             <tr>
@@ -283,9 +283,9 @@ export default function PrivacidadPage() {
         que eres contacto o mientras tu cuenta de plataforma esté activa. Si una cuenta de plataforma se
         cancela, sus datos asociados se eliminan de forma automática a los 30 días de la cancelación. Si un
         contacto se elimina del CRM de un negocio, el contenido de sus conversaciones asociadas también se
-        elimina en ese momento. Los respaldos (backups) de la base de datos se conservan por un periodo
-        adicional conforme a la política de nuestro proveedor de infraestructura, con el único fin de
-        recuperación ante fallas. Si un negocio desconecta su Página de Facebook o su cuenta de Instagram, dejamos de
+        elimina en ese momento. Las copias de seguridad (respaldos) cifradas de la base de datos y de los
+        archivos se conservan hasta 30 días (copias diarias) y hasta 12 meses (una copia al mes), con el único
+        fin de recuperar la información ante fallas, y después se borran solas. Si un negocio desconecta su Página de Facebook o su cuenta de Instagram, dejamos de
         recibir mensajes nuevos por ese medio; las conversaciones ya recibidas se conservan en su CRM hasta que el
         negocio las elimine o se cancele su cuenta. Si quieres conocer más acerca de cómo solicitar la eliminación de tus datos,
         da clic en el siguiente enlace:{" "}

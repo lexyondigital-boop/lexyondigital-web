@@ -50,7 +50,7 @@ export function Responsable({ marca, linea }: { marca?: string; linea?: string }
 export type Proveedor = { categoria: string; que: string };
 
 export const PROVEEDORES_BASE: Proveedor[] = [
-  { categoria: "Alojamiento y almacenamiento en la nube", que: "Guardar la información del directorio, las fotografías y las cuentas, y operar el inicio de sesión" },
+  { categoria: "Alojamiento y almacenamiento en la nube", que: "Guardar la información del directorio, las fotografías y las cuentas, operar el inicio de sesión y guardar copias de seguridad cifradas" },
   { categoria: "Servidores y correo electrónico", que: "Hacer funcionar el sitio y la plataforma, y enviar y recibir correos" },
   { categoria: "Seguridad", que: "Verificar que quien llena un formulario es una persona y no un programa automatizado" },
   { categoria: "Mensajería", que: "Enviar y recibir los mensajes de WhatsApp, cuando nos escribes por ese medio" },

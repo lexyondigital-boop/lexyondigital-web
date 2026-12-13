@@ -415,8 +415,8 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
         a los 5 años. Los plazos de cada actividad están en el <a href="#anexo">anexo</a>.
       </p>
       <p>
-        Las copias de seguridad de la base de datos se conservan un periodo adicional limitado, solo para recuperar la información ante
-        una falla, y después se sobrescriben.
+        Las copias de seguridad cifradas de la base de datos y de los archivos se conservan hasta 30 días (copias diarias) y hasta
+        12 meses (una copia al mes), solo para recuperar la información ante una falla, y después se borran solas.
       </p>
 
       <T id="seguridad" />
