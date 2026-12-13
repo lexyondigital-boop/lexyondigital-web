@@ -433,7 +433,12 @@ export async function PaginaPerfil({ tipo, params }: { tipo: TipoDirectorio; par
             <ResenaForm slug={p.slug} nombre={nombre} tipo={tipo} />
             <p className="mt-3 text-xs text-[var(--color-texto-mute)]">
               Las calificaciones son opiniones de personas que dicen haber sido atendidas. {CONFIG_DIRECTORIO[tipo].marca} las revisa antes de
-              publicarlas para evitar insultos, datos personales o reseñas falsas, pero no confirma su contenido.
+              publicarlas para evitar insultos, datos personales o reseñas falsas, pero no confirma su contenido, y se reserva el derecho de
+              retirar las que no cumplan las{" "}
+              <Link href="/terminos#resenas" className="underline">
+                reglas de las reseñas
+              </Link>
+              .
             </p>
           </section>
 

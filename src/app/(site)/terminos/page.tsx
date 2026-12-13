@@ -456,13 +456,25 @@ export default function TerminosPage() {
           de su despacho o consultorio.
         </li>
         <li>
-          El equipo revisa cada reseña antes de publicarla y puede no publicarla o retirarla cuando no cumpla estas reglas o ante
-          una queja fundada. Publicar una reseña no significa que LexyonDigital confirme lo que dice: son opiniones de quien las
-          escribe.
+          El equipo revisa cada reseña antes de publicarla. Publicar una reseña no significa que LexyonDigital confirme lo que dice:
+          son opiniones de quien las escribe.
+        </li>
+        <li>
+          <strong>LexyonDigital se reserva el derecho de no publicar, ocultar o eliminar</strong>, en cualquier momento y sin previo
+          aviso, cualquier reseña que a su juicio sea falsa o no venga de una atención real; que acuse al profesional de hechos
+          (delitos, fraudes, faltas a su ética profesional) sin que exista una resolución de autoridad que los confirme; que dañe su
+          honor o reputación con información engañosa; que busque presionarlo o extorsionarlo (por ejemplo, a cambio de un
+          descuento o de quitarla); que venga de un competidor, de la contraparte en un asunto o de alguien con un conflicto de
+          interés; que forme parte de un envío masivo o coordinado; o que deba retirarse por orden de autoridad.
+        </li>
+        <li>
+          Para revisar una reseña podemos contactar a quien la escribió por teléfono o correo y pedirle que confirme la atención que
+          recibió; si no responde en 10 días hábiles, podemos retirarla. Una reseña no se quita solo por ser negativa: si es
+          verdadera y cumple estas reglas, se queda publicada.
         </li>
         <li>
           Los profesionales no pueden pagar para quitar reseñas ni para mejorar su calificación. Si eres profesional y crees que una
-          reseña no cumple estas reglas, escríbenos y la revisamos.
+          reseña no cumple estas reglas, escríbenos al correo de tu directorio y la revisamos; mientras tanto podemos ocultarla.
         </li>
         <li>Puedes pedir que borremos tu reseña en cualquier momento.</li>
       </ul>
