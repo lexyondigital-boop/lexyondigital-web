@@ -394,13 +394,41 @@ export default function TerminosPage() {
         Úsalos solo para atender esa solicitud, conforme a la ley y al{" "}
         <a href="/privacidad">Aviso de Privacidad</a>: no los vendas, no los compartas ni los uses para otros fines.
       </p>
-      <h3>8.3 LexyonDigital solo pone en contacto</h3>
+      <h3 id="relacion">8.3 LexyonDigital solo pone en contacto</h3>
       <p>
-        LexyonDigital no presta servicios legales, contables ni de salud, no es parte de la relación entre el profesional y
-        quien lo contacta, no fija honorarios y no responde por la calidad del servicio, los honorarios ni el
-        resultado de los asuntos. Lo que acuerden es entre ustedes. Si buscas un profesional, la elección es tuya:
-        te recomendamos confirmar su cédula y pedir por escrito su propuesta de honorarios antes de contratarlo.
+        El directorio es un medio para que el público encuentre profesionales y les escriba. La relación de servicio es
+        únicamente entre el profesional y quien lo contrata:
       </p>
+      <ul>
+        <li>
+          LexyonDigital no presta servicios legales, contables ni de salud, no da asesoría ni opiniones sobre asuntos, no
+          es parte del acuerdo entre el profesional y quien lo contacta, no fija ni cobra honorarios y no recibe pagos por
+          esos servicios.
+        </li>
+        <li>
+          Los profesionales del directorio son independientes: no son empleados, socios, agentes ni representantes de
+          LexyonDigital, y actúan bajo su propia responsabilidad profesional.
+        </li>
+        <li>
+          LexyonDigital no garantiza ni responde por la calidad, la oportunidad o el resultado de los servicios, por los
+          honorarios, por los daños o perjuicios que se causen en la atención, ni por lo que el profesional diga, prometa o
+          deje de hacer. Cualquier reclamación sobre el servicio se dirige al profesional y, en su caso, a las autoridades
+          o colegios de su profesión (por ejemplo, Profeco o, en salud, la CONAMED).
+        </li>
+        <li>
+          La etiqueta &ldquo;Cédula verificada&rdquo;, el orden de los perfiles y las calificaciones del público no son una
+          recomendación ni una garantía de LexyonDigital.
+        </li>
+        <li>
+          Si buscas un profesional, la elección es tuya: te recomendamos confirmar su cédula y pedirle por escrito su
+          propuesta de servicios y honorarios antes de contratarlo.
+        </li>
+        <li>
+          Si recibimos una queja fundada sobre un profesional podemos pausar o retirar su perfil (ver 8.1) y colaborar con
+          las autoridades que lo soliciten. Nada de lo anterior limita los derechos que te da la ley frente a LexyonDigital
+          por sus propios servicios (el directorio y la plataforma).
+        </li>
+      </ul>
       <h3>8.4 Panel gratuito (plan Directorio) y baja</h3>
       <p>
         Al registrarte en el directorio te creamos un panel gratuito en la plataforma para ver tus solicitudes, editar
@@ -457,7 +485,8 @@ export default function TerminosPage() {
         </li>
         <li>
           El equipo revisa cada reseña antes de publicarla. Publicar una reseña no significa que LexyonDigital confirme lo que dice:
-          son opiniones de quien las escribe.
+          son opiniones de quien las escribe y quien las escribe responde por ellas. Una buena o mala calificación no cambia que
+          LexyonDigital no es parte del servicio ni responde por él (ver 8.3).
         </li>
         <li>
           <strong>LexyonDigital se reserva el derecho de no publicar, ocultar o eliminar</strong>, en cualquier momento y sin previo

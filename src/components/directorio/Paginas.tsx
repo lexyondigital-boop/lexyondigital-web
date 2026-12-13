@@ -70,8 +70,13 @@ function Aviso({ tipo }: { tipo: TipoDirectorio }) {
   return (
     <p className="mt-12 text-xs leading-relaxed text-[var(--color-texto-mute)]">
       Los {c.plural} del directorio son profesionales independientes. LexyonDigital revisa su cédula profesional antes de publicar el perfil (cuando lo
-      indica la etiqueta &ldquo;Cédula verificada&rdquo;), pero no presta sus servicios ni responde por ellos: acuerda el alcance y los honorarios
-      directamente con el profesional.
+      indica la etiqueta &ldquo;Cédula verificada&rdquo;), pero no presta sus servicios, no cobra sus honorarios ni responde por la calidad o el
+      resultado de su atención: la relación es solo entre tú y el profesional, y el alcance y los honorarios los acuerdas directamente con él o ella
+      (ver los{" "}
+      <Link href="/terminos#relacion" className="underline">
+        Términos, sección 8.3
+      </Link>
+      ).
       {tipo === "salud" && " El directorio no es un servicio de urgencias: si tu vida o la de alguien más está en riesgo, llama al 911."}
     </p>
   );
