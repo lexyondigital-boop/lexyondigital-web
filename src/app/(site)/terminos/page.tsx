@@ -379,9 +379,11 @@ export default function TerminosPage() {
           rechazamos tu registro te avisamos por correo y puedes volver a registrarte pasados 90 días.
         </li>
         <li>
-          Eres responsable de lo que publicas en tu perfil (descripción, especialidades, fotografía y sitio web): debe
-          ser verdadero, no prometer resultados (por ejemplo, garantizar que se ganará un juicio o que no habrá
-          multas) y respetar las normas de tu profesión. Revisamos la fotografía antes de mostrarla.
+          Eres responsable de lo que publicas en tu perfil (descripción, especialidades, fotografía o logo y sitio
+          web): debe ser verdadero, no prometer resultados (por ejemplo, garantizar que se ganará un juicio o que no
+          habrá multas) y respetar las normas de tu profesión. Tu fotografía o el logo de tu despacho se publica al
+          guardarlo si cumple los requisitos técnicos; después lo revisamos y, si no cumple con los requisitos de
+          imagen, lo quitamos y te avisamos por correo los motivos.
         </li>
         <li>
           El orden en que aparecen los perfiles puede tomar en cuenta la ubicación, la especialidad, qué tan completo
