@@ -172,6 +172,8 @@ export const CONSUMO_USD: { concepto: string; precio: string }[] = [
   { concepto: "Video con IA, clip de 5 o 10 segundos", precio: "Según modelo" },
   { concepto: "Respuesta del agente fuera de la bolsa del plan", precio: "Según modelo" },
   { concepto: "Estrategia de contenido con IA", precio: "$0.50" },
+  { concepto: "Voz de la marca diseñada con IA (una vez)", precio: "$1.00" },
+  { concepto: "Voz de la marca clonada de una grabación (una vez)", precio: "$2.00" },
 ];
 
 // Montos de recarga que ofrece la app (Configuración → saldo), en USD.
