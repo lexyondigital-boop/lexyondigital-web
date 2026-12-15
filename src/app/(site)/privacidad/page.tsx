@@ -184,8 +184,8 @@ export default function PrivacidadPage() {
               <td>
                 <strong>Inteligencia artificial</strong>
               </td>
-              <td>Generar respuestas de texto, transcribir audios de voz, sintetizar voz y generar imágenes o videos, según la configuración de cada cuenta.</td>
-              <td>Contenido de las conversaciones y, cuando el negocio usa esas funciones, audios, imágenes o videos de referencia</td>
+              <td>Generar respuestas de texto, transcribir audios de voz, sintetizar voz, generar imágenes o videos y analizar los documentos que un profesional sube a sus expedientes, según la configuración de cada cuenta.</td>
+              <td>Contenido de las conversaciones y, cuando el negocio usa esas funciones, audios, imágenes o videos de referencia y el contenido de los documentos que se analizan</td>
             </tr>
             <tr>
               <td>
@@ -205,8 +205,8 @@ export default function PrivacidadPage() {
               <td>
                 <strong>Calendario, correo y hojas de cálculo</strong>
               </td>
-              <td>Agendar citas, enviar correos o respaldar contactos, solo cuando el negocio conecta sus propias cuentas.</td>
-              <td>Los datos de citas, correos o contactos que el negocio decida sincronizar</td>
+              <td>Agendar citas, enviar correos, respaldar contactos o guardar documentos de expedientes en Google Drive, solo cuando el negocio conecta sus propias cuentas.</td>
+              <td>Los datos de citas, correos, contactos o documentos que el negocio decida sincronizar o guardar</td>
             </tr>
             <tr>
               <td>

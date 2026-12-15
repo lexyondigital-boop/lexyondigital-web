@@ -26,7 +26,7 @@ export const PAQUETES: Paquete[] = [
     para: "Para el negocio que atiende y agenda por WhatsApp.",
     resumen: [
       "1 usuario y 1 número de WhatsApp",
-      "Agente de IA 24/7: 300 respuestas al mes",
+      "Agente de IA 24/7: 300 créditos de IA al mes",
       "Calendario con 1 profesional y Google Calendar",
       "Recordatorio automático de citas",
       "5 automatizaciones activas",
@@ -45,7 +45,7 @@ export const PAQUETES: Paquete[] = [
     para: "Para el negocio con equipo de ventas y agenda compartida.",
     resumen: [
       "3 usuarios con permisos por agente",
-      "Agente de IA 24/7: 500 respuestas al mes",
+      "Agente de IA 24/7: 500 créditos de IA al mes",
       "Calendario con 3 profesionales",
       "CRM con 1,000 contactos y Google Sheets",
       "Pipeline de ventas con tareas (2 embudos)",
@@ -63,7 +63,7 @@ export const PAQUETES: Paquete[] = [
     para: "Para la empresa que automatiza, hace campañas y trabaja en campo.",
     resumen: [
       "10 usuarios y 2 números de WhatsApp",
-      "Agente de IA 24/7: 5,000 respuestas al mes",
+      "Agente de IA 24/7: 5,000 créditos de IA al mes",
       "Modelo avanzado de IA para el agente (Qwen Plus o Terra)",
       "Calendario con 20 profesionales",
       "CRM con 2,500 contactos",
@@ -158,8 +158,10 @@ export const COMPARATIVA: Grupo[] = [
 export const EXTRAS: { concepto: string; precio: string }[] = [
   { concepto: "Usuario adicional", precio: "$149 al mes" },
   { concepto: "1,000 contactos adicionales", precio: "$114 al mes" },
-  { concepto: "1,000 respuestas adicionales del agente de IA", precio: "$299 al mes" },
+  { concepto: "1,000 créditos de IA adicionales (agente y análisis de documentos)", precio: "$299 al mes" },
   { concepto: "Modelo avanzado del agente (Qwen Plus o Terra): respuestas más completas", precio: "$100 al mes" },
+  { concepto: "10 GB adicionales para documentos", precio: "$39 al mes" },
+  { concepto: "50 GB adicionales para documentos", precio: "$189 al mes" },
 ];
 
 // Lo que tiene costo variable se paga con saldo prepago en dólares: el

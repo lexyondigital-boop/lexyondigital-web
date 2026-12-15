@@ -276,9 +276,12 @@ export default function TerminosPage() {
         al elegir esta opción aceptas estos términos y esas tarifas) o <strong>con sus propias credenciales</strong>{" "}
         (API keys) de los proveedores de inteligencia artificial, caso en el cual el costo de uso lo paga
         directamente al proveedor correspondiente y no se descuenta saldo con LexyonDigital. Lo que no se cubra
-        con una credencial propia se descuenta del saldo prepago. Cada plan incluye una bolsa mensual de respuestas
-        del agente de IA con las credenciales de LexyonDigital; al agotarse, cada respuesta adicional se descuenta
-        del saldo o, sin saldo, la conversación pasa a tu equipo.
+        con una credencial propia se descuenta del saldo prepago. Cada plan incluye una bolsa mensual de créditos de
+        IA con las credenciales de LexyonDigital, que se gastan según el evento y el nivel del modelo (respuestas
+        del agente, análisis de documentos y preguntas sobre ellos; la tabla está en la plataforma, en Mi plan) y
+        no se acumulan de un mes a otro. Puedes contratar créditos adicionales como extra mensual. Al agotarse la
+        bolsa, cada respuesta adicional del agente se descuenta del saldo o, sin saldo, la conversación pasa a tu
+        equipo; el análisis de documentos se detiene hasta que agregues créditos o empiece el siguiente mes.
       </p>
       <p>
         Las cuotas de suscripción de los planes se rigen por la sección 4 de estos términos.
@@ -554,10 +557,23 @@ export default function TerminosPage() {
         aceptaron recibirlos (sección 7).
       </p>
 
+      <h3 id="documentos">9.4 Documentos, espacio y Google Drive</h3>
+      <p>
+        Los documentos de tus expedientes (y los acuses de Contable) se guardan, a tu elección, en LexyonDigital o en
+        tu propia cuenta de Google Drive. En LexyonDigital cada plan incluye un espacio (por ejemplo, 5 GB en
+        Esencial) que puedes ampliar con extras mensuales; al llenarse, no se pueden subir más documentos hasta que
+        liberes espacio, amplíes o cambies a Google Drive. Si eliges Google Drive, la plataforma solo puede ver y
+        manejar los archivos y carpetas que ella misma crea ahí (carpeta «LexyonDigital»), los archivos son tuyos y
+        no cuentan contra tu espacio, y si los borras o los mueves desde Drive dejarán de estar disponibles en la
+        plataforma. Al borrar un expediente se borran sus documentos y análisis; los que están en Drive se mandan a
+        tu papelera de Drive. Registramos quién ve, descarga y analiza cada documento. Tú eres el responsable de
+        los documentos y de los datos que contienen, y LexyonDigital actúa como encargado (sección 9.2).
+      </p>
+
       <h2 id="ia">10. Uso de inteligencia artificial</h2>
       <p>
         Varias funciones usan inteligencia artificial: el agente de WhatsApp y de voz, los resúmenes de expedientes,
-        la generación de contenido y las sugerencias de texto. Al usarlas aceptas lo siguiente:
+        el análisis de documentos, la generación de contenido y las sugerencias de texto. Al usarlas aceptas lo siguiente:
       </p>
       <ul>
         <li>
@@ -583,6 +599,16 @@ export default function TerminosPage() {
           <strong>Proveedores.</strong> Para generar cada respuesta, el contenido necesario se envía a proveedores de
           inteligencia artificial (como OpenAI, Anthropic o Google), que lo tratan como encargados conforme al{" "}
           <a href="/privacidad">Aviso de Privacidad</a>.
+        </li>
+        <li>
+          <strong>Análisis de documentos.</strong> Al analizar un documento con IA o hacer una pregunta sobre él, su
+          contenido (y, si está escaneado, las imágenes de sus páginas) se envía a proveedores de inteligencia
+          artificial que operan en los Estados Unidos (OpenAI y Anthropic), que no usan esos datos para entrenar sus
+          modelos y los tratan como encargados. Tú, como profesional, eres el responsable de esos datos frente a tus
+          clientes y decides qué documentos analizar; LexyonDigital actúa como encargado. El análisis es un apoyo:
+          puede omitir o malinterpretar información, los artículos y criterios que cite deben verificarse en su
+          fuente y los plazos que sugiera los calcula el calendario de la plataforma a partir de las fechas que tú
+          confirmes. Cada análisis gasta créditos de tu plan (sección 6).
         </li>
       </ul>
 

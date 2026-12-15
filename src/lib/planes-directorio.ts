@@ -41,13 +41,14 @@ export function comparativaDirectorio(tipo: TipoDirectorio): GrupoComparativa[] 
         { concepto: "Usuarios", valores: ["1", ...tope.usuarios] },
         { concepto: "Contactos", valores: ["50", ...tope.contactos] },
         { concepto: "Números de WhatsApp", valores: [false, ...tope.whatsapp] },
+        ...(salud ? [] : [{ concepto: "Espacio para documentos (o tu Google Drive, sin tope)", valores: [false, "5 GB", "15 GB", "30 GB"] as Valor[] }]),
       ],
     },
     {
       titulo: "Atención por WhatsApp e IA",
       filas: [
         { concepto: "Bandeja de conversaciones de WhatsApp", valores: [false, true, true, true] },
-        { concepto: "Respuestas del asistente con IA al mes", valores: [false, ...tope.respuestas] },
+        { concepto: salud ? "Créditos de IA al mes" : "Créditos de IA al mes (asistente y análisis de documentos)", valores: [false, ...tope.respuestas] },
         { concepto: "Nivel de IA incluido", valores: [false, "Estándar", "Estándar", "Estándar y Avanzada"] },
         { concepto: "Base de conocimiento (PDF y sitio web)", valores: [false, `${tope.fuentes[0]} fuente`, `${tope.fuentes[1]} fuentes`, `${tope.fuentes[2]} fuentes`] },
       ],
@@ -83,6 +84,8 @@ export function comparativaDirectorio(tipo: TipoDirectorio): GrupoComparativa[] 
         ? [
             { concepto: "Expedientes, audiencias y términos con alertas por campanita y correo", valores: [false, true, true, true] },
             { concepto: "Contratos y honorarios", valores: [false, true, true, true] },
+            { concepto: "Plantillas de documentos con tu membrete (Word y PDF)", valores: [false, true, true, true] },
+            { concepto: "Analizar demandas y otros documentos con IA (con créditos)", valores: [false, true, true, true] },
             { concepto: "Recordatorios por WhatsApp a tus clientes de sus audiencias", valores: [false, false, true, true] },
             { concepto: "El asistente le dice a cada cliente cómo va su asunto", valores: [false, false, false, true] },
             { concepto: "Resumen con IA de cada expediente", valores: [false, false, false, true] },
