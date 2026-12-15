@@ -147,7 +147,7 @@ export const COMPARATIVA: Grupo[] = [
       { concepto: "Agentes de voz y campañas de llamadas", valores: [false, false, "Con saldo"] },
       { concepto: "Contenido, imágenes y video con IA", valores: [false, false, "Con saldo"] },
       { concepto: "Anuncios de Meta: ver y gestionar campañas", valores: [false, false, true] },
-      { concepto: "Tendencias del sector", valores: ["Con saldo", "Con saldo", "Con saldo"] },
+      { concepto: "Tendencias del sector", valores: ["Sin costo", "Sin costo", "Sin costo"] },
       { concepto: "Páginas web con IA", valores: ["1", "2", "3 + dominio propio"] },
     ],
   },
@@ -172,9 +172,6 @@ export const CONSUMO_USD: { concepto: string; precio: string }[] = [
   { concepto: "Video con IA, clip de 5 o 10 segundos", precio: "Según modelo" },
   { concepto: "Respuesta del agente fuera de la bolsa del plan", precio: "Según modelo" },
   { concepto: "Estrategia de contenido con IA", precio: "$0.50" },
-  { concepto: "Tendencias del sector: la semana de tu nicho", precio: "$0.50" },
-  { concepto: "Tendencias con recomendaciones para tu negocio", precio: "$1.00" },
-  { concepto: "Tendencias: reporte completo del mes", precio: "$1.50" },
 ];
 
 // Montos de recarga que ofrece la app (Configuración → saldo), en USD.

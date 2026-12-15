@@ -163,7 +163,7 @@ export default function PreciosPage() {
         <div>
           <h2 className="text-2xl font-bold text-[var(--color-texto)]">Saldo prepago en dólares</h2>
           <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
-            Las llamadas con IA, las imágenes, los videos, las estrategias de contenido, las tendencias y las respuestas
+            Las llamadas con IA, las imágenes, los videos, las estrategias de contenido y las respuestas
             del agente fuera de la bolsa de tu plan se pagan con saldo prepago: recargas tu cuenta y cada uso se
             descuenta. Sin saldo, estas funciones se pausan hasta tu siguiente recarga. Las imágenes, los videos y las
             respuestas extra del agente cuestan según el modelo que elijas (tabla de abajo). Precios en dólares (USD) + IVA.

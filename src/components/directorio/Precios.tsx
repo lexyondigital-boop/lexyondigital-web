@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
 import { pesos, PAQUETES } from "@/lib/planes";
+import { columnasQueIncluye, comparativaDirectorio } from "@/lib/planes-directorio";
+import { TablaQueIncluye } from "@/components/TablaQueIncluye";
 
 // /abogados/precios, /contadores/precios y /salud/precios: qué cuesta buscar
 // (nada) y los planes para el profesional (Despacho para abogados y
@@ -142,6 +144,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       texto: "Para atender por WhatsApp y agendar consultas sin perder ningún mensaje.",
       items: [
         "Todo lo del plan Directorio",
+        legal ? "Expedientes, audiencias y términos con alertas por campanita y correo" : "Clientes fiscales, declaraciones e igualas con alertas por campanita y correo",
         "WhatsApp conectado al CRM",
         "Asistente con IA (300 respuestas al mes)",
         "Agenda de citas con reservas desde tu página",
@@ -280,6 +283,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
           </div>
         ))}
       </div>
+
+      {/* Qué incluye cada plan: la misma tabla que /precios de negocios. */}
+      <h2 className="mt-16 text-xl font-semibold text-[var(--color-texto)] sm:text-2xl">Qué incluye cada plan</h2>
+      <TablaQueIncluye columnas={columnasQueIncluye(tipo)} grupos={comparativaDirectorio(tipo)} />
 
       {/* Preguntas */}
       <h2 className="mt-16 text-xl font-semibold text-[var(--color-texto)] sm:text-2xl">Preguntas frecuentes</h2>

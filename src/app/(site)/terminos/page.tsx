@@ -12,7 +12,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="13 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="16 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -51,11 +51,12 @@ export default function TerminosPage() {
       <p>
         La prueba que se activa desde el plan Directorio (sección 8) dura 7 días, no requiere tarjeta y solo puede
         usarse una vez por cuenta. Incluye el plan Esencial (agente de IA en WhatsApp, agenda, pipeline y hasta 100
-        contactos, con 150 respuestas de IA); en la línea de salud suma el expediente clínico.
+        contactos, con 150 respuestas de IA); en la línea de salud suma el expediente clínico, en la de abogados
+        Expedientes y en la de contadores Contable, con alertas por la plataforma y por correo.
       </p>
       <p>
-        Ninguna prueba incluye campañas, contenido con IA, anuncios de Meta, agentes de voz, Expedientes, Contable ni
-        los planes Despacho Pro y Despacho IA. La
+        Ninguna prueba incluye campañas, contenido con IA, anuncios de Meta, agentes de voz, recordatorios por
+        WhatsApp de Expedientes o Contable ni los planes Despacho Pro y Despacho IA. La
         cuenta muestra en Mi plan lo que incluye su prueba, solo como información. Al terminar sin contratar un plan de
         pago, la cuenta regresa al plan Directorio gratuito, sin cobro y sin perder su perfil en el directorio. El
         WhatsApp conectado sigue conectado, pero el agente deja de responder hasta que contrates un plan que incluya
@@ -252,8 +253,8 @@ export default function TerminosPage() {
 
       <h2>6. Saldo prepago, recargas y facturación</h2>
       <p>
-        Las llamadas con agentes de voz con inteligencia artificial, la generación de imágenes y video, las
-        estrategias de contenido y el acceso a tendencias del sector no están incluidos en ningún plan: se pagan,
+        Las llamadas con agentes de voz con inteligencia artificial, la generación de imágenes y video y las
+        estrategias de contenido no están incluidos en ningún plan: se pagan,
         por defecto, mediante un <strong>saldo prepago en dólares americanos (USD)</strong> que recargas y
         administras desde la sección de Configuración de tu cuenta. Para usar esas funciones debes tener saldo
         disponible. Cada uso se descuenta del saldo conforme a las tarifas en USD publicadas en nuestra{" "}
@@ -517,6 +518,12 @@ export default function TerminosPage() {
         obligaciones, calendario con acuses e igualas), con recordatorios automáticos por WhatsApp a tus clientes
         (audiencias y términos, o declaraciones e igualas). Despacho IA agrega un agente que responde a tus clientes
         por WhatsApp cómo van sus asuntos y resúmenes de expedientes con inteligencia artificial.
+      </p>
+      <p>
+        El plan Esencial de un abogado incluye Expedientes y el de un contador incluye Contable, sin costo adicional,
+        con alertas dentro de la plataforma y por correo; los recordatorios por WhatsApp a tus clientes, el agente y
+        los resúmenes con inteligencia artificial son de los planes Despacho. Lo dispuesto en esta sección (9.1 en
+        adelante) aplica también a esas herramientas en el plan Esencial.
       </p>
       <h3>9.1 Son herramientas de apoyo</h3>
       <p>
