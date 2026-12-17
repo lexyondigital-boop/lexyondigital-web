@@ -26,7 +26,7 @@ export const PAQUETES: Paquete[] = [
     para: "Para el negocio que atiende y agenda por WhatsApp.",
     resumen: [
       "1 usuario y 1 número de WhatsApp",
-      "Agente de IA 24/7: 300 respuestas al mes",
+      "Agente de IA 24/7: 300 créditos de IA al mes",
       "Calendario con 1 profesional y Google Calendar",
       "Recordatorio automático de citas",
       "5 automatizaciones activas",
@@ -45,7 +45,7 @@ export const PAQUETES: Paquete[] = [
     para: "Para el negocio con equipo de ventas y agenda compartida.",
     resumen: [
       "3 usuarios con permisos por agente",
-      "Agente de IA 24/7: 500 respuestas al mes",
+      "Agente de IA 24/7: 500 créditos de IA al mes",
       "Calendario con 3 profesionales",
       "CRM con 1,000 contactos y Google Sheets",
       "Pipeline de ventas con tareas (2 embudos)",
@@ -63,7 +63,7 @@ export const PAQUETES: Paquete[] = [
     para: "Para la empresa que automatiza, hace campañas y trabaja en campo.",
     resumen: [
       "10 usuarios y 2 números de WhatsApp",
-      "Agente de IA 24/7: 5,000 respuestas al mes",
+      "Agente de IA 24/7: 5,000 créditos de IA al mes",
       "Modelo avanzado de IA para el agente (Qwen Plus o Terra)",
       "Calendario con 20 profesionales",
       "CRM con 2,500 contactos",
@@ -147,7 +147,7 @@ export const COMPARATIVA: Grupo[] = [
       { concepto: "Agentes de voz y campañas de llamadas", valores: [false, false, "Con saldo"] },
       { concepto: "Contenido, imágenes y video con IA", valores: [false, false, "Con saldo"] },
       { concepto: "Anuncios de Meta: ver y gestionar campañas", valores: [false, false, true] },
-      { concepto: "Tendencias del sector", valores: ["Con saldo", "Con saldo", "Con saldo"] },
+      { concepto: "Tendencias del sector", valores: ["Sin costo", "Sin costo", "Sin costo"] },
       { concepto: "Páginas web con IA", valores: ["1", "2", "3 + dominio propio"] },
     ],
   },
@@ -158,8 +158,10 @@ export const COMPARATIVA: Grupo[] = [
 export const EXTRAS: { concepto: string; precio: string }[] = [
   { concepto: "Usuario adicional", precio: "$149 al mes" },
   { concepto: "1,000 contactos adicionales", precio: "$114 al mes" },
-  { concepto: "1,000 respuestas adicionales del agente de IA", precio: "$299 al mes" },
+  { concepto: "1,000 créditos de IA adicionales (agente y análisis de documentos)", precio: "$299 al mes" },
   { concepto: "Modelo avanzado del agente (Qwen Plus o Terra): respuestas más completas", precio: "$100 al mes" },
+  { concepto: "10 GB adicionales para documentos", precio: "$39 al mes" },
+  { concepto: "50 GB adicionales para documentos", precio: "$189 al mes" },
 ];
 
 // Lo que tiene costo variable se paga con saldo prepago en dólares: el
@@ -172,9 +174,8 @@ export const CONSUMO_USD: { concepto: string; precio: string }[] = [
   { concepto: "Video con IA, clip de 5 o 10 segundos", precio: "Según modelo" },
   { concepto: "Respuesta del agente fuera de la bolsa del plan", precio: "Según modelo" },
   { concepto: "Estrategia de contenido con IA", precio: "$0.50" },
-  { concepto: "Tendencias del sector: la semana de tu nicho", precio: "$0.50" },
-  { concepto: "Tendencias con recomendaciones para tu negocio", precio: "$1.00" },
-  { concepto: "Tendencias: reporte completo del mes", precio: "$1.50" },
+  { concepto: "Voz de la marca diseñada con IA (una vez)", precio: "$1.00" },
+  { concepto: "Voz de la marca clonada de una grabación (una vez)", precio: "$2.00" },
 ];
 
 // Montos de recarga que ofrece la app (Configuración → saldo), en USD.

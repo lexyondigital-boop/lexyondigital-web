@@ -131,7 +131,7 @@ export const SERVICIOS: Servicio[] = [
       {
         pregunta: "¿Cuánto cuesta?",
         respuesta:
-          "Hay tres paquetes mensuales según el número de usuarios, contactos y respuestas del agente. Puedes ver precios y lo que incluye cada uno en la página de precios, y probar la plataforma 7 días gratis.",
+          "Hay tres paquetes mensuales según el número de usuarios, contactos y créditos de IA para el agente. Puedes ver precios y lo que incluye cada uno en la página de precios, y probar la plataforma 7 días gratis.",
       },
     ],
     cta: {

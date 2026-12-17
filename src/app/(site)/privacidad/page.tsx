@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout titulo="Aviso de Privacidad" actualizado="13 de diciembre de 2026">
+    <LegalLayout titulo="Aviso de Privacidad" actualizado="17 de diciembre de 2026">
       <h2>1. Identidad y domicilio del responsable</h2>
       <p>
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
@@ -184,8 +184,8 @@ export default function PrivacidadPage() {
               <td>
                 <strong>Inteligencia artificial</strong>
               </td>
-              <td>Generar respuestas de texto, transcribir audios de voz, sintetizar voz y generar imágenes o videos, según la configuración de cada cuenta.</td>
-              <td>Contenido de las conversaciones y, cuando el negocio usa esas funciones, audios, imágenes o videos de referencia</td>
+              <td>Generar respuestas de texto, transcribir audios de voz, sintetizar voz, generar imágenes o videos y analizar los documentos que un profesional sube a sus expedientes, según la configuración de cada cuenta.</td>
+              <td>Contenido de las conversaciones y, cuando el negocio usa esas funciones, audios, imágenes o videos de referencia y el contenido de los documentos que se analizan</td>
             </tr>
             <tr>
               <td>
@@ -205,8 +205,8 @@ export default function PrivacidadPage() {
               <td>
                 <strong>Calendario, correo y hojas de cálculo</strong>
               </td>
-              <td>Agendar citas, enviar correos o respaldar contactos, solo cuando el negocio conecta sus propias cuentas.</td>
-              <td>Los datos de citas, correos o contactos que el negocio decida sincronizar</td>
+              <td>Agendar citas, enviar correos, respaldar contactos o guardar documentos de expedientes en Google Drive, solo cuando el negocio conecta sus propias cuentas.</td>
+              <td>Los datos de citas, correos, contactos o documentos que el negocio decida sincronizar o guardar</td>
             </tr>
             <tr>
               <td>
@@ -253,6 +253,52 @@ export default function PrivacidadPage() {
         entregar datos a autoridades cuando una ley o una autoridad competente lo exija, en los casos que el artículo 36 de
         la LFPDPPP permite sin tu consentimiento. No vendemos tus datos personales ni los compartimos con terceros para
         fines distintos a los descritos en este aviso.
+      </p>
+
+      <h3 id="google">4.1 Datos de tus cuentas de Google</h3>
+      <p>
+        Si un negocio conecta su cuenta de Google a la plataforma, solo pedimos los permisos necesarios para la función
+        que activa, y la plataforma solo usa esos datos para darle esa función:
+      </p>
+      <ul>
+        <li>
+          <strong>Gmail (enviar correos):</strong> enviar desde su cuenta los correos que el negocio escribe o programa
+          en la plataforma. No leemos su bandeja de entrada.
+        </li>
+        <li>
+          <strong>Google Calendar:</strong> crear, mover y borrar las citas que se agendan en la plataforma y consultar
+          su disponibilidad para no encimarlas.
+        </li>
+        <li>
+          <strong>Google Sheets:</strong> importar y exportar contactos y reportes en las hojas que el negocio elige o
+          que la plataforma crea.
+        </li>
+        <li>
+          <strong>Google Drive (solo archivos creados por la plataforma):</strong> guardar, abrir y mandar a la
+          papelera los documentos de los expedientes en la carpeta «LexyonDigital». No vemos los demás archivos de su
+          Drive.
+        </li>
+        <li>
+          <strong>Correo de la cuenta de Google:</strong> mostrar qué cuenta está conectada.
+        </li>
+      </ul>
+      <p>
+        El uso y la transferencia que LexyonDigital hace de la información recibida de las API de Google se apegan a
+        la{" "}
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">
+          Política de datos de usuario de los servicios de API de Google
+        </a>
+        , incluidos sus requisitos de uso limitado (Limited Use). En particular: no vendemos esos datos, no los usamos
+        para publicidad, no los usamos para entrenar modelos de inteligencia artificial generales, solo los
+        transferimos a terceros cuando es necesario para la función que el negocio pidió (por ejemplo, analizar con
+        inteligencia artificial un documento que el profesional eligió, sección 4), por seguridad o por mandato de
+        ley, y nuestro personal no los lee salvo con permiso del negocio, por seguridad o por obligación legal. Los
+        tokens de acceso se guardan cifrados. El negocio puede desconectar su cuenta de Google en cualquier momento
+        desde la plataforma o desde{" "}
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+          myaccount.google.com/permissions
+        </a>
+        ; al hacerlo borramos los tokens, y los archivos que ya están en su Drive siguen siendo suyos.
       </p>
 
       <h2>5. Transferencia internacional de datos</h2>

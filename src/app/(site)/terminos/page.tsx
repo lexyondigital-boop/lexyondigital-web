@@ -12,7 +12,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="13 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="16 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -51,11 +51,12 @@ export default function TerminosPage() {
       <p>
         La prueba que se activa desde el plan Directorio (sección 8) dura 7 días, no requiere tarjeta y solo puede
         usarse una vez por cuenta. Incluye el plan Esencial (agente de IA en WhatsApp, agenda, pipeline y hasta 100
-        contactos, con 150 respuestas de IA); en la línea de salud suma el expediente clínico.
+        contactos, con 150 respuestas de IA); en la línea de salud suma el expediente clínico, en la de abogados
+        Expedientes y en la de contadores Contable, con alertas por la plataforma y por correo.
       </p>
       <p>
-        Ninguna prueba incluye campañas, contenido con IA, anuncios de Meta, agentes de voz, Expedientes, Contable ni
-        los planes Despacho Pro y Despacho IA. La
+        Ninguna prueba incluye campañas, contenido con IA, anuncios de Meta, agentes de voz, recordatorios por
+        WhatsApp de Expedientes o Contable ni los planes Despacho Pro y Despacho IA. La
         cuenta muestra en Mi plan lo que incluye su prueba, solo como información. Al terminar sin contratar un plan de
         pago, la cuenta regresa al plan Directorio gratuito, sin cobro y sin perder su perfil en el directorio. El
         WhatsApp conectado sigue conectado, pero el agente deja de responder hasta que contrates un plan que incluya
@@ -252,8 +253,8 @@ export default function TerminosPage() {
 
       <h2>6. Saldo prepago, recargas y facturación</h2>
       <p>
-        Las llamadas con agentes de voz con inteligencia artificial, la generación de imágenes y video, las
-        estrategias de contenido y el acceso a tendencias del sector no están incluidos en ningún plan: se pagan,
+        Las llamadas con agentes de voz con inteligencia artificial, la generación de imágenes y video y las
+        estrategias de contenido no están incluidos en ningún plan: se pagan,
         por defecto, mediante un <strong>saldo prepago en dólares americanos (USD)</strong> que recargas y
         administras desde la sección de Configuración de tu cuenta. Para usar esas funciones debes tener saldo
         disponible. Cada uso se descuenta del saldo conforme a las tarifas en USD publicadas en nuestra{" "}
@@ -275,9 +276,12 @@ export default function TerminosPage() {
         al elegir esta opción aceptas estos términos y esas tarifas) o <strong>con sus propias credenciales</strong>{" "}
         (API keys) de los proveedores de inteligencia artificial, caso en el cual el costo de uso lo paga
         directamente al proveedor correspondiente y no se descuenta saldo con LexyonDigital. Lo que no se cubra
-        con una credencial propia se descuenta del saldo prepago. Cada plan incluye una bolsa mensual de respuestas
-        del agente de IA con las credenciales de LexyonDigital; al agotarse, cada respuesta adicional se descuenta
-        del saldo o, sin saldo, la conversación pasa a tu equipo.
+        con una credencial propia se descuenta del saldo prepago. Cada plan incluye una bolsa mensual de créditos de
+        IA con las credenciales de LexyonDigital, que se gastan según el evento y el nivel del modelo (respuestas
+        del agente, análisis de documentos y preguntas sobre ellos; la tabla está en la plataforma, en Mi plan) y
+        no se acumulan de un mes a otro. Puedes contratar créditos adicionales como extra mensual. Al agotarse la
+        bolsa, cada respuesta adicional del agente se descuenta del saldo o, sin saldo, la conversación pasa a tu
+        equipo; el análisis de documentos se detiene hasta que agregues créditos o empiece el siguiente mes.
       </p>
       <p>
         Las cuotas de suscripción de los planes se rigen por la sección 4 de estos términos.
@@ -379,9 +383,11 @@ export default function TerminosPage() {
           rechazamos tu registro te avisamos por correo y puedes volver a registrarte pasados 90 días.
         </li>
         <li>
-          Eres responsable de lo que publicas en tu perfil (descripción, especialidades, fotografía y sitio web): debe
-          ser verdadero, no prometer resultados (por ejemplo, garantizar que se ganará un juicio o que no habrá
-          multas) y respetar las normas de tu profesión. Revisamos la fotografía antes de mostrarla.
+          Eres responsable de lo que publicas en tu perfil (descripción, especialidades, fotografía o logo y sitio
+          web): debe ser verdadero, no prometer resultados (por ejemplo, garantizar que se ganará un juicio o que no
+          habrá multas) y respetar las normas de tu profesión. Tu fotografía o el logo de tu despacho se publica al
+          guardarlo si cumple los requisitos técnicos; después lo revisamos y, si no cumple con los requisitos de
+          imagen, lo quitamos y te avisamos por correo los motivos.
         </li>
         <li>
           El orden en que aparecen los perfiles puede tomar en cuenta la ubicación, la especialidad, qué tan completo
@@ -516,6 +522,12 @@ export default function TerminosPage() {
         (audiencias y términos, o declaraciones e igualas). Despacho IA agrega un agente que responde a tus clientes
         por WhatsApp cómo van sus asuntos y resúmenes de expedientes con inteligencia artificial.
       </p>
+      <p>
+        El plan Esencial de un abogado incluye Expedientes y el de un contador incluye Contable, sin costo adicional,
+        con alertas dentro de la plataforma y por correo; los recordatorios por WhatsApp a tus clientes, el agente y
+        los resúmenes con inteligencia artificial son de los planes Despacho. Lo dispuesto en esta sección (9.1 en
+        adelante) aplica también a esas herramientas en el plan Esencial.
+      </p>
       <h3>9.1 Son herramientas de apoyo</h3>
       <p>
         El cálculo de plazos, las alertas, el calendario de obligaciones fiscales y los recordatorios son una ayuda y
@@ -545,10 +557,23 @@ export default function TerminosPage() {
         aceptaron recibirlos (sección 7).
       </p>
 
+      <h3 id="documentos">9.4 Documentos, espacio y Google Drive</h3>
+      <p>
+        Los documentos de tus expedientes (y los acuses de Contable) se guardan, a tu elección, en LexyonDigital o en
+        tu propia cuenta de Google Drive. En LexyonDigital cada plan incluye un espacio (por ejemplo, 5 GB en
+        Esencial) que puedes ampliar con extras mensuales; al llenarse, no se pueden subir más documentos hasta que
+        liberes espacio, amplíes o cambies a Google Drive. Si eliges Google Drive, la plataforma solo puede ver y
+        manejar los archivos y carpetas que ella misma crea ahí (carpeta «LexyonDigital»), los archivos son tuyos y
+        no cuentan contra tu espacio, y si los borras o los mueves desde Drive dejarán de estar disponibles en la
+        plataforma. Al borrar un expediente se borran sus documentos y análisis; los que están en Drive se mandan a
+        tu papelera de Drive. Registramos quién ve, descarga y analiza cada documento. Tú eres el responsable de
+        los documentos y de los datos que contienen, y LexyonDigital actúa como encargado (sección 9.2).
+      </p>
+
       <h2 id="ia">10. Uso de inteligencia artificial</h2>
       <p>
         Varias funciones usan inteligencia artificial: el agente de WhatsApp y de voz, los resúmenes de expedientes,
-        la generación de contenido y las sugerencias de texto. Al usarlas aceptas lo siguiente:
+        el análisis de documentos, la generación de contenido y las sugerencias de texto. Al usarlas aceptas lo siguiente:
       </p>
       <ul>
         <li>
@@ -574,6 +599,16 @@ export default function TerminosPage() {
           <strong>Proveedores.</strong> Para generar cada respuesta, el contenido necesario se envía a proveedores de
           inteligencia artificial (como OpenAI, Anthropic o Google), que lo tratan como encargados conforme al{" "}
           <a href="/privacidad">Aviso de Privacidad</a>.
+        </li>
+        <li>
+          <strong>Análisis de documentos.</strong> Al analizar un documento con IA o hacer una pregunta sobre él, su
+          contenido (y, si está escaneado, las imágenes de sus páginas) se envía a proveedores de inteligencia
+          artificial que operan en los Estados Unidos (OpenAI y Anthropic), que no usan esos datos para entrenar sus
+          modelos y los tratan como encargados. Tú, como profesional, eres el responsable de esos datos frente a tus
+          clientes y decides qué documentos analizar; LexyonDigital actúa como encargado. El análisis es un apoyo:
+          puede omitir o malinterpretar información, los artículos y criterios que cite deben verificarse en su
+          fuente y los plazos que sugiera los calcula el calendario de la plataforma a partir de las fechas que tú
+          confirmes. Cada análisis gasta créditos de tu plan (sección 6).
         </li>
       </ul>
 

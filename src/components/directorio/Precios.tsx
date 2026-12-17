@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { metadataPagina } from "@/lib/metadata-pagina";
 import { CONFIG_DIRECTORIO, type TipoDirectorio } from "@/lib/directorio";
 import { pesos, PAQUETES } from "@/lib/planes";
+import { columnasQueIncluye, comparativaDirectorio } from "@/lib/planes-directorio";
+import { TablaQueIncluye } from "@/components/TablaQueIncluye";
 
 // /abogados/precios, /contadores/precios y /salud/precios: qué cuesta buscar
 // (nada) y los planes para el profesional (Despacho para abogados y
@@ -98,7 +100,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
         "Expediente clínico según la NOM-004: historia clínica, notas de evolución y recetas",
         "Notas firmadas que no se pueden modificar y resguardo de 5 años",
         "Agenda de citas con recordatorios",
-        "Asistente con IA en WhatsApp (300 respuestas al mes)",
+        "Asistente con IA en WhatsApp (300 créditos de IA al mes)",
         "1 usuario y 300 contactos",
       ],
     },
@@ -113,7 +115,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
         "Cartas de consentimiento informado con firma del paciente",
         "Agenda con 3 profesionales",
         "Campañas por WhatsApp y correo",
-        "Asistente con IA (500 respuestas al mes)",
+        "Asistente con IA (500 créditos de IA al mes)",
         "3 usuarios y 1,000 contactos",
       ],
     },
@@ -127,7 +129,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
         "Todo lo de Profesional",
         "Bitácora de quién vio, imprimió o agregó notas a cada expediente",
         "Agenda con 20 profesionales",
-        "Asistente con modelo avanzado de IA (5,000 respuestas al mes)",
+        "Asistente con modelo avanzado de IA (5,000 créditos de IA al mes)",
         "Contenido con IA y anuncios de Meta",
         "10 usuarios y 2,500 contactos",
       ],
@@ -142,8 +144,9 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       texto: "Para atender por WhatsApp y agendar consultas sin perder ningún mensaje.",
       items: [
         "Todo lo del plan Directorio",
+        legal ? "Expedientes, audiencias y términos con alertas por campanita y correo" : "Clientes fiscales, declaraciones e igualas con alertas por campanita y correo",
         "WhatsApp conectado al CRM",
-        "Asistente con IA (300 respuestas al mes)",
+        "Asistente con IA (300 créditos de IA al mes)",
         "Agenda de citas con reservas desde tu página",
         "Pipeline de ventas",
         "1 usuario y 300 contactos",
@@ -160,7 +163,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
         legal ? "Expedientes, audiencias y términos con alertas" : "Clientes fiscales, declaraciones e igualas",
         legal ? "Recordatorios por WhatsApp de sus audiencias" : "Recordatorios por WhatsApp de declaraciones e iguala",
         "Las solicitudes entran a tu CRM",
-        "Asistente con IA (500 respuestas al mes)",
+        "Asistente con IA (500 créditos de IA al mes)",
         "Agenda de citas con reservas desde tu página",
         "Pipeline y campañas por WhatsApp y correo",
         "3 usuarios y 1,000 contactos",
@@ -174,7 +177,7 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
       texto: "Para que nadie se quede sin respuesta, aunque estés en audiencia o fuera de horario.",
       items: [
         "Todo lo del plan Despacho Pro",
-        "Asistente con IA que responde a tus clientes las 24 horas (1,500 respuestas al mes)",
+        "Asistente con IA que responde a tus clientes las 24 horas (1,500 créditos de IA al mes)",
         legal ? "Le dice a cada cliente cómo va su expediente y cuándo es su audiencia" : "Le dice a cada cliente cómo van sus declaraciones y su iguala",
         ...(legal ? ["Resumen con IA de cada expediente"] : []),
         "Modelo avanzado de IA (Qwen Plus o Terra)",
@@ -280,6 +283,10 @@ export function PaginaPrecios({ tipo }: { tipo: TipoDirectorio }) {
           </div>
         ))}
       </div>
+
+      {/* Qué incluye cada plan: la misma tabla que /precios de negocios. */}
+      <h2 className="mt-16 text-xl font-semibold text-[var(--color-texto)] sm:text-2xl">Qué incluye cada plan</h2>
+      <TablaQueIncluye columnas={columnasQueIncluye(tipo)} grupos={comparativaDirectorio(tipo)} />
 
       {/* Preguntas */}
       <h2 className="mt-16 text-xl font-semibold text-[var(--color-texto)] sm:text-2xl">Preguntas frecuentes</h2>

@@ -39,7 +39,7 @@ export const PROMO_TITULO = "Por tiempo limitado: configuramos tu dominio y Goog
 export const PROMO_TEXTO = `Conectamos tu dominio (el incluido o uno que ya tengas) y dejamos listo Google Analytics para que veas cuántas personas visitan tu página. Aplica en los tres planes contratados hasta el ${PROMO_VIGENCIA}.`;
 
 const PLATAFORMA = [
-  "Agente de IA en tu WhatsApp: 300 respuestas al mes",
+  "Agente de IA en tu WhatsApp: 300 créditos de IA al mes",
   "Agenda con Google Calendar y recordatorios",
   "CRM con 300 contactos y pipeline de ventas",
 ];

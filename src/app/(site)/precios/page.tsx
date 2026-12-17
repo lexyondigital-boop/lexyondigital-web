@@ -163,7 +163,7 @@ export default function PreciosPage() {
         <div>
           <h2 className="text-2xl font-bold text-[var(--color-texto)]">Saldo prepago en dólares</h2>
           <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
-            Las llamadas con IA, las imágenes, los videos, las estrategias de contenido, las tendencias y las respuestas
+            Las llamadas con IA, las imágenes, los videos, las estrategias de contenido y las respuestas
             del agente fuera de la bolsa de tu plan se pagan con saldo prepago: recargas tu cuenta y cada uso se
             descuenta. Sin saldo, estas funciones se pausan hasta tu siguiente recarga. Las imágenes, los videos y las
             respuestas extra del agente cuestan según el modelo que elijas (tabla de abajo). Precios en dólares (USD) + IVA.
@@ -202,8 +202,10 @@ export default function PreciosPage() {
           Dentro de la plataforma eliges cómo usar la IA. <strong>Con créditos de LexyonDigital</strong> usamos nuestras
           llaves y cada uso se descuenta de tu saldo con estos precios (costo del proveedor + 70 %, IVA incluido).{" "}
           <strong>Con tus propias APIs</strong> conectas tus llaves de cada proveedor y le pagas directo; lo que no
-          conectes se cobra de tu saldo. Cada plan incluye una bolsa mensual de respuestas del agente: un modelo
-          Estándar gasta 1 respuesta de la bolsa, uno Avanzado 4 y uno Premium 10.
+          conectes se cobra de tu saldo. Cada plan incluye una bolsa mensual de créditos de IA: cada respuesta del agente
+          gasta 1 crédito con un modelo Estándar, 4 con uno Avanzado y 10 con uno Premium. Analizar un documento
+          gasta 5 créditos (Avanzado) o 10 (Premium) por cada 30 páginas, más 1 por cada 5 páginas escaneadas, y
+          cada pregunta sobre él 3 o 6. Generar Word o PDF no gasta créditos.
         </p>
         {(["texto", "imagen", "video"] as const).map((tipo) => (
           <div key={tipo} className="mt-6">

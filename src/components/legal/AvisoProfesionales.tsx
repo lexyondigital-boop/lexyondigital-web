@@ -75,7 +75,7 @@ export function AvisoProfesionales({ tipo }: { tipo: TipoDirectorio }) {
       "Mientras tu perfil esté activo. Al darte de baja se retira del público de inmediato y lo conservamos bloqueado 5 años para atender aclaraciones o reclamaciones; después se borra",
     ],
     ["Verificación de cédula", "Nombre y número de cédula; resultado de la consulta", "Tú y el Registro Nacional de Profesionistas", "Igual que el perfil"],
-    ["Fotografía", "Imagen de tu rostro y fecha de tu autorización", "Tú", "Hasta que la quites o te des de baja; se borra en ese momento"],
+    ["Fotografía o logo", "Imagen de tu rostro o el logo de tu despacho y fecha de tu autorización", "Tú", "Hasta que la quites o te des de baja; se borra en ese momento"],
     [
       "Solicitudes de clientes",
       "Nombre, teléfono, correo y mensaje del cliente; perfil al que escribió",

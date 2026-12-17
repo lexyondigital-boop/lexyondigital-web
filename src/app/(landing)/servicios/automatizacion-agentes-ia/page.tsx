@@ -20,9 +20,9 @@ const DESCRIPCION = "Agente de IA que responde tu WhatsApp 24/7, agenda citas y 
 export const metadata: Metadata = metadataPagina({ titulo: SERVICIO.tituloSeo, descripcion: DESCRIPCION, ruta: RUTA });
 
 const RESUMEN_PLAN: Record<Paquete["clave"], string[]> = {
-  esencial: ["1 usuario y 1 número de WhatsApp", "300 respuestas del agente al mes", "1 profesional en agenda", "300 contactos"],
-  profesional: ["3 usuarios con permisos", "500 respuestas del agente al mes", "3 profesionales en agenda", "1,000 contactos y campañas por WhatsApp y correo"],
-  empresarial: ["10 usuarios y 2 números de WhatsApp", "5,000 respuestas del agente al mes", "20 profesionales en agenda", "Modelo avanzado de IA (Qwen Plus o Terra)"],
+  esencial: ["1 usuario y 1 número de WhatsApp", "300 créditos de IA al mes para el agente", "1 profesional en agenda", "300 contactos"],
+  profesional: ["3 usuarios con permisos", "500 créditos de IA al mes para el agente", "3 profesionales en agenda", "1,000 contactos y campañas por WhatsApp y correo"],
+  empresarial: ["10 usuarios y 2 números de WhatsApp", "5,000 créditos de IA al mes para el agente", "20 profesionales en agenda", "Modelo avanzado de IA (Qwen Plus o Terra)"],
 };
 
 const PREGUNTAS: [string, string][] = [

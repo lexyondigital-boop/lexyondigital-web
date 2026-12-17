@@ -32,7 +32,7 @@ export const CONFIG_DIRECTORIO: Record<
     schema: string;
     // Qué trae la prueba de 7 días de esta línea (planes prueba_abogados,
     // prueba_contadores y prueba_salud de la plataforma): solo Esencial, con
-    // 100 contactos y 150 respuestas de IA (salud suma el expediente clínico).
+    // 100 contactos y 150 créditos de IA (salud suma el expediente clínico).
     prueba: string;
   }
 > = {
@@ -48,7 +48,7 @@ export const CONFIG_DIRECTORIO: Record<
     negocio: "despacho",
     clientes: "clientes",
     schema: "Attorney",
-    prueba: "7 días de prueba gratis del plan Esencial (100 contactos y 150 respuestas de IA)",
+    prueba: "7 días de prueba gratis del plan Esencial (100 contactos y 150 créditos de IA)",
   },
   contable: {
     ruta: "/contadores",
@@ -62,7 +62,7 @@ export const CONFIG_DIRECTORIO: Record<
     negocio: "despacho",
     clientes: "clientes",
     schema: "AccountingService",
-    prueba: "7 días de prueba gratis del plan Esencial (100 contactos y 150 respuestas de IA)",
+    prueba: "7 días de prueba gratis del plan Esencial (100 contactos y 150 créditos de IA)",
   },
   salud: {
     ruta: "/salud",
@@ -76,7 +76,7 @@ export const CONFIG_DIRECTORIO: Record<
     negocio: "consultorio",
     clientes: "pacientes",
     schema: "MedicalBusiness",
-    prueba: "7 días de prueba de Esencial con expediente clínico (100 contactos y 150 respuestas de IA)",
+    prueba: "7 días de prueba de Esencial con expediente clínico (100 contactos y 150 créditos de IA)",
   },
 };
 
