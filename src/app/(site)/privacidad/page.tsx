@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout titulo="Aviso de Privacidad" actualizado="17 de diciembre de 2026">
+    <LegalLayout titulo="Aviso de Privacidad" actualizado="18 de diciembre de 2026">
       <h2>1. Identidad y domicilio del responsable</h2>
       <p>
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
@@ -136,6 +136,47 @@ export default function PrivacidadPage() {
         honorarios y el servicio los acuerdas directamente con él; LexyonDigital no presta esos servicios. El detalle
         completo está en el <Link href="/privacidad/clientes">Aviso de privacidad clientes</Link>.
       </p>
+      <h3 id="app-movil">2.7 Si usas la app LexyOn Mobile</h3>
+      <p>
+        LexyOn Mobile es la app para Android con la que los usuarios de una cuenta de la plataforma atienden sus
+        conversaciones, contactos, citas, expedientes y visitas desde el celular. Usa la misma cuenta y los mismos datos de
+        la sección 2.2 y, según las funciones que uses, además recaba:
+      </p>
+      <ul>
+        <li>
+          <strong>Ubicación al momento:</strong> cuando abres las visitas o marcas una, para mostrarte qué contactos tienes
+          cerca y confirmar que estuviste ahí.
+        </li>
+        <li>
+          <strong>Ubicación en segundo plano durante la jornada:</strong> solo si tu empresa activó el rastreo de rutas y tú
+          aceptaste sus términos. Mientras tu jornada está abierta, la app registra tu ubicación cada vez que avanzas unos
+          100 metros o pasan 3 minutos, <strong>incluso con la app cerrada o sin usarla</strong>, y verás un aviso fijo en la
+          barra de notificaciones. Al terminar la jornada se deja de registrar. Antes de pedirte el permiso, la app te explica
+          este uso en una pantalla propia. Tu empresa ve tu ruta, tus visitas y los kilómetros recorridos. Los puntos de la
+          ruta se borran a los 90 días.
+        </li>
+        <li>
+          <strong>Cámara y micrófono:</strong> solo cuando tú tomas una foto, escaneas un documento o grabas una nota de voz
+          para enviarla o subirla. La app no graba nada en segundo plano. El escaneo de documentos se procesa en el propio
+          celular.
+        </li>
+        <li>
+          <strong>Archivos:</strong> solo los que tú eliges subir.
+        </li>
+        <li>
+          <strong>Notificaciones y datos del celular:</strong> un identificador del celular para enviarte avisos (por el
+          servicio de notificaciones de Google) y, al aceptar los términos del rastreo, el modelo del celular y la versión de
+          la app.
+        </li>
+      </ul>
+      <p>
+        La app no muestra anuncios, no incluye herramientas de medición o publicidad de terceros, y sus datos no se usan para
+        publicidad ni se venden. Puedes pedir que se borre tu usuario y sus datos como se explica en{" "}
+        <a href="https://app.lexyondigital.com.mx/eliminacion-de-datos" target="_blank" rel="noreferrer">
+          Instrucciones de eliminación de datos
+        </a>
+        .
+      </p>
 
       <h2>3. Finalidades del tratamiento</h2>
       <p>Usamos tus datos personales para las siguientes finalidades, necesarias para el servicio que contrataste o para el servicio que el negocio con el que interactúas nos contrató:</p>
@@ -146,6 +187,10 @@ export default function PrivacidadPage() {
         <li>Enviar correos electrónicos, SMS o campañas de mensajería autorizadas por el negocio del que eres contacto, y recibir tus respuestas.</li>
         <li>Tramitar ante el operador telefónico la asignación de números a nombre de los negocios que lo soliciten, incluida su validación regulatoria.</li>
         <li>Administrar tu cuenta de usuario de la plataforma, incluyendo autenticación y control de accesos.</li>
+        <li>
+          Registrar las visitas y, cuando la empresa usa el rastreo de rutas, la ruta de sus usuarios durante la jornada
+          en la app LexyOn Mobile, y enviar avisos a esa app.
+        </li>
         <li>Procesar pagos y recargas de saldo cuando el servicio lo requiera.</li>
         <li>Dar seguimiento a solicitudes de prueba gratuita y contacto comercial.</li>
         <li>Publicar y mantener los perfiles del directorio de abogados y contadores, verificar la cédula profesional y hacer llegar a cada profesional las solicitudes que recibe.</li>
@@ -228,6 +273,13 @@ export default function PrivacidadPage() {
               </td>
               <td>Hacer funcionar el sitio y la aplicación, y enviar y recibir correos.</td>
               <td>Solo la hospedan; no la usan por su cuenta</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Notificaciones del celular</strong>
+              </td>
+              <td>Hacer llegar los avisos a la app LexyOn Mobile (servicio de notificaciones de Google).</td>
+              <td>Identificador del celular para notificaciones y el texto del aviso</td>
             </tr>
             <tr>
               <td>
