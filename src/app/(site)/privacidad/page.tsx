@@ -136,9 +136,9 @@ export default function PrivacidadPage() {
         honorarios y el servicio los acuerdas directamente con él; LexyonDigital no presta esos servicios. El detalle
         completo está en el <Link href="/privacidad/clientes">Aviso de privacidad clientes</Link>.
       </p>
-      <h3 id="app-movil">2.7 Si usas la app LexyOn Mobile</h3>
+      <h3 id="app-movil">2.7 Si usas la app de LexyonDigital</h3>
       <p>
-        LexyOn Mobile es la app para Android con la que los usuarios de una cuenta de la plataforma atienden sus
+        La app de LexyonDigital es la aplicación para Android con la que los usuarios de una cuenta de la plataforma atienden sus
         conversaciones, contactos, citas, expedientes y visitas desde el celular. Usa la misma cuenta y los mismos datos de
         la sección 2.2 y, según las funciones que uses, además recaba:
       </p>
@@ -189,7 +189,7 @@ export default function PrivacidadPage() {
         <li>Administrar tu cuenta de usuario de la plataforma, incluyendo autenticación y control de accesos.</li>
         <li>
           Registrar las visitas y, cuando la empresa usa el rastreo de rutas, la ruta de sus usuarios durante la jornada
-          en la app LexyOn Mobile, y enviar avisos a esa app.
+          en la app de LexyonDigital, y enviar avisos a esa app.
         </li>
         <li>Procesar pagos y recargas de saldo cuando el servicio lo requiera.</li>
         <li>Dar seguimiento a solicitudes de prueba gratuita y contacto comercial.</li>
@@ -278,7 +278,7 @@ export default function PrivacidadPage() {
               <td>
                 <strong>Notificaciones del celular</strong>
               </td>
-              <td>Hacer llegar los avisos a la app LexyOn Mobile (servicio de notificaciones de Google).</td>
+              <td>Hacer llegar los avisos a la app de LexyonDigital (servicio de notificaciones de Google).</td>
               <td>Identificador del celular para notificaciones y el texto del aviso</td>
             </tr>
             <tr>
