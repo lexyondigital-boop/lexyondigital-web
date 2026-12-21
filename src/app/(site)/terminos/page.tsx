@@ -12,7 +12,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function TerminosPage() {
   return (
-    <LegalLayout titulo="Términos y Condiciones" actualizado="16 de diciembre de 2026">
+    <LegalLayout titulo="Términos y Condiciones" actualizado="21 de diciembre de 2026">
       <h2>1. Quiénes somos y a qué aplican estos términos</h2>
       <p>
         Estos Términos y Condiciones rigen el uso de la plataforma LexyonDigital, operada por{" "}
@@ -612,6 +612,43 @@ export default function TerminosPage() {
         </li>
       </ul>
 
+      <h3 id="analisis-guia">10.1 El análisis de documentos es solo una guía: revisa siempre la fuente original</h3>
+      <p>
+        El análisis de documentos con IA (resúmenes, puntos clave, riesgos, sugerencias, fundamentos citados, fechas,
+        términos y respuestas a preguntas) es <strong>únicamente una guía de apoyo</strong> para el trabajo del
+        profesional. No es asesoría legal, no sustituye la lectura del documento ni el criterio profesional, y no
+        garantiza que las leyes, artículos, tesis o jurisprudencias que mencione estén vigentes, sean aplicables al
+        caso o estén citados correctamente. Por eso, al usarlo:
+      </p>
+      <ul>
+        <li>
+          <strong>Revisa el documento original</strong> completo; el análisis puede omitir o malinterpretar
+          información, sobre todo en escaneos poco legibles.
+        </li>
+        <li>
+          <strong>Verifica cada fundamento en la fuente oficial vigente</strong>: el Diario Oficial de la Federación,
+          la página de leyes de la Cámara de Diputados, el periódico oficial o el congreso del estado que corresponda y
+          el Semanario Judicial de la Federación, incluida la fecha de la última reforma.
+        </li>
+        <li>
+          <strong>Confirma fechas, términos y plazos</strong> con la notificación, la ley aplicable y el calendario de
+          días inhábiles del órgano jurisdiccional.
+        </li>
+        <li>
+          <strong>La responsabilidad profesional es tuya.</strong> Lo que decidas, presentes, firmes o comuniques a tus
+          clientes con base en el análisis es responsabilidad del abogado o despacho que lo usa. LexyonDigital no
+          responde por escritos, estrategias, términos vencidos ni otros perjuicios derivados de usar el análisis sin
+          esa revisión.
+        </li>
+      </ul>
+      <p>
+        Antes de usar el análisis por primera vez (y cada vez que cambie este aviso) la plataforma te pide aceptarlo
+        con una casilla, y cada vez que lo abres te lo recuerda. Guardamos constancia de esa aceptación (quién, qué
+        versión, fecha, hora y desde dónde) y de las aceptaciones de estos Términos y del Aviso de Privacidad al
+        registrarte. Puedes leer el aviso completo en el{" "}
+        <Link href="/descargo-de-responsabilidad">Descargo de responsabilidad</Link>.
+      </p>
+
       <h2>11. Propiedad intelectual</h2>
       <p>
         LexyonDigital conserva todos los derechos sobre la plataforma, su software y su marca. El contenido
@@ -638,7 +675,8 @@ export default function TerminosPage() {
         incluyendo pérdida de ingresos o de oportunidades de negocio, salvo en los casos en que la ley no
         permita limitar dicha responsabilidad. Esta sección no limita nuestra responsabilidad por dolo o
         negligencia que nos sean imputables, ni los derechos que te otorga la Ley Federal de Protección al
-        Consumidor.
+        Consumidor. Lo previsto en las secciones 9.1, 10 y 10.1 sobre herramientas de apoyo e inteligencia
+        artificial forma parte de esta limitación.
       </p>
 
       <h2>14. Cancelación y eliminación de datos</h2>

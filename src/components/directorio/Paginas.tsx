@@ -75,6 +75,10 @@ function Aviso({ tipo }: { tipo: TipoDirectorio }) {
       (ver los{" "}
       <Link href="/terminos#relacion" className="underline">
         Términos, sección 8.3
+      </Link>{" "}
+      y el{" "}
+      <Link href="/descargo-de-responsabilidad" className="underline">
+        Descargo de responsabilidad
       </Link>
       ).
       {tipo === "salud" && " El directorio no es un servicio de urgencias: si tu vida o la de alguien más está en riesgo, llama al 911."}

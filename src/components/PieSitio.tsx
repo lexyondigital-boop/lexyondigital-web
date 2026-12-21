@@ -107,6 +107,11 @@ function PieSubmarca({ submarca }: { submarca: Submarca }) {
               </Link>
             </li>
             <li>
+              <Link href="/descargo-de-responsabilidad" className={`underline ${ENLACE}`}>
+                Descargo de responsabilidad
+              </Link>
+            </li>
+            <li>
               <BotonPreferenciasCookies className={`underline ${ENLACE}`} />
             </li>
           </ul>

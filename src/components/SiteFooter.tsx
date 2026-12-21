@@ -113,6 +113,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/descargo-de-responsabilidad" className="underline hover:text-[var(--color-texto)]">
+                Descargo de responsabilidad
+              </Link>
+            </li>
+            <li>
               <BotonPreferenciasCookies className="underline hover:text-[var(--color-texto)]" />
             </li>
           </ul>

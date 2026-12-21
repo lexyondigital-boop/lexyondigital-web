@@ -22,6 +22,7 @@ const PAGINAS_FIJAS: { ruta: string; prioridad: number; frecuencia: MetadataRout
   { ruta: "/agenda", prioridad: 0.8, frecuencia: "weekly" },
   { ruta: "/contacto", prioridad: 0.6, frecuencia: "monthly" },
   { ruta: "/privacidad", prioridad: 0.2, frecuencia: "yearly" },
+  { ruta: "/descargo-de-responsabilidad", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/privacidad/profesionales", prioridad: 0.2, frecuencia: "yearly" },
   { ruta: "/abogados/privacidad/clientes", prioridad: 0.2, frecuencia: "yearly" },

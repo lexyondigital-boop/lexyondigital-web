@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout titulo="Aviso de Privacidad" actualizado="18 de diciembre de 2026">
+    <LegalLayout titulo="Aviso de Privacidad" actualizado="21 de diciembre de 2026">
       <h2>1. Identidad y domicilio del responsable</h2>
       <p>
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
@@ -90,7 +90,10 @@ export default function PrivacidadPage() {
       <p>
         Si tu negocio contrata LexyonDigital, recabamos tu nombre, teléfono y correo electrónico (de ti y de
         las personas que registres como usuarios adicionales de tu cuenta), así como registros de acceso
-        (dirección IP, navegador y fecha/hora de inicio de sesión) con fines de seguridad.
+        (dirección IP, navegador y fecha/hora de inicio de sesión) con fines de seguridad. También guardamos la
+        constancia de los documentos legales que aceptas (estos Términos y este Aviso al registrarte, el aviso de que el
+        análisis de documentos con IA es solo una guía y los términos de la app): qué documento y versión aceptaste, la
+        fecha y hora, la dirección IP o el modelo del celular y el navegador.
       </p>
       <h3>2.3 Si tu negocio solicita un número telefónico a través de LexyonDigital</h3>
       <p>
@@ -194,6 +197,7 @@ export default function PrivacidadPage() {
         <li>Procesar pagos y recargas de saldo cuando el servicio lo requiera.</li>
         <li>Dar seguimiento a solicitudes de prueba gratuita y contacto comercial.</li>
         <li>Publicar y mantener los perfiles del directorio de abogados y contadores, verificar la cédula profesional y hacer llegar a cada profesional las solicitudes que recibe.</li>
+        <li>Guardar constancia de la aceptación de los Términos, de este Aviso y de los avisos legales de la plataforma, para acreditarla ante cualquier aclaración o reclamación.</li>
         <li>Cumplir obligaciones legales y atender requerimientos de autoridad competente.</li>
       </ul>
       <p>
@@ -383,7 +387,9 @@ export default function PrivacidadPage() {
         contacto se elimina del CRM de un negocio, el contenido de sus conversaciones asociadas también se
         elimina en ese momento. Las copias de seguridad (respaldos) cifradas de la base de datos y de los
         archivos se conservan hasta 30 días (copias diarias) y hasta 12 meses (una copia al mes), con el único
-        fin de recuperar la información ante fallas, y después se borran solas. Si un negocio desconecta su Página de Facebook o su cuenta de Instagram, dejamos de
+        fin de recuperar la información ante fallas, y después se borran solas. Las constancias de aceptación de
+        documentos legales (sección 2.2) se conservan aun después de cancelar la cuenta, hasta por 10 años, solo para
+        acreditar esa aceptación ante una aclaración, reclamación o requerimiento de autoridad. Si un negocio desconecta su Página de Facebook o su cuenta de Instagram, dejamos de
         recibir mensajes nuevos por ese medio; las conversaciones ya recibidas se conservan en su CRM hasta que el
         negocio las elimine o se cancele su cuenta. Si quieres conocer más acerca de cómo solicitar la eliminación de tus datos,
         da clic en el siguiente enlace:{" "}
