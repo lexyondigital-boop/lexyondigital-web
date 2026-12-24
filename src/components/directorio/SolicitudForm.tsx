@@ -1,5 +1,6 @@
 "use client";
 
+import { AvisoListo } from "@/components/AvisoListo";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Turnstile } from "@/components/Turnstile";
@@ -57,12 +58,12 @@ export function SolicitudForm({ slug, nombre, tipo }: { slug: string; nombre: st
 
   if (listo) {
     return (
-      <div className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6 text-center">
+      <AvisoListo className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6 text-center">
         <h2 className="text-lg font-semibold text-[var(--color-texto)]">Solicitud enviada</h2>
         <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
           Le hicimos llegar tu mensaje a {nombre}. Te contactará por teléfono, WhatsApp o correo.
         </p>
-      </div>
+      </AvisoListo>
     );
   }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { AvisoListo } from "@/components/AvisoListo";
 import { ETIQUETA_ADS_REGISTRO, evento } from "@/lib/medicion";
 import { useRef, useState, type FormEvent } from "react";
 import { CAPTCHA_SITE_KEY, Turnstile, type TurnstileHandle } from "@/components/Turnstile";
@@ -111,7 +112,7 @@ export function RegistroForm({ planInicial, nichoInicial = "" }: { planInicial?:
 
   if (exito) {
     return (
-      <div className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
+      <AvisoListo className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
         <span
           className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-xl"
           style={{ background: "var(--color-marca)", color: "var(--color-marca-fg)" }}
@@ -132,7 +133,7 @@ export function RegistroForm({ planInicial, nichoInicial = "" }: { planInicial?:
           Elegiste el plan <strong className="text-[var(--color-texto)]">{PAQUETES.find((p) => p.clave === plan)?.nombre}</strong> ({periodo}): lo
           contratas desde Mi plan cuando quieras, antes de que termine la prueba.
         </p>
-      </div>
+      </AvisoListo>
     );
   }
 

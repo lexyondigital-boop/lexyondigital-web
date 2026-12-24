@@ -1,5 +1,6 @@
 "use client";
 
+import { AvisoListo } from "@/components/AvisoListo";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Turnstile } from "@/components/Turnstile";
@@ -68,12 +69,12 @@ export function ResenaForm({ slug, nombre, tipo }: { slug: string; nombre: strin
 
   if (listo) {
     return (
-      <div className="mt-5 rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6">
+      <AvisoListo className="mt-5 rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6">
         <p className="font-semibold text-[var(--color-texto)]">¡Gracias por tu reseña!</p>
         <p className="mt-1 text-sm text-[var(--color-texto-mute)]">
           El equipo de {c.marca} la revisa antes de publicarla, normalmente en uno o dos días hábiles. Solo se mostrará tu nombre.
         </p>
-      </div>
+      </AvisoListo>
     );
   }
 

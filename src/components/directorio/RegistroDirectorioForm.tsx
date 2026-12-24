@@ -1,5 +1,6 @@
 "use client";
 
+import { AvisoListo } from "@/components/AvisoListo";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
@@ -105,7 +106,7 @@ export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { 
 
   if (listo) {
     return (
-      <div className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
+      <AvisoListo className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-8 text-center">
         <h2 className="text-lg font-semibold text-[var(--color-texto)]">¡Gracias, recibimos tu registro!</h2>
         <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
           Revisamos tus datos{datos.cedula ? " y tu cédula profesional" : ""} y te avisamos a <strong className="text-[var(--color-texto)]">{datos.correo}</strong> cuando tu
@@ -115,12 +116,12 @@ export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { 
           <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
             {planElegido ? (
               <>
-                También activamos tu <strong className="text-[var(--color-texto)]">prueba gratis de 7 días del plan Esencial</strong>: revisa tu correo para
-                crear tu contraseña. Contrata {NOMBRE_PLAN[planElegido] ?? "tu plan"} cuando quieras desde Mi plan.
+                También activamos tu <strong className="text-[var(--color-texto)]">prueba gratis de 7 días del plan Esencial</strong>: <strong className="text-[var(--color-texto)]">revisa tu correo para
+                crear tu contraseña</strong>. Contrata {NOMBRE_PLAN[planElegido] ?? "tu plan"} cuando quieras desde Mi plan.
               </>
             ) : (
               <>
-                También te creamos tu <strong className="text-[var(--color-texto)]">panel gratis</strong>: revisa tu correo para crear tu contraseña. Ahí verás
+                También te creamos tu <strong className="text-[var(--color-texto)]">panel gratis</strong>: <strong className="text-[var(--color-texto)]">revisa tu correo para crear tu contraseña</strong>. Ahí verás
                 tus solicitudes y podrás editar tu perfil.
               </>
             )}
@@ -135,7 +136,7 @@ export function RegistroDirectorioForm({ tipo, especialidades, planElegido }: { 
         <Link href={c.ruta} className="mt-4 inline-block text-sm font-medium text-[var(--color-marca)] hover:underline">
           Ver el directorio
         </Link>
-      </div>
+      </AvisoListo>
     );
   }
 
