@@ -1,6 +1,6 @@
 // Tabla de modelos de IA con los créditos de LexyonDigital: copia de
 // tablaModelos() de la app (lexyondigital-saas, src/lib/precios-ia.ts).
-// Precio = costo del proveedor + 70 %, con IVA incluido. Si cambia allá,
+// Precio = costo del proveedor + 70 %, con IVA incluido; imágenes y video van en créditos del plan. Si cambia allá,
 // se regenera aquí.
 export type NivelModelo = "economico" | "medio" | "alto";
 export type ModeloIa = {
@@ -11,9 +11,9 @@ export type ModeloIa = {
   nivel: NivelModelo;
   calidad: number;
   precio: number;
-  // Solo imagen: se cobra en créditos del plan, no en saldo.
+  // Imagen y video: se cobran en créditos del plan, no en saldo.
   creditos?: number;
-  precio10s: number | null;
+  creditos10s?: number;
   unidad: string;
 };
 
@@ -29,7 +29,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "economico",
     "calidad": 3,
     "precio": 1.0047,
-    "precio10s": null,
     "unidad": "por 1,000 respuestas"
   },
   {
@@ -40,7 +39,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "economico",
     "calidad": 3,
     "precio": 1.071,
-    "precio10s": null,
     "unidad": "por 1,000 respuestas"
   },
   {
@@ -51,7 +49,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 4,
     "precio": 2.652,
-    "precio10s": null,
     "unidad": "por 1,000 respuestas"
   },
   {
@@ -62,7 +59,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "alto",
     "calidad": 5,
     "precio": 15.3,
-    "precio10s": null,
     "unidad": "por 1,000 respuestas"
   },
   {
@@ -73,7 +69,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "alto",
     "calidad": 5,
     "precio": 15.3,
-    "precio10s": null,
     "unidad": "por 1,000 respuestas"
   },
   {
@@ -85,7 +80,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 4,
     "precio": 0.0663,
     "creditos": 5,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -97,7 +91,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 4,
     "precio": 0.051,
     "creditos": 4,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -109,7 +102,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 5,
     "precio": 0.1139,
     "creditos": 8,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -121,7 +113,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 5,
     "precio": 0.255,
     "creditos": 17,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -133,7 +124,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 4,
     "precio": 0.102,
     "creditos": 7,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -145,7 +135,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 5,
     "precio": 0.187,
     "creditos": 12,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -157,7 +146,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 5,
     "precio": 0.068,
     "creditos": 5,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -169,7 +157,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 2,
     "precio": 0.0051,
     "creditos": 1,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -181,7 +168,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 4,
     "precio": 0.068,
     "creditos": 5,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -193,7 +179,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 4,
     "precio": 0.136,
     "creditos": 9,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -205,7 +190,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 4,
     "precio": 0.085,
     "creditos": 6,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -217,7 +201,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 3,
     "precio": 0.034,
     "creditos": 3,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -229,7 +212,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 4,
     "precio": 0.0595,
     "creditos": 4,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -241,7 +223,6 @@ export const MODELOS_IA: ModeloIa[] = [
     "calidad": 3,
     "precio": 0.051,
     "creditos": 4,
-    "precio10s": null,
     "unidad": "por imagen"
   },
   {
@@ -252,7 +233,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 4,
     "precio": 1.02,
-    "precio10s": 2.04,
+    "creditos": 65,
+    "creditos10s": 130,
     "unidad": "clip de 5 s"
   },
   {
@@ -263,7 +245,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "alto",
     "calidad": 4,
     "precio": 2.55,
-    "precio10s": 5.1,
+    "creditos": 163,
+    "creditos10s": 325,
     "unidad": "clip de 5 s"
   },
   {
@@ -274,7 +257,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "alto",
     "calidad": 5,
     "precio": 4.08,
-    "precio10s": 5.44,
+    "creditos": 260,
+    "creditos10s": 347,
     "unidad": "clip de 5 s"
   },
   {
@@ -285,7 +269,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 3,
     "precio": 0.85,
-    "precio10s": 1.7,
+    "creditos": 55,
+    "creditos10s": 109,
     "unidad": "clip de 5 s"
   },
   {
@@ -296,7 +281,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "alto",
     "calidad": 4,
     "precio": 1.377,
-    "precio10s": 2.737,
+    "creditos": 88,
+    "creditos10s": 175,
     "unidad": "clip de 5 s"
   },
   {
@@ -307,7 +293,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "economico",
     "calidad": 4,
     "precio": 0.425,
-    "precio10s": 0.85,
+    "creditos": 28,
+    "creditos10s": 55,
     "unidad": "clip de 5 s"
   },
   {
@@ -318,7 +305,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "alto",
     "calidad": 5,
     "precio": 1.207,
-    "precio10s": 2.397,
+    "creditos": 77,
+    "creditos10s": 153,
     "unidad": "clip de 5 s"
   },
   {
@@ -329,7 +317,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "economico",
     "calidad": 3,
     "precio": 0.272,
-    "precio10s": 0.527,
+    "creditos": 18,
+    "creditos10s": 34,
     "unidad": "clip de 5 s"
   },
   {
@@ -340,7 +329,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 4,
     "precio": 0.612,
-    "precio10s": 1.207,
+    "creditos": 39,
+    "creditos10s": 77,
     "unidad": "clip de 5 s"
   },
   {
@@ -351,7 +341,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 3,
     "precio": 0.85,
-    "precio10s": 1.7,
+    "creditos": 55,
+    "creditos10s": 109,
     "unidad": "clip de 5 s"
   },
   {
@@ -362,7 +353,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 3,
     "precio": 0.85,
-    "precio10s": 1.7,
+    "creditos": 55,
+    "creditos10s": 109,
     "unidad": "clip de 5 s"
   },
   {
@@ -372,8 +364,9 @@ export const MODELOS_IA: ModeloIa[] = [
     "uso": "Rápido y económico, sin sonido: escenas de apoyo o pruebas. La voz se agrega aparte.",
     "nivel": "economico",
     "calidad": 3,
-    "precio": 0.213,
-    "precio10s": 0.425,
+    "precio": 0.212,
+    "creditos": 14,
+    "creditos10s": 28,
     "unidad": "clip de 5 s"
   }
 ];

@@ -163,9 +163,9 @@ export default function PreciosPage() {
         <div>
           <h2 className="text-2xl font-bold text-[var(--color-texto)]">Saldo prepago en dólares</h2>
           <p className="mt-2 text-sm text-[var(--color-texto-mute)]">
-            Las llamadas con IA, los videos, las estrategias de contenido y las respuestas
+            Las llamadas con IA, las estrategias de contenido y las respuestas
             del agente fuera de la bolsa de tu plan se pagan con saldo prepago: recargas tu cuenta y cada uso se
-            descuenta. Sin saldo, estas funciones se pausan hasta tu siguiente recarga. Los videos y las
+            descuenta. Sin saldo, estas funciones se pausan hasta tu siguiente recarga. Las
             respuestas extra del agente cuestan según el modelo que elijas (tabla de abajo). Precios en dólares (USD) + IVA.
           </p>
           <ul className={`${TARJETA} mt-4 divide-y divide-[var(--color-borde)] text-sm`}>
@@ -200,13 +200,13 @@ export default function PreciosPage() {
         </h2>
         <p className="mt-2 max-w-3xl text-sm text-[var(--color-texto-mute)]">
           Dentro de la plataforma eliges cómo usar la IA. <strong>Con créditos de LexyonDigital</strong> usamos nuestras
-          llaves: las imágenes gastan los créditos de tu plan y lo demás se descuenta de tu saldo con estos precios (costo del
+          llaves: las imágenes y los videos gastan los créditos de tu plan y lo demás se descuenta de tu saldo con estos precios (costo del
           proveedor + 70 %, IVA incluido).{" "}
           <strong>Con tus propias APIs</strong> conectas tus llaves de cada proveedor y le pagas directo; lo que no
           conectes se cobra de tu saldo. Cada plan incluye una bolsa mensual de créditos de IA: cada respuesta del agente
           gasta 1 crédito con un modelo Estándar, 4 con uno Avanzado y 10 con uno Premium. Analizar un documento
           gasta 5 créditos (Avanzado) o 10 (Premium) por cada 30 páginas, más 1 por cada 5 páginas escaneadas, y
-          cada pregunta sobre él 3 o 6. Una imagen o anuncio con IA gasta de 1 a 17 créditos según el modelo. Generar Word o PDF no gasta créditos.
+          cada pregunta sobre él 3 o 6. Una imagen o anuncio con IA gasta de 1 a 17 créditos según el modelo, y un video de 10 segundos, de 28 a 347. Generar Word o PDF no gasta créditos.
         </p>
         {(["texto", "imagen", "video"] as const).map((tipo) => (
           <div key={tipo} className="mt-6">
@@ -221,7 +221,7 @@ export default function PreciosPage() {
                     <th className="px-4 py-3">Para qué sirve</th>
                     <th className="px-4 py-3">Precio</th>
                     <th className="px-4 py-3">Calidad</th>
-                    <th className="px-4 py-3 text-right">{tipo === "imagen" ? "Créditos" : "USD con IVA"}</th>
+                    <th className="px-4 py-3 text-right">{tipo !== "texto" ? "Créditos" : "USD con IVA"}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -243,8 +243,8 @@ export default function PreciosPage() {
                           {m.creditos ? `${m.creditos} ${m.creditos === 1 ? "crédito" : "créditos"}` : `$${formatoPrecioModelo(m.precio)}`}
                         </span>
                         <span className="block text-xs text-[var(--color-texto-mute)]">{m.unidad}</span>
-                        {m.precio10s !== null && (
-                          <span className="block text-xs text-[var(--color-texto-mute)]">${formatoPrecioModelo(m.precio10s)} el de 10 s</span>
+                        {m.creditos10s !== undefined && (
+                          <span className="block text-xs text-[var(--color-texto-mute)]">{m.creditos10s} créditos el de 10 s</span>
                         )}
                       </td>
                     </tr>

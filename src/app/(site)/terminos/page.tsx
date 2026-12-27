@@ -278,10 +278,10 @@ export default function TerminosPage() {
         directamente al proveedor correspondiente y no se descuenta saldo con LexyonDigital. Lo que no se cubra
         con una credencial propia se descuenta del saldo prepago. Cada plan incluye una bolsa mensual de créditos de
         IA con las credenciales de LexyonDigital, que se gastan según el evento y el nivel del modelo (respuestas
-        del agente, imágenes, análisis de documentos y preguntas sobre ellos; la tabla está en la plataforma, en Mi plan) y
+        del agente, imágenes, videos, análisis de documentos y preguntas sobre ellos; la tabla está en la plataforma, en Mi plan) y
         no se acumulan de un mes a otro. Puedes contratar créditos adicionales como extra mensual. Al agotarse la
         bolsa, cada respuesta adicional del agente se descuenta del saldo o, sin saldo, la conversación pasa a tu
-        equipo; las imágenes y el análisis de documentos se detienen hasta que agregues créditos o empiece el siguiente mes.
+        equipo; las imágenes, los videos y el análisis de documentos se detienen hasta que agregues créditos o empiece el siguiente mes.
       </p>
       <p>
         Las cuotas de suscripción de los planes se rigen por la sección 4 de estos términos.
