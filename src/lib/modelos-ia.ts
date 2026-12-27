@@ -161,17 +161,6 @@ export const MODELOS_IA: ModeloIa[] = [
   },
   {
     "tipo": "imagen",
-    "modelo": "Imagen 4",
-    "proveedor": "Google AI Studio",
-    "uso": "Muy buen acabado general y respeta bien el encuadre pedido",
-    "nivel": "medio",
-    "calidad": 4,
-    "precio": 0.068,
-    "creditos": 5,
-    "unidad": "por imagen"
-  },
-  {
-    "tipo": "imagen",
     "modelo": "Runway Gen-4 Image",
     "proveedor": "Runway",
     "uso": "Mismo motor que el video Gen-4 -- útil para mantener el mismo estilo si ya generas los clips con Runway, sin pagar Replicate aparte",
