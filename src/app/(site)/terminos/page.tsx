@@ -253,7 +253,7 @@ export default function TerminosPage() {
 
       <h2>6. Saldo prepago, recargas y facturación</h2>
       <p>
-        Las llamadas con agentes de voz con inteligencia artificial, la generación de imágenes y video y las
+        Las llamadas con agentes de voz con inteligencia artificial, la generación de video y las
         estrategias de contenido no están incluidos en ningún plan: se pagan,
         por defecto, mediante un <strong>saldo prepago en dólares americanos (USD)</strong> que recargas y
         administras desde la sección de Configuración de tu cuenta. Para usar esas funciones debes tener saldo
@@ -272,16 +272,16 @@ export default function TerminosPage() {
         lo contrario o que el saldo no se pueda usar por causas que nos sean imputables; el saldo no vence mientras tu
         cuenta esté activa. Un administrador de tu cuenta elige, dentro de la plataforma, cómo usar la inteligencia
         artificial: <strong>con los créditos de LexyonDigital</strong> (usamos nuestras credenciales y cada uso se
-        descuenta de tu saldo según la tarifa del modelo, publicada en la <a href="/precios">página de precios</a>;
+        descuenta de los créditos de tu plan o de tu saldo según la tarifa del modelo, publicada en la <a href="/precios">página de precios</a>;
         al elegir esta opción aceptas estos términos y esas tarifas) o <strong>con sus propias credenciales</strong>{" "}
         (API keys) de los proveedores de inteligencia artificial, caso en el cual el costo de uso lo paga
         directamente al proveedor correspondiente y no se descuenta saldo con LexyonDigital. Lo que no se cubra
         con una credencial propia se descuenta del saldo prepago. Cada plan incluye una bolsa mensual de créditos de
         IA con las credenciales de LexyonDigital, que se gastan según el evento y el nivel del modelo (respuestas
-        del agente, análisis de documentos y preguntas sobre ellos; la tabla está en la plataforma, en Mi plan) y
+        del agente, imágenes, análisis de documentos y preguntas sobre ellos; la tabla está en la plataforma, en Mi plan) y
         no se acumulan de un mes a otro. Puedes contratar créditos adicionales como extra mensual. Al agotarse la
         bolsa, cada respuesta adicional del agente se descuenta del saldo o, sin saldo, la conversación pasa a tu
-        equipo; el análisis de documentos se detiene hasta que agregues créditos o empiece el siguiente mes.
+        equipo; las imágenes y el análisis de documentos se detienen hasta que agregues créditos o empiece el siguiente mes.
       </p>
       <p>
         Las cuotas de suscripción de los planes se rigen por la sección 4 de estos términos.

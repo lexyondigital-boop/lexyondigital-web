@@ -11,6 +11,8 @@ export type ModeloIa = {
   nivel: NivelModelo;
   calidad: number;
   precio: number;
+  // Solo imagen: se cobra en créditos del plan, no en saldo.
+  creditos?: number;
   precio10s: number | null;
   unidad: string;
 };
@@ -80,8 +82,9 @@ export const MODELOS_IA: ModeloIa[] = [
     "proveedor": "Replicate",
     "uso": "Sigue el prompt al pie de la letra: textos, íconos de redes, sellos y tu logo real como referencia",
     "nivel": "medio",
-    "calidad": 5,
+    "calidad": 4,
     "precio": 0.0663,
+    "creditos": 5,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -93,17 +96,55 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "economico",
     "calidad": 4,
     "precio": 0.051,
+    "creditos": 4,
     "precio10s": null,
     "unidad": "por imagen"
   },
   {
     "tipo": "imagen",
-    "modelo": "GPT Image",
-    "proveedor": "OpenAI",
-    "uso": "Entiende instrucciones complicadas y escribe texto legible dentro de la imagen",
-    "nivel": "medio",
+    "modelo": "Nano Banana 2 – Gemini",
+    "proveedor": "Replicate",
+    "uso": "Más detalle y mejor ortografía que Nano Banana, también con tu logo real",
+    "nivel": "alto",
     "calidad": 5,
-    "precio": 0.068,
+    "precio": 0.1139,
+    "creditos": 8,
+    "precio10s": null,
+    "unidad": "por imagen"
+  },
+  {
+    "tipo": "imagen",
+    "modelo": "Nano Banana Pro – Gemini",
+    "proveedor": "Replicate",
+    "uso": "El de mejor acabado: anuncios con muchos textos, varias personas y tu logo real",
+    "nivel": "alto",
+    "calidad": 5,
+    "precio": 0.255,
+    "creditos": 17,
+    "precio10s": null,
+    "unidad": "por imagen"
+  },
+  {
+    "tipo": "imagen",
+    "modelo": "GPT Image 2.6 Flare",
+    "proveedor": "OpenAI",
+    "uso": "Rápido, entiende instrucciones complicadas y escribe texto legible",
+    "nivel": "alto",
+    "calidad": 4,
+    "precio": 0.102,
+    "creditos": 7,
+    "precio10s": null,
+    "unidad": "por imagen"
+  },
+  {
+    "tipo": "imagen",
+    "modelo": "GPT Image 2.6 Sunburst",
+    "proveedor": "OpenAI",
+    "uso": "Máximo detalle de OpenAI: anuncios con muchos elementos y textos",
+    "nivel": "alto",
+    "calidad": 5,
+    "precio": 0.187,
+    "creditos": 12,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -115,6 +156,7 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 5,
     "precio": 0.068,
+    "creditos": 5,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -126,6 +168,7 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "economico",
     "calidad": 2,
     "precio": 0.0051,
+    "creditos": 1,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -137,6 +180,7 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 4,
     "precio": 0.068,
+    "creditos": 5,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -147,7 +191,8 @@ export const MODELOS_IA: ModeloIa[] = [
     "uso": "Mismo motor que el video Gen-4 -- útil para mantener el mismo estilo si ya generas los clips con Runway, sin pagar Replicate aparte",
     "nivel": "alto",
     "calidad": 4,
-    "precio": 0.085,
+    "precio": 0.136,
+    "creditos": 9,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -159,6 +204,7 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "alto",
     "calidad": 4,
     "precio": 0.085,
+    "creditos": 6,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -170,6 +216,7 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "economico",
     "calidad": 3,
     "precio": 0.034,
+    "creditos": 3,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -181,6 +228,7 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "medio",
     "calidad": 4,
     "precio": 0.0595,
+    "creditos": 4,
     "precio10s": null,
     "unidad": "por imagen"
   },
@@ -192,6 +240,7 @@ export const MODELOS_IA: ModeloIa[] = [
     "nivel": "economico",
     "calidad": 3,
     "precio": 0.051,
+    "creditos": 4,
     "precio10s": null,
     "unidad": "por imagen"
   },

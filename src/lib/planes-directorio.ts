@@ -103,7 +103,8 @@ export function comparativaDirectorio(tipo: TipoDirectorio): GrupoComparativa[] 
     titulo: "Marketing",
     filas: [
       { concepto: "Tendencias de tu sector", valores: [false, "Sin costo", "Sin costo", "Sin costo"] },
-      { concepto: "Contenido, imágenes y video con IA", valores: [false, false, false, "Con saldo"] },
+      { concepto: "Imágenes y anuncios con IA", valores: [false, false, false, "Con créditos"] },
+      { concepto: "Estrategias y video con IA", valores: [false, false, false, "Con saldo"] },
       { concepto: "Anuncios de Meta: ver y gestionar campañas", valores: [false, false, false, true] },
       { concepto: "Agentes de voz y llamadas con IA", valores: [false, false, false, "Con saldo"] },
     ],
