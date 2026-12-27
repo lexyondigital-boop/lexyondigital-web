@@ -17,7 +17,7 @@ export function BannerPrueba({ compacto = false }: { compacto?: boolean }) {
           <span className={`block font-extrabold uppercase leading-tight tracking-wide ${compacto ? "text-sm" : "text-base sm:text-lg"}`}>
             días gratis 🎁
           </span>
-          <span className="block text-xs font-medium opacity-90">Sin tarjeta de crédito · Con todo lo del plan Profesional · Cancela cuando quieras</span>
+          <span className="block text-xs font-medium opacity-90">Sin tarjeta de crédito · Con todo lo del plan Esencial · Cancela cuando quieras</span>
         </span>
       </div>
     </div>
