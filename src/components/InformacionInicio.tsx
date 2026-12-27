@@ -36,6 +36,16 @@ const FUNCIONES = [
   },
 ];
 
+// Lo que la plataforma hace con las cuentas de Google que conecta un negocio.
+// Google pide que la página principal lo explique (verificación de la app);
+// debe coincidir con la sección 4.1 del Aviso de Privacidad.
+const GOOGLE = [
+  { titulo: "Gmail", texto: "Envía desde el Gmail del negocio las confirmaciones de cita y los correos que el negocio escribe o aprueba. Solo envía: no lee ni guarda la bandeja de entrada." },
+  { titulo: "Google Calendar", texto: "Crea, mueve y cancela en el calendario de cada profesional las citas que se agendan en la plataforma, y consulta sus horarios ocupados." },
+  { titulo: "Google Sheets", texto: "Exporta e importa contactos en hojas de cálculo de la cuenta conectada." },
+  { titulo: "Google Drive", texto: "Guarda los documentos de los expedientes solo en archivos creados por la plataforma." },
+];
+
 const PUBLICO = [
   "Pymes y emprendedores que reciben clientes por WhatsApp y no alcanzan a contestar a tiempo.",
   "Negocios de servicios con agenda: consultorios, despachos, estéticas, talleres y servicios a domicilio.",
@@ -92,6 +102,33 @@ export function InformacionInicio() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section id="google" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-bold text-[var(--color-texto)]">Conexión con tus cuentas de Google</h2>
+          <p className="mt-3 text-[var(--color-texto-mute)]">
+            Dentro de la plataforma (app.lexyondigital.com.mx), cada negocio puede conectar sus propias cuentas de Google.
+            Solo pedimos el permiso necesario para cada función y el negocio puede desconectarlas cuando quiera desde
+            Configuración.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {GOOGLE.map((g) => (
+            <div key={g.titulo} className="rounded-2xl border border-[var(--color-borde)] bg-[var(--color-tarjeta)] p-6">
+              <h3 className="text-base font-semibold text-[var(--color-texto)]">{g.titulo}</h3>
+              <p className="mt-2 text-sm text-[var(--color-texto-mute)]">{g.texto}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-[var(--color-texto-mute)]">
+          El uso de la información recibida de las API de Google se apega a la Política de Datos de Usuario de los
+          Servicios de API de Google, incluidos los requisitos de uso limitado. Detalles en el{" "}
+          <Link href="/privacidad#google" className="underline hover:text-[var(--color-texto)]">
+            Aviso de Privacidad
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
