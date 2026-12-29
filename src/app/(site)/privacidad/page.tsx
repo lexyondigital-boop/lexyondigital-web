@@ -339,22 +339,67 @@ export default function PrivacidadPage() {
         </li>
       </ul>
       <p>
+        <strong>Qué datos de Google guardamos.</strong> Solo el correo de la cuenta conectada, los tokens de acceso
+        y los identificadores de lo que la plataforma crea (citas en Calendar, hojas en Sheets y archivos en Drive),
+        para poder actualizarlos después. No guardamos el contenido de su bandeja de entrada, de sus demás eventos
+        ni de sus demás hojas o archivos; la disponibilidad del calendario se consulta en el momento y no se guarda.
+      </p>
+      <p>
+        <strong>Con quién se comparten.</strong> No vendemos ni rentamos estos datos, no los damos a plataformas de
+        publicidad ni a corredores de datos, y no los usamos para publicidad ni para evaluar crédito. Solo pasan por los
+        proveedores que necesitamos para dar la función que el negocio pidió (sección 4): el alojamiento de la base de
+        datos y de los servidores, y los siguientes proveedores de inteligencia artificial, siempre por su API de pago
+        para empresas, cuyas condiciones prohíben usar lo que reciben para entrenar sus modelos:
+      </p>
+      <ul>
+        <li>
+          <strong>Documentos de Drive:</strong> solo cuando el profesional elige «Analizar con IA» un documento de un
+          expediente, ese documento se manda a OpenAI (lectura de páginas escaneadas y análisis) o a Anthropic
+          (análisis avanzado). Los demás archivos de Drive nunca se mandan.
+        </li>
+        <li>
+          <strong>Disponibilidad de Google Calendar:</strong> se usa en nuestros servidores para calcular los
+          horarios libres. Al agente de IA que agenda citas (OpenAI, Anthropic o Alibaba Cloud, según el plan) solo
+          le llegan los horarios libres que resultan, nunca los títulos ni los detalles de los eventos.
+        </li>
+        <li>
+          <strong>Gmail y Google Sheets:</strong> no se mandan a ningún proveedor de inteligencia artificial.
+        </li>
+      </ul>
+      <p>
+        Si el negocio configuró sus propias llaves de inteligencia artificial, estos datos van a su propia cuenta con
+        ese proveedor. También podemos entregarlos por mandato de ley.
+      </p>
+      <p>
+        <strong>Cómo los protegemos.</strong> Toda la comunicación con Google y con la plataforma va cifrada con
+        HTTPS/TLS. Los tokens de acceso se guardan cifrados con AES-256-GCM, la base de datos está cifrada en reposo y
+        cada cuenta solo puede ver su propia información (controles de acceso a nivel de fila). Nuestro personal no
+        consulta estos datos salvo con permiso del negocio, por seguridad o por obligación legal.
+      </p>
+      <p>
+        <strong>Cuánto tiempo y cómo se borran.</strong> Los conservamos mientras la cuenta de Google siga conectada.
+        El negocio puede desconectarla en cualquier momento desde la plataforma (Configuración) o desde{" "}
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+          myaccount.google.com/permissions
+        </a>
+        ; al hacerlo borramos de inmediato los tokens y el correo de la cuenta conectada. Los identificadores de
+        citas, hojas y archivos se borran junto con la cita, el contacto o el expediente, o a los 30 días de cancelar
+        la cuenta de la plataforma (sección 7). Lo que ya está en su Calendar, Sheets o Drive sigue siendo suyo. Para
+        pedir que borremos antes estos datos, escribe a{" "}
+        <a href="mailto:contacto@lexyondigital.com.mx">contacto@lexyondigital.com.mx</a> o sigue los pasos de{" "}
+        <a href="https://app.lexyondigital.com.mx/eliminacion-de-datos" target="_blank" rel="noreferrer">
+          app.lexyondigital.com.mx/eliminacion-de-datos
+        </a>
+        .
+      </p>
+      <p>
         El uso y la transferencia que LexyonDigital hace de la información recibida de las API de Google se apegan a
         la{" "}
         <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">
           Política de datos de usuario de los servicios de API de Google
         </a>
-        , incluidos sus requisitos de uso limitado (Limited Use). En particular: no vendemos esos datos, no los usamos
-        para publicidad, no los usamos para entrenar modelos de inteligencia artificial generales, solo los
-        transferimos a terceros cuando es necesario para la función que el negocio pidió (por ejemplo, analizar con
-        inteligencia artificial un documento que el profesional eligió, sección 4), por seguridad o por mandato de
-        ley, y nuestro personal no los lee salvo con permiso del negocio, por seguridad o por obligación legal. Los
-        tokens de acceso se guardan cifrados. El negocio puede desconectar su cuenta de Google en cualquier momento
-        desde la plataforma o desde{" "}
-        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
-          myaccount.google.com/permissions
-        </a>
-        ; al hacerlo borramos los tokens, y los archivos que ya están en su Drive siguen siendo suyos.
+        , incluidos sus requisitos de uso limitado (Limited Use): no usamos estos datos para entrenar modelos de
+        inteligencia artificial generales ni para nada distinto de las funciones descritas aquí.
       </p>
 
       <h2>5. Transferencia internacional de datos</h2>
