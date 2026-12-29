@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataPagina({
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout titulo="Aviso de Privacidad" actualizado="21 de diciembre de 2026">
+    <LegalLayout titulo="Aviso de Privacidad" actualizado="29 de diciembre de 2026">
       <h2>1. Identidad y domicilio del responsable</h2>
       <p>
         <strong>CONSULTINGOLD S.A.S. DE C.V.</strong>, RFC <strong>CON260325H62</strong>, con domicilio en
@@ -402,12 +402,48 @@ export default function PrivacidadPage() {
         inteligencia artificial generales ni para nada distinto de las funciones descritas aquí.
       </p>
 
+      <h3 id="meta">4.2 Datos que recibimos de Meta (WhatsApp, Messenger, Instagram y Facebook)</h3>
+      <p>
+        Los mensajes, comentarios, archivos, nombres e identificadores que Meta nos entrega (sección 2.1) los tratamos
+        por cuenta del negocio que conectó su número, Página o cuenta. No los vendemos, no los usamos para nuestra
+        publicidad ni para entrenar modelos de inteligencia artificial. Solo pasan por estos proveedores:
+      </p>
+      <ul>
+        <li>
+          <strong>Base de datos y archivos:</strong> Supabase.
+        </li>
+        <li>
+          <strong>Servidores donde funciona la plataforma:</strong> Hostinger.
+        </li>
+        <li>
+          <strong>Copias de seguridad:</strong> se guardan cifradas en Cloudflare, y el proceso diario que las crea y las
+          comprueba corre en los servidores de GitHub.
+        </li>
+        <li>
+          <strong>Agente de inteligencia artificial y sugerencias de respuesta:</strong> OpenAI, Anthropic o Alibaba
+          Cloud, según el plan y la configuración del negocio. Reciben el contenido de la conversación y los datos del
+          contacto necesarios para contestar. Si el proveedor elegido falla, puede contestar otro de esta lista.
+        </li>
+        <li>
+          <strong>Notas de voz:</strong> ElevenLabs u OpenAI, para pasarlas a texto o para contestar con voz, cuando el
+          negocio usa esa función.
+        </li>
+        <li>
+          <strong>Avisos en el celular del equipo del negocio:</strong> Google, que recibe el texto del aviso (el nombre
+          del contacto y parte del mensaje).
+        </li>
+      </ul>
+      <p>
+        Si el negocio configuró sus propias llaves de inteligencia artificial, el contenido va a su propia cuenta con ese
+        proveedor.
+      </p>
+
       <h2>5. Transferencia internacional de datos</h2>
       <p>
         Parte de los datos personales que tratamos se almacenan y procesan fuera de México. Nuestra base de
         datos principal está hospedada en servidores ubicados en <strong>Estados Unidos</strong>, y los
         proveedores de la sección 4 operan, en su mayoría, desde Estados Unidos u otros países fuera de
-        México. Lo hacen como encargados, con las mismas obligaciones de confidencialidad y seguridad que tenemos
+        México, incluido Singapur. Lo hacen como encargados, con las mismas obligaciones de confidencialidad y seguridad que tenemos
         nosotros y solo para prestarnos el servicio contratado. Si en el futuro necesitáramos transferir tus datos a un
         tercero fuera de México para un fin distinto, te lo informaremos y, cuando la ley lo pida, te pediremos tu
         consentimiento.
@@ -436,7 +472,9 @@ export default function PrivacidadPage() {
         documentos legales (sección 2.2) se conservan aun después de cancelar la cuenta, hasta por 10 años, solo para
         acreditar esa aceptación ante una aclaración, reclamación o requerimiento de autoridad. Si un negocio desconecta su Página de Facebook o su cuenta de Instagram, dejamos de
         recibir mensajes nuevos por ese medio; las conversaciones ya recibidas se conservan en su CRM hasta que el
-        negocio las elimine o se cancele su cuenta. Si quieres conocer más acerca de cómo solicitar la eliminación de tus datos,
+        negocio las elimine o se cancele su cuenta. Si eliminas un mensaje que enviaste por Instagram, borramos lo
+        que decía y su archivo, y el negocio solo ve que lo eliminaste. Si eliminas un comentario de Facebook o Instagram,
+        lo quitamos y borramos su texto cuando Meta nos avisa o al comprobar que ya no existe. Si quieres conocer más acerca de cómo solicitar la eliminación de tus datos,
         da clic en el siguiente enlace:{" "}
         <a href="https://app.lexyondigital.com.mx/eliminacion-de-datos" target="_blank" rel="noreferrer">
           Instrucciones de eliminación de datos
